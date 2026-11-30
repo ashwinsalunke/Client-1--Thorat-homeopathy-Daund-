@@ -1,0 +1,64 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+.envrc
+.npmrc
+.pypirc
+.netrc
+.htpasswd
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+secrets.*
+secrets/
+private-keys/
+
+# Dependencies, logs and local caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.cache/
+.npm/
+.pytest_cache/
+coverage/
+*.log
+*.tmp
+*.swp
+*.bak
+.tmp/
+.temp/
+.codex/
+
+# Desktop and editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+.vscode/
+.idea/
+
+# Local design references, exports and source photography
+/01 - Terracotta Journal.png
+/02 - Cobalt Practice.png
+/03 - Marigold House.png
+/Coastal Teal - Clinic Photo Carousel.*
+/Coastal Teal - Desktop Header.png
+/Coastal Teal - Full Desktop Design.png
+/Coastal Teal - Instagram Reels Design.png
+/Coastal Teal - Instagram Reels Light.png
+/Coastal Teal - Our Clinic Redesign.png
+/Dr Ranjit Thorat - High Resolution.jpg
+/Phone previews/
+/Thorat Homeopathy Clinic - Full Website Design.png
+/Three clinic design options - preview.jpg

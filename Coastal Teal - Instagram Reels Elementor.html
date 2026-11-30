@@ -1,0 +1,555 @@
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600&family=DM+Sans:wght@400;500;600;700&display=swap");
+
+.thorat-reels {
+  --reel-ink: #0d4645;
+  --reel-mint: #dcefe7;
+  --reel-teal: #125953;
+  --reel-paper: #fafffb;
+  --reel-soft: #edf7f1;
+  --reel-line: #a9c9bf;
+  --reel-muted: #415f5a;
+  --reel-footer: #062b2a;
+  --reel-body: "DM Sans", sans-serif;
+  --reel-heading: "Bricolage Grotesque", sans-serif;
+
+  display: block;
+  container: thorat-reels / inline-size;
+  width: var(--reel-canvas-width, 100%);
+  margin-left: calc(0px - var(--reel-canvas-offset, 0px));
+  min-width: 0;
+  padding: clamp(38px, 5vw, 62px) 0 clamp(30px, 4vw, 48px);
+  background: var(--reel-mint);
+  color: var(--reel-ink);
+  border-block: 1px solid var(--reel-line);
+  font: 400 16px/1.45 var(--reel-body);
+}
+.thorat-reels *,
+.thorat-reels *::before,
+.thorat-reels *::after { box-sizing: border-box; }
+.thorat-reels [hidden] { display: none !important; }
+.thorat-reels :focus-visible {
+  outline: 3px solid #328575;
+  outline-offset: 3px;
+}
+.thorat-reels .tr-header { padding-inline: 20px; text-align: center; }
+.thorat-reels .tr-account,
+.thorat-reels .tr-toggle {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 1px solid var(--reel-line);
+  border-radius: 999px;
+  background: var(--reel-soft);
+  color: var(--reel-teal);
+  font: 600 14px/1.2 var(--reel-body);
+}
+.thorat-reels .tr-header h2 {
+  margin: 15px 0 8px;
+  color: var(--reel-ink);
+  font: 600 clamp(36px, 5.1cqi, 65px)/1.04 var(--reel-heading);
+  letter-spacing: -.05em;
+  text-transform: none;
+}
+.thorat-reels .tr-header p { margin: 0; color: var(--reel-muted); font-size: 17px; }
+.thorat-reels svg { display: block; flex: none; }
+.thorat-reels .tr-carousel {
+  position: relative;
+  max-width: 1410px;
+  margin: 10px auto 0;
+  --reel-gutter: clamp(52px, 5.1cqi, 72px);
+  padding-inline: var(--reel-gutter);
+}
+.thorat-reels .tr-rail {
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  direction: ltr;
+}
+.thorat-reels .tr-rail::-webkit-scrollbar { display: none; }
+.thorat-reels .tr-track {
+  display: flex;
+  width: max-content;
+  padding: 28px 14px;
+  gap: 16px;
+}
+.thorat-reels .tr-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  flex: none;
+  width: clamp(154px, 16cqi, 223px);
+  aspect-ratio: 2 / 3.22;
+  padding: 13px;
+  overflow: hidden;
+  border: 1px solid #3b7067;
+  border-radius: 17px;
+  background: linear-gradient(150deg, #3b786c, #175753 54%, var(--reel-footer));
+  color: var(--reel-paper);
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.thorat-reels .tr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #061d1c29, transparent 30%, transparent 44%, #062b2ab8 69%, var(--reel-footer) 97%);
+}
+.thorat-reels .tr-poster {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thorat-reels .tr-card-mark {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid #def4e770;
+  border-radius: 8px;
+  background: #092d2c96;
+}
+.thorat-reels .tr-card-body { width: 100%; }
+.thorat-reels .tr-card h3 {
+  margin: 0 0 10px;
+  color: var(--reel-paper);
+  font: 600 clamp(18px, 1.75cqi, 24px)/1.1 var(--reel-heading);
+  letter-spacing: -.025em;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.thorat-reels .tr-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.thorat-reels .tr-button,
+.thorat-reels .tr-arrow,
+.thorat-reels .tr-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--reel-line);
+  border-radius: 999px;
+  background: var(--reel-paper);
+  color: var(--reel-ink);
+  font: 600 13px/1.15 var(--reel-body);
+  text-decoration: none;
+  text-transform: none;
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.thorat-reels .tr-button { min-height: 44px; gap: 5px; padding: 6px 8px; }
+.thorat-reels .tr-play { background: var(--reel-mint); border-color: var(--reel-mint); }
+.thorat-reels .tr-instagram { color: var(--reel-paper); background: var(--reel-ink); }
+.thorat-reels .tr-button:disabled,
+.thorat-reels .tr-button[aria-disabled="true"] { opacity: .72; cursor: default; }
+.thorat-reels .tr-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+}
+.thorat-reels .tr-arrow,
+.thorat-reels .tr-close { width: 45px; height: 45px; padding: 0; }
+.thorat-reels .tr-arrow { position: absolute; top: calc(50% - 45px); }
+.thorat-reels .tr-prev { left: 9px; }
+.thorat-reels .tr-next { right: 9px; }
+.thorat-reels .tr-toggle { cursor: pointer; }
+.thorat-reels .tr-dialog {
+  width: min(92vw, 480px);
+  max-height: 94dvh;
+  padding: 14px;
+  overflow: auto;
+  border: 1px solid var(--reel-line);
+  border-radius: 18px;
+  background: var(--reel-paper);
+  color: var(--reel-ink);
+}
+.thorat-reels .tr-dialog::backdrop { background: #062b2acc; }
+.thorat-reels .tr-player-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+}
+.thorat-reels .tr-player-bar h3 {
+  margin: 0;
+  color: var(--reel-ink);
+  font: 600 21px/1.15 var(--reel-heading);
+}
+.thorat-reels .tr-close { flex: none; font-size: 25px; }
+.thorat-reels .tr-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 73dvh;
+  background: #071a1a;
+  border-radius: 10px;
+}
+.thorat-reels .tr-player-status { margin: 9px 0 0; }
+.thorat-reels .tr-card:focus-within {
+  z-index: 1;
+  box-shadow: 0 0 0 3px var(--reel-teal);
+}
+@media (hover: hover) and (pointer: fine) {
+  .thorat-reels .tr-card:hover {
+    z-index: 1;
+    transform: scale(1.065);
+    box-shadow: 0 0 0 3px var(--reel-teal), 0 8px 18px #0d46452b;
+  }
+  .thorat-reels .tr-arrow:hover,
+  .thorat-reels .tr-close:hover,
+  .thorat-reels button.tr-play:not(:disabled):hover,
+  .thorat-reels a.tr-instagram[href]:hover,
+  .thorat-reels .tr-toggle:hover {
+    background: var(--reel-teal);
+    color: var(--reel-paper);
+    border-color: var(--reel-teal);
+  }
+}
+@container thorat-reels (max-width: 760px) {
+  .thorat-reels .tr-carousel { padding-inline: 0; }
+  .thorat-reels .tr-track { padding: 21px 18px; gap: 12px; }
+  .thorat-reels .tr-card { width: min(69cqi, 232px); }
+  .thorat-reels .tr-arrow { position: static; }
+  .thorat-reels .tr-prev { order: -1; }
+  .thorat-reels .tr-next { order: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .thorat-reels .tr-card,
+  .thorat-reels .tr-button,
+  .thorat-reels .tr-arrow,
+  .thorat-reels .tr-close { transition: none; }
+  .thorat-reels .tr-card:hover { transform: none; }
+}
+</style>
+
+<div class="thorat-reels-host" style="width:100%;min-width:0">
+  <section class="thorat-reels" id="instagram" aria-labelledby="tr-heading">
+    <header class="tr-header">
+      <span class="tr-account">@dr_ranjitthorat</span>
+      <h2 id="tr-heading">Instagram reels</h2>
+      <p>Short videos from Dr. Ranjit B. Thorat.</p>
+    </header>
+    <div class="tr-carousel">
+      <div class="tr-rail" tabindex="0" aria-label="Scroll through Instagram reels">
+        <div class="tr-track"></div>
+      </div>
+      <div class="tr-controls">
+        <button class="tr-arrow tr-prev" type="button" aria-label="Previous reel"></button>
+        <button class="tr-toggle" type="button" aria-pressed="false">
+          <span class="tr-motion-icon" aria-hidden="true"></span>
+          <span class="tr-motion-label">Pause carousel</span>
+        </button>
+        <button class="tr-arrow tr-next" type="button" aria-label="Next reel"></button>
+      </div>
+    </div>
+    <dialog class="tr-dialog" aria-labelledby="tr-player-title">
+      <div class="tr-player-bar">
+        <h3 id="tr-player-title"></h3>
+        <button class="tr-close" type="button" aria-label="Close video" autofocus>×</button>
+      </div>
+      <video class="tr-player" controls playsinline preload="none"></video>
+      <p class="tr-player-status" role="status" hidden>Video unavailable. You can try its Instagram link on the reel card.</p>
+    </dialog>
+  </section>
+
+  <template class="tr-card-template">
+    <article class="tr-card">
+      <span class="tr-card-mark" aria-hidden="true"></span>
+      <div class="tr-card-body">
+        <h3></h3>
+        <div class="tr-actions">
+          <button class="tr-button tr-play" type="button">Play reel</button>
+          <a class="tr-button tr-instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </article>
+  </template>
+</div>
+
+<script>
+(() => {
+  // Edit the title and paste your URLs between the quotes for each reel.
+  // video = WordPress MP4 file URL, poster = optional image URL, instagram = reel permalink.
+  const reels = [
+    { title: "Acidity and antacids", video: "", poster: "", instagram: "" },
+    { title: "Hair loss questions", video: "", poster: "", instagram: "" },
+    { title: "A closer look at the scalp", video: "", poster: "", instagram: "" },
+    { title: "Skin in the rainy season", video: "", poster: "", instagram: "" },
+    { title: "Understanding blood pressure", video: "", poster: "", instagram: "" }
+  ];
+
+  const host = document.currentScript?.previousElementSibling;
+  const section = host?.querySelector(".thorat-reels");
+  if (!section || section.dataset.ready) return;
+  section.dataset.ready = "true";
+
+  const rail = section.querySelector(".tr-rail");
+  const track = section.querySelector(".tr-track");
+  const template = host.querySelector(".tr-card-template");
+  const dialog = section.querySelector(".tr-dialog");
+  const player = dialog.querySelector("video");
+  const playerStatus = dialog.querySelector(".tr-player-status");
+  const previous = section.querySelector(".tr-prev");
+  const next = section.querySelector(".tr-next");
+  const toggle = section.querySelector(".tr-toggle");
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hover = window.matchMedia("(hover: hover)");
+  const iconPaths = {
+    reel: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18M7 3l4 6m3-6 4 6m-8 3 5 3-5 3z"/>',
+    play: '<path d="m8 5 12 7-12 7z" fill="currentColor" stroke="none"/>',
+    pause: '<path d="M9 6v12m6-12v12"/>',
+    left: '<path d="m14 6-6 6 6 6"/>',
+    right: '<path d="m10 6 6 6-6 6"/>'
+  };
+  const icon = (name, size) => '<svg width="' + size + '" height="' + size +
+    '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    iconPaths[name] + '</svg>';
+
+  function safeUrl(value) {
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function makeCard(reel, copy) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    const play = card.querySelector(".tr-play");
+    const link = card.querySelector(".tr-instagram");
+    card.querySelector("h3").textContent = reel.title;
+    card.querySelector(".tr-card-mark").innerHTML = icon("reel", 20);
+    play.insertAdjacentHTML("afterbegin", icon("play", 15));
+    play.setAttribute("aria-label", "Play " + reel.title);
+    link.setAttribute("aria-label", "View " + reel.title + " on Instagram");
+    const video = safeUrl(reel.video);
+    const instagram = safeUrl(reel.instagram);
+    const poster = safeUrl(reel.poster);
+    if (video) {
+      play.dataset.video = video;
+      play.dataset.title = reel.title;
+    } else {
+      play.disabled = true;
+    }
+    if (instagram) link.href = instagram;
+    else link.setAttribute("aria-disabled", "true");
+    if (poster) {
+      const image = document.createElement("img");
+      image.className = "tr-poster";
+      image.alt = "";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.src = poster;
+      card.prepend(image);
+    }
+    if (copy) {
+      card.setAttribute("aria-hidden", "true");
+      play.tabIndex = -1;
+      link.tabIndex = -1;
+    }
+    return card;
+  }
+
+  const loop = reels.length > 1;
+  const cards = reels.map(reel => makeCard(reel, false));
+  if (loop) track.append(...reels.map(reel => makeCard(reel, true)));
+  track.append(...cards);
+  if (loop) {
+    // Leave enough repeated cards to fill the viewport at the loop boundary.
+    for (let count = 0; count < 7; count += reels.length) {
+      track.append(...reels.map(reel => makeCard(reel, true)));
+    }
+  }
+  section.querySelector(".tr-controls").hidden = !loop;
+  previous.innerHTML = icon("left", 22);
+  next.innerHTML = icon("right", 22);
+
+  const listeners = new AbortController();
+  const on = (element, event, listener, options = {}) =>
+    element.addEventListener(event, listener, {...options, signal: listeners.signal});
+  let visible = false;
+  let paused = false;
+  let hovered = false;
+  let touching = false;
+  let manual = false;
+  let manualTimer = 0;
+  let frame = 0;
+  let lastTime = 0;
+  let position = 0;
+  let runWidth = 0;
+  let step = 0;
+  let activeButton = null;
+
+  function isMoving() {
+    return loop && visible && !document.hidden && !motion.matches && !paused &&
+      !hovered && !touching && !manual && !dialog.open && !rail.matches(":focus-within");
+  }
+
+  function move(time) {
+    frame = 0;
+    if (!isMoving()) return;
+    if (lastTime) {
+      position += Math.min(time - lastTime, 32) * .026;
+      if (position >= runWidth * 2) position -= runWidth;
+      rail.scrollLeft = position;
+    }
+    lastTime = time;
+    frame = requestAnimationFrame(move);
+  }
+
+  function updateMotion() {
+    if (isMoving() && runWidth) {
+      if (frame) return;
+      position = rail.scrollLeft;
+      if (position < runWidth) position += runWidth;
+      if (position >= runWidth * 2) position -= runWidth;
+      lastTime = 0;
+      frame = requestAnimationFrame(move);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = 0;
+    }
+  }
+
+  function measure() {
+    if (!host.isConnected) {
+      listeners.abort();
+      sizeObserver.disconnect();
+      visibilityObserver.disconnect();
+      clearTimeout(manualTimer);
+      cancelAnimationFrame(frame);
+      return;
+    }
+    const width = document.documentElement.clientWidth;
+    section.style.setProperty("--reel-canvas-width", width + "px");
+    section.style.setProperty("--reel-canvas-offset", host.getBoundingClientRect().left + "px");
+    if (!loop) return;
+    const nextWidth = cards[0].offsetLeft - track.firstElementChild.offsetLeft;
+    if (nextWidth && nextWidth !== runWidth) {
+      const cyclePosition = runWidth ? (rail.scrollLeft % runWidth) / runWidth : 0;
+      runWidth = nextWidth;
+      step = cards[1].offsetLeft - cards[0].offsetLeft;
+      rail.scrollLeft = runWidth * (1 + cyclePosition);
+      position = rail.scrollLeft;
+    }
+    updateMotion();
+  }
+
+  function delayAutoScroll() {
+    manual = true;
+    updateMotion();
+    clearTimeout(manualTimer);
+    manualTimer = setTimeout(() => {
+      manual = false;
+      updateMotion();
+    }, 1000);
+  }
+
+  function advance(direction) {
+    if (!runWidth) return;
+    delayAutoScroll();
+    let start = rail.scrollLeft;
+    if (start < step && direction < 0) start += runWidth;
+    if (start + rail.clientWidth + step >= rail.scrollWidth && direction > 0) start -= runWidth;
+    if (start !== rail.scrollLeft) rail.scrollLeft = start;
+    rail.scrollTo({ left: start + direction * step, behavior: motion.matches ? "instant" : "smooth" });
+  }
+
+  function updateToggle() {
+    toggle.hidden = motion.matches;
+    toggle.setAttribute("aria-pressed", String(paused));
+    toggle.querySelector(".tr-motion-icon").innerHTML = icon(paused ? "play" : "pause", 17);
+    toggle.querySelector(".tr-motion-label").textContent = paused ? "Resume carousel" : "Pause carousel";
+    updateMotion();
+  }
+
+  const sizeObserver = new ResizeObserver(measure);
+  const visibilityObserver = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updateMotion();
+  });
+  sizeObserver.observe(host);
+  visibilityObserver.observe(rail);
+
+  on(window, "resize", measure, { passive: true });
+  on(document, "visibilitychange", updateMotion);
+  on(motion, "change", updateToggle);
+  on(rail, "pointerenter", event => {
+    hovered = hover.matches && event.pointerType === "mouse";
+    updateMotion();
+  });
+  on(rail, "pointerleave", () => {
+    hovered = false;
+    updateMotion();
+  });
+  on(rail, "pointerdown", event => {
+    if (event.pointerType === "mouse") return;
+    touching = true;
+    updateMotion();
+  }, { passive: true });
+  function endTouch() {
+    if (!touching) return;
+    touching = false;
+    delayAutoScroll();
+  }
+  on(window, "pointerup", endTouch, { passive: true });
+  on(window, "pointercancel", endTouch, { passive: true });
+  on(rail, "wheel", delayAutoScroll, { passive: true });
+  on(rail, "scroll", () => {
+    if (manual) delayAutoScroll();
+  }, { passive: true });
+  on(rail, "focusin", updateMotion);
+  on(rail, "focusout", () => queueMicrotask(updateMotion));
+  on(rail, "keydown", event => {
+    if (event.target !== rail || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    advance(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  on(previous, "click", () => advance(-1));
+  on(next, "click", () => advance(1));
+  on(toggle, "click", () => {
+    paused = !paused;
+    updateToggle();
+  });
+
+  on(track, "click", event => {
+    const button = event.target.closest(".tr-play[data-video]");
+    if (!button) return;
+    activeButton = button;
+    dialog.querySelector("h3").textContent = button.dataset.title;
+    playerStatus.hidden = true;
+    dialog.showModal();
+    player.src = button.dataset.video;
+    player.play().catch(() => {});
+    updateMotion();
+  });
+  on(dialog.querySelector(".tr-close"), "click", () => dialog.close());
+  on(player, "error", () => {
+    if (dialog.open) playerStatus.hidden = false;
+  });
+  on(dialog, "close", () => {
+    player.pause();
+    player.removeAttribute("src");
+    player.load();
+    activeButton?.focus({ preventScroll: true });
+    activeButton = null;
+    updateMotion();
+  });
+
+  measure();
+  updateToggle();
+})();
+</script>
