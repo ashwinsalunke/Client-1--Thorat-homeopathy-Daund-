@@ -1,0 +1,52 @@
+<link rel="stylesheet" href="/assets/css/our-clinic.css">
+
+<section class="clinic" id="our-clinic" aria-labelledby="clinic-heading">
+  <div class="clinic__inner">
+    <div class="clinic__gallery" role="region" aria-roledescription="carousel" aria-label="Inside Thorat Homeopathy Clinic" data-clinic-gallery>
+      <div class="clinic__photos">
+        <figure class="clinic__slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 3: Reception" data-label="Reception">
+          <img src="/assets/images/clinic/reception.jpg" alt="The clinic reception with a pale teal counter and glass partition" width="1100" height="1467" loading="lazy" decoding="async">
+        </figure>
+        <figure class="clinic__slide" role="group" aria-roledescription="slide" aria-label="2 of 3: Consultation room" aria-hidden="true" data-label="Consultation room">
+          <img src="/assets/images/clinic/consultation-room.jpg" alt="Dr. Ranjit Thorat at his desk in the consultation room" width="1100" height="1467" loading="lazy" decoding="async">
+        </figure>
+        <figure class="clinic__slide" role="group" aria-roledescription="slide" aria-label="3 of 3: Clinic entrance" aria-hidden="true" data-label="Clinic entrance">
+          <img src="/assets/images/clinic/entrance.jpg" alt="The frosted glass entrance doors of Thorat Modern Homeopathy" width="1100" height="1467" loading="lazy" decoding="async">
+        </figure>
+      </div>
+      <div class="clinic__controls" hidden>
+        <span class="clinic__caption" data-clinic-caption>Reception</span>
+        <span class="clinic__count" data-clinic-count aria-hidden="true">01 / 03</span>
+        <div class="clinic__buttons">
+          <button type="button" data-clinic-prev aria-label="Previous clinic photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" data-clinic-toggle aria-label="Pause automatic photos">
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-clinic-pause><path d="M9 6v12M15 6v12"/></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true" data-clinic-play hidden><path d="m9 5 10 7-10 7Z"/></svg>
+          </button>
+          <button type="button" data-clinic-next aria-label="Next clinic photo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <span class="clinic__sr-only" role="status" aria-live="polite" data-clinic-status></span>
+    </div>
+
+    <div class="clinic__copy">
+      <p class="clinic__eyebrow">Our clinic</p>
+      <h2 id="clinic-heading">A welcoming<br>space in Daund.</h2>
+      <p class="clinic__intro">Visit Thorat Homeopathy Clinic for individual consultations and follow-up visits.</p>
+      <div class="clinic__address">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <address>Janta Colony, opposite Deshmukh Garaj,<br>Daund, Maharashtra.</address>
+      </div>
+      <a class="clinic__directions" href="https://maps.app.goo.gl/BMD7MJegjeVFtAm37" target="_blank" rel="noopener noreferrer">
+        Get directions
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        <span class="clinic__sr-only"> (opens Google Maps in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/our-clinic.js" defer></script>

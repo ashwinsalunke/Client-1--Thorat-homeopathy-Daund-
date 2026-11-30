@@ -1,21 +1,34 @@
-"""Serve the existing section snippets as a local review page."""
+"""Serve the clinic's section-by-section local review page and public assets."""
 
 import argparse
+import mimetypes
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SNIPPETS = (
     ROOT / "Coastal Teal - Elementor.html",
+    ROOT / "sections/our-clinic.html",
     ROOT / "Coastal Teal - Instagram Reels Elementor.html",
 )
 
 
 class PreviewHandler(BaseHTTPRequestHandler):
     def do_GET(self):
-        if urlsplit(self.path).path != "/":
+        request_path = unquote(urlsplit(self.path).path)
+        if request_path.startswith("/assets/"):
+            asset_root = (ROOT / "assets").resolve()
+            asset = (ROOT / request_path.lstrip("/")).resolve()
+            if not asset.is_relative_to(asset_root) or not asset.is_file() or any(
+                part.startswith(".") for part in asset.relative_to(asset_root).parts
+            ):
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            self.send_content(asset.read_bytes(), mimetypes.guess_type(asset.name)[0] or "application/octet-stream")
+            return
+        if request_path != "/":
             self.send_error(HTTPStatus.NOT_FOUND)
             return
 
@@ -33,12 +46,16 @@ class PreviewHandler(BaseHTTPRequestHandler):
 </body>
 </html>""".encode("utf-8")
 
+        self.send_content(page, "text/html; charset=utf-8")
+
+    def send_content(self, content, content_type):
         self.send_response(HTTPStatus.OK)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
-        self.send_header("Content-Length", str(len(page)))
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(page)
+        self.wfile.write(content)
 
 
 def main():

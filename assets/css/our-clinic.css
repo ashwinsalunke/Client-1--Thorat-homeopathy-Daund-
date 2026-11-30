@@ -1,0 +1,159 @@
+.clinic {
+  --clinic-ink: #0d4645;
+  --clinic-teal: #125953;
+  --clinic-paper: #fafffb;
+  --clinic-line: #c6dcd5;
+  color: var(--clinic-ink);
+  background: var(--clinic-paper);
+  font: 400 1rem/1.65 "DM Sans", sans-serif;
+  scroll-margin-top: var(--tc-anchor-offset, 105px);
+}
+.clinic *, .clinic *::before, .clinic *::after { box-sizing: border-box; }
+.clinic [hidden] { display: none !important; }
+.clinic__inner {
+  width: min(100%, 1248px);
+  margin-inline: auto;
+  padding: 88px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 88px);
+  align-items: center;
+}
+.clinic__gallery, .clinic__copy { min-width: 0; }
+.clinic__photos {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #e6eeea;
+  isolation: isolate;
+}
+.clinic__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  z-index: 0;
+  transition: opacity 700ms ease-in-out;
+}
+.clinic__slide.is-previous { opacity: 1; z-index: 1; }
+.clinic__slide.is-active { opacity: 1; z-index: 2; }
+.clinic__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.clinic__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+}
+.clinic__caption { font-size: 14px; font-weight: 500; }
+.clinic__count { margin-left: auto; font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.clinic__buttons { display: flex; flex: none; gap: 8px; }
+.clinic__buttons button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--clinic-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--clinic-ink);
+  cursor: pointer;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.clinic svg {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clinic__eyebrow {
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.clinic__eyebrow::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-top: 13px;
+  border-radius: 4px;
+  background: #a9d5cb;
+}
+.clinic h2 {
+  margin: 0;
+  color: var(--clinic-ink);
+  font: 600 clamp(36px, 3.8vw, 52px)/1.08 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.045em;
+}
+.clinic__intro { margin: 22px 0 26px; max-width: 400px; font-size: 18px; }
+.clinic__address { display: flex; align-items: flex-start; gap: 12px; }
+.clinic__address svg { margin-top: 3px; }
+.clinic__address address { font-style: normal; line-height: 1.65; font-size: 15px; }
+.clinic__directions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 52px;
+  margin-top: 28px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--clinic-teal);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+.clinic__directions svg { width: 20px; height: 20px; }
+.clinic :focus-visible { outline: 3px solid #328575; outline-offset: 4px; }
+.clinic__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@media (hover: hover) {
+  .clinic__buttons button:hover { background: #e6f2ed; border-color: #79a99b; }
+  .clinic__directions:hover { background: #094844; color: #fff; transform: translateY(-2px); }
+}
+@media (max-width: 900px) {
+  .clinic__inner { padding: 64px 32px; gap: 36px; }
+  .clinic__photos { aspect-ratio: 4 / 5; }
+  .clinic__controls { flex-wrap: wrap; gap: 8px; }
+  .clinic__buttons { margin-left: auto; }
+}
+@media (max-width: 640px) {
+  .clinic__inner { grid-template-columns: minmax(0, 1fr); padding: 48px 24px 56px; gap: 32px; }
+  .clinic__photos { aspect-ratio: 1 / 1; border-radius: 20px; }
+  .clinic h2 { font-size: clamp(34px, 9.6vw, 44px); }
+  .clinic__eyebrow { margin-bottom: 18px; }
+  .clinic__intro { margin-top: 18px; font-size: 17px; }
+  .clinic__count { display: none; }
+  .clinic__caption { max-width: 45%; }
+  .clinic__controls { flex-wrap: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clinic__slide, .clinic__directions, .clinic__buttons button { transition: none; }
+  .clinic__directions:hover { transform: none; }
+}

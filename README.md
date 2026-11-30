@@ -8,7 +8,11 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | --- | --- |
 | `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
-| `scripts/preview.py` | Local preview that reads both existing HTML snippets on each refresh. |
+| `sections/our-clinic.html` | Approved split-layout clinic section with a photo carousel. |
+| `assets/css/our-clinic.css` | Responsive clinic layout and crossfade styles. |
+| `assets/js/our-clinic.js` | Five-second rotation, manual controls, and accessible pause behavior. |
+| `assets/images/clinic/` | Local reception, consultation room, and entrance photos. |
+| `scripts/preview.py` | Local preview that assembles the sections on each refresh and serves public assets. |
 | `.gitignore` | Excludes credentials, local files, and the existing design exports and source photos. |
 
 The two snippets use browser-native HTML, CSS, and JavaScript. They have no package manager, build command, or server runtime. The preview needs Python 3. The snippets load fonts from Google Fonts and the hero image from an external URL, so those assets need internet access. The original design exports are kept in the local workspace as visual references.
@@ -22,7 +26,13 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The baseline preview contains the hero and reels only. `#home` and `#instagram` resolve in the preview. Links to `#our-clinic`, `#treatments`, `#doctor`, `#youtube`, and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, and reels. `#home`, `#our-clinic`, and `#instagram` resolve in the preview. Links to `#treatments`, `#doctor`, `#youtube`, and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+
+### Clinic content and photos
+
+Edit the clinic introduction and address in `sections/our-clinic.html`. Keep image alternatives and captions accurate when replacing photos in `assets/images/clinic/`. These three public-facing photos were copied from the clinic's Google Business Profile assets used during design review; the local originals remain intact.
+
+The gallery changes photos every five seconds with a 700 ms opacity transition. Hover pauses it temporarily. Keyboard focus, manual navigation, or the pause button stops rotation until Play is selected. It also stops while outside the viewport or in a hidden browser tab. Reduced-motion preferences disable autoplay by default and remove transitions. Without JavaScript, the first photo and clinic information remain visible. Change `interval` in `assets/js/our-clinic.js` to adjust the timing.
 
 ## Branches and releases
 
