@@ -10,8 +10,10 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Approved split-layout clinic section with a photo carousel. |
 | `content/conditions.json` | Clinic sign topics, category groups, summaries and patient information sources. |
+| `content/treatment-cards.json` | Homepage card labels, descriptions, navigation targets and artwork names. |
 | `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
 | `assets/css/treatments.css` | Treatment cards, directory and condition page styles. |
+| `assets/images/treatments/` | Icons and banner artwork from the supplied treatment section design. |
 | `assets/css/our-clinic.css` | Responsive clinic layout and crossfade styles. |
 | `assets/js/our-clinic.js` | Five-second rotation, manual controls, and accessible pause behavior. |
 | `assets/images/clinic/` | Local reception, consultation room, and entrance photos. |
@@ -33,7 +35,7 @@ The preview contains the hero, Our Clinic, treatments and reels. `#home`, `#our-
 
 ### Treatment directory
 
-Open `/conditions/` for the full directory. Each topic has a separate `/conditions/<slug>/` URL, an HTML title and description, and a patient information source. Edit `content/conditions.json` to maintain the topics. Within each group, `featured` determines which topics appear on the homepage. Each topic entry contains the slug, title, summary, preparation guidance, source URL, and an optional flag for topics where medical care comes first.
+Choose **Our Treatments** above the homepage cards to open `/conditions/`. Each topic has a separate `/conditions/<slug>/` URL, an HTML title and description, and a patient information source. Maintain the homepage cards in `content/treatment-cards.json` and the directory topics in `content/conditions.json`. Each topic entry contains the slug, title, summary, preparation guidance, source URL, and an optional flag for topics where medical care comes first. Groups marked `information_only` contain general health information.
 
 To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include `assets/css/treatments.css` at the same path in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
 

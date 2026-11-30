@@ -2,7 +2,6 @@
   {
     "name": "Skin & hair",
     "icon": "skin",
-    "featured": ["acne", "psoriasis", "hair-concerns"],
     "topics": [
       ["skin-conditions", "Skin conditions", "Rashes, itching and changes in skin colour or texture can have many causes. A healthcare professional can assess a persistent or changing skin concern.", "Note when the change appeared and whether it followed a new product or medicine.", "https://medlineplus.gov/skinconditions.html"],
       ["acne", "Acne", "Acne can cause blackheads, whiteheads and inflamed spots. It often affects the face, chest or back.", "Make a list of skin products and medicines you have tried, and mention any scarring.", "https://www.nhs.uk/conditions/acne/"],
@@ -14,7 +13,6 @@
   {
     "name": "Breathing & sinuses",
     "icon": "lungs",
-    "featured": ["asthma", "sinusitis", "tonsil-problems"],
     "topics": [
       ["colds", "Colds", "The common cold is a viral infection that can cause a runny nose, sore throat and cough.", "Note when symptoms started and whether they are improving or getting worse.", "https://www.nhs.uk/conditions/common-cold/"],
       ["sinusitis", "Sinusitis", "Sinusitis is swelling of the sinuses. Symptoms can include a blocked nose and pressure around the cheeks, eyes or forehead.", "Track how long the pressure and congestion last and whether they keep returning.", "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"],
@@ -25,7 +23,6 @@
   {
     "name": "Digestive health",
     "icon": "stomach",
-    "featured": ["piles", "anal-fissures", "colitis"],
     "topics": [
       ["digestive-conditions", "Digestive conditions", "Digestive symptoms can include bloating, abdominal discomfort and changes in bowel habits. These symptoms can come from several different conditions.", "Keep a record of when symptoms happen, their relation to meals and any changes in bowel habits.", "https://medlineplus.gov/digestivediseases.html"],
       ["piles", "Piles (haemorrhoids)", "Piles are swollen blood vessels around the anus or inside the lower rectum. They can cause itching, discomfort or bleeding.", "Mention pain, any change in bowel habits and any bleeding. A clinician can check whether the bleeding has another cause.", "https://www.nhs.uk/conditions/piles-haemorrhoids/"],
@@ -36,7 +33,6 @@
   {
     "name": "Liver & gallbladder",
     "icon": "liver",
-    "featured": ["gallbladder-conditions", "jaundice", "pancreatitis"],
     "topics": [
       ["gallbladder-conditions", "Gallbladder conditions", "Gallstones are one common gallbladder condition. Some cause no symptoms, while a blocked duct can cause abdominal pain.", "Bring any ultrasound report and note where the pain is and how long it lasts.", "https://www.nhs.uk/conditions/gallstones/"],
       ["jaundice", "Jaundice", "Jaundice is yellowing of the skin or the whites of the eyes. It can be a sign of an underlying medical condition that needs assessment.", "Tell your healthcare professional when the yellowing started and bring your medication list and recent blood tests.", "https://www.nhs.uk/conditions/jaundice/", true],
@@ -46,7 +42,6 @@
   {
     "name": "Heart & circulation",
     "icon": "heart",
-    "featured": ["high-blood-pressure", "high-cholesterol", "heart-disease"],
     "topics": [
       ["high-blood-pressure", "High blood pressure", "High blood pressure often has no noticeable symptoms. Regular readings help your clinician monitor it.", "Bring dated blood pressure readings and the names and doses of medicines you take.", "https://www.nhs.uk/conditions/high-blood-pressure/"],
       ["heart-disease", "Heart disease", "Heart disease covers several conditions. Coronary heart disease involves reduced blood flow to the heart muscle and is one common type.", "Keep your cardiology reports and current medications available, and follow your cardiology team's care plan.", "https://www.nhs.uk/conditions/coronary-heart-disease/", true],
@@ -56,7 +51,6 @@
   {
     "name": "Hormones & metabolism",
     "icon": "thyroid",
-    "featured": ["diabetes", "thyroid-conditions", "gland-disorders"],
     "topics": [
       ["diabetes", "Diabetes", "Diabetes affects how the body controls blood glucose. The type of diabetes and your individual circumstances guide the care you need.", "Bring glucose records, your latest HbA1c if available and a list of your diabetes medicines.", "https://www.nhs.uk/conditions/diabetes/"],
       ["thyroid-conditions", "Thyroid conditions", "The thyroid can produce too much or too little hormone. Blood tests help your clinician diagnose and monitor thyroid conditions.", "Bring any thyroid blood tests, ultrasound results and details of your current medication.", "https://medlineplus.gov/thyroiddiseases.html"],
@@ -66,7 +60,6 @@
   {
     "name": "Joints & spine",
     "icon": "joint",
-    "featured": ["arthritis", "rheumatoid-arthritis", "spine-conditions"],
     "topics": [
       ["arthritis", "Arthritis", "Arthritis refers to conditions that affect the joints. Pain and stiffness are common, and different types of arthritis need different care.", "Note which joints feel stiff and whether the stiffness changes with activity or time of day.", "https://www.nhs.uk/conditions/arthritis/"],
       ["rheumatoid-arthritis", "Rheumatoid arthritis", "Rheumatoid arthritis is an autoimmune condition that can cause swollen, painful and stiff joints. A rheumatology team can help manage it.", "Bring your rheumatology reports, medication list and details of any recent joint flare.", "https://www.nhs.uk/conditions/rheumatoid-arthritis/"],
@@ -76,7 +69,6 @@
   {
     "name": "Kidney & bladder",
     "icon": "kidneys",
-    "featured": ["kidney-stones", "bladder-conditions", "kidney-failure"],
     "topics": [
       ["kidney-stones", "Kidney stones", "Kidney stones are hard deposits that form in the kidneys. A stone moving into the urinary tract can cause severe pain.", "Bring any scan report and mention prior stones, infections or procedures.", "https://www.nhs.uk/conditions/kidney-stones/"],
       ["bladder-conditions", "Bladder conditions", "Bladder concerns can include needing to urinate frequently, pain during urination or leakage. These symptoms can have different causes.", "Note how often symptoms occur and bring any urine test reports you already have.", "https://medlineplus.gov/bladderdiseases.html"],
@@ -86,7 +78,6 @@
   {
     "name": "Reproductive health",
     "icon": "reproductive",
-    "featured": ["menstrual-concerns", "sperm-disorders", "infertility"],
     "topics": [
       ["menstrual-concerns", "Menstrual concerns", "Changes in cycle timing, bleeding or pain can have many causes. A history of your cycles can help a clinician assess what has changed.", "Bring cycle dates and note how bleeding or pain affects your daily activities.", "https://medlineplus.gov/menstruation.html"],
       ["sperm-disorders", "Sperm disorders", "Low sperm count or changes in how sperm move or are shaped can contribute to difficulty conceiving. Semen analysis is one part of a fertility assessment.", "Bring any semen analysis results and details of a previous fertility assessment.", "https://www.nhs.uk/conditions/low-sperm-count/"],
@@ -96,7 +87,6 @@
   {
     "name": "Children & pregnancy",
     "icon": "family",
-    "featured": ["child-health", "pregnancy-questions"],
     "topics": [
       ["child-health", "Children’s health", "A child's age, growth and health history help their clinician understand a new concern. Keep regular paediatric care and vaccinations current.", "Bring your child's vaccination or growth record and note any recent changes in symptoms, activity or appetite.", "https://medlineplus.gov/childrenshealth.html"],
       ["pregnancy-questions", "Pregnancy-related questions", "Antenatal care helps monitor your health and your baby's development. Check with your maternity clinician before taking any medicines or supplements in pregnancy.", "Have your antenatal record, due date and list of medicines or supplements with you.", "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/", true]
@@ -105,7 +95,6 @@
   {
     "name": "Fever & infections",
     "icon": "infection",
-    "featured": ["fever", "viral-infections", "dengue"],
     "topics": [
       ["fever", "Fever", "Fever is a raised body temperature that can occur with many different illnesses. Its duration and associated symptoms help a clinician assess it.", "Record the temperature, when it was taken and any other symptoms.", "https://medlineplus.gov/fever.html"],
       ["communicable-illnesses", "Communicable illnesses", "Some infections can spread between people. How an infection spreads and the precautions it needs vary by illness.", "Tell your clinician about recent contact with someone who was ill and any travel or known exposure.", "https://medlineplus.gov/infectiousdiseases.html"],
@@ -120,9 +109,24 @@
   {
     "name": "Cancer information",
     "icon": "care",
-    "featured": ["cancer"],
     "topics": [
       ["cancer", "Cancer", "Cancer includes many different diseases and treatment depends on the type and stage. An oncology team can explain your diagnosis and recommended options.", "Discuss any complementary products with your oncology team and share a list of everything you take.", "https://www.cancer.gov/about-cancer/understanding/what-is-cancer", true]
+    ]
+  },
+  {
+    "name": "Additional health information",
+    "icon": "info",
+    "information_only": true,
+    "topics": [
+      ["general-health", "Immunity & general health", "The immune system helps protect the body from infections. A healthcare professional can assess repeated or unusually severe infections.", "Note when you were ill, how long it lasted and whether any infections were confirmed by testing.", "https://medlineplus.gov/immunesystemanddisorders.html"],
+      ["mental-wellness", "Mental wellness", "Mental health includes emotional, psychological and social well-being. Persistent changes in mood, sleep or daily functioning can be discussed with a qualified mental health professional.", "Note when the changes started and how they affect sleep, work, school or relationships.", "https://medlineplus.gov/mentalhealth.html"],
+      ["ear-nose-and-throat", "Ear, nose & throat concerns", "Ear, nose and throat conditions can affect hearing, breathing or swallowing. A healthcare professional can help identify the cause of persistent symptoms.", "Note which symptoms began first and bring the results of any hearing checks, throat tests or other investigations.", "https://medlineplus.gov/earnoseandthroat.html"],
+      ["headache-and-migraine", "Headache & migraine", "Migraine can involve recurring headaches, nausea and sensitivity to light or sound. Other types of headache can cause a different pattern of symptoms.", "A headache diary can record when pain starts, how long it lasts and which symptoms occur with it.", "https://www.nhs.uk/conditions/migraine/"],
+      ["allergies", "Allergies", "Allergies occur when the immune system reacts to a substance such as pollen, dust or a food. The timing and pattern of symptoms can help identify a trigger.", "Note what you were exposed to, how quickly symptoms began and how long they lasted.", "https://www.nhs.uk/conditions/allergies/"],
+      ["weight-management", "Weight management", "Weight can be affected by factors including health conditions, medicines, sleep and activity. A healthcare professional can help you consider goals that fit your circumstances.", "Bring questions about recent weight changes, current medicines and any habits you want help with.", "https://www.niddk.nih.gov/health-information/weight-management"],
+      ["eye-concerns", "Eye concerns", "Redness, irritation and changes in vision can have several causes. An eye-care professional can examine the eye and check vision.", "Note whether symptoms affect one or both eyes and bring your glasses or contact lens prescription if available.", "https://medlineplus.gov/eyediseases.html"],
+      ["mens-health", "Men’s health", "Men’s health includes physical and mental well-being, sexual and reproductive health, and preventive care. Concerns such as ongoing fatigue can have several possible causes.", "Bring a list of any medicines and supplements you take and make a note of the questions you want to raise.", "https://medlineplus.gov/menshealth.html"],
+      ["womens-health", "Women’s health", "Health and screening needs can change over a lifetime. Menstrual concerns, fertility questions and menopause may each need a different assessment.", "Note any changes in your cycle or symptoms and bring relevant test results or screening records.", "https://medlineplus.gov/womenshealth.html"]
     ]
   }
 ]

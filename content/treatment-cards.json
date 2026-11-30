@@ -1,0 +1,122 @@
+[
+  {
+    "image": "immunity",
+    "title": "Immunity & General Health",
+    "description": "Immune health and general wellness",
+    "href": "/conditions/general-health/"
+  },
+  {
+    "image": "digestive",
+    "title": "Digestive Disorders",
+    "description": "Acidity, bloating, constipation, indigestion",
+    "href": "/conditions/#category-stomach"
+  },
+  {
+    "image": "respiratory",
+    "title": "Respiratory Care",
+    "description": "Cough, cold, asthma, allergies, sinusitis",
+    "href": "/conditions/#category-lungs"
+  },
+  {
+    "image": "skin",
+    "title": "Skin Problems",
+    "description": "Acne, eczema, allergic rashes, fungal infections",
+    "href": "/conditions/#category-skin"
+  },
+  {
+    "image": "joint",
+    "title": "Joint & Bone Health",
+    "description": "Arthritis, joint pain, back pain, stiffness",
+    "href": "/conditions/#category-joint"
+  },
+  {
+    "image": "mental-wellness",
+    "title": "Mental Wellness",
+    "description": "Stress, anxiety, low mood, sleep issues",
+    "href": "/conditions/mental-wellness/"
+  },
+  {
+    "image": "hormonal",
+    "title": "Hormonal Disorders",
+    "description": "Thyroid, PCOS, menstrual problems, menopause",
+    "href": "/conditions/#category-thyroid"
+  },
+  {
+    "image": "child",
+    "title": "Child Health",
+    "description": "Frequent colds, growth & development",
+    "href": "/conditions/child-health/"
+  },
+  {
+    "image": "ent",
+    "title": "ENT Problems",
+    "description": "Ear infections, throat infections, tonsils, nasal allergies",
+    "href": "/conditions/ear-nose-and-throat/"
+  },
+  {
+    "image": "migraine",
+    "title": "Headache & Migraine",
+    "description": "Recurrent headache, migraine, tension headache",
+    "href": "/conditions/headache-and-migraine/"
+  },
+  {
+    "image": "urinary",
+    "title": "Urinary Disorders",
+    "description": "Recurring UTI, burning urination, bladder concerns",
+    "href": "/conditions/#category-kidneys"
+  },
+  {
+    "image": "liver",
+    "title": "Liver Care",
+    "description": "Fatty liver and questions about liver health",
+    "href": "/conditions/#category-liver"
+  },
+  {
+    "image": "heart",
+    "title": "Heart & Circulatory Health",
+    "description": "Blood pressure, circulation and heart wellness",
+    "href": "/conditions/#category-heart"
+  },
+  {
+    "image": "allergies",
+    "title": "Allergies",
+    "description": "Dust, pollen, food and seasonal allergies",
+    "href": "/conditions/allergies/"
+  },
+  {
+    "image": "infections",
+    "title": "Recurrent Infections",
+    "description": "Frequent fever, cold, cough and viral infections",
+    "href": "/conditions/#category-infection"
+  },
+  {
+    "image": "weight",
+    "title": "Weight Management",
+    "description": "Healthy habits and sustainable weight goals",
+    "href": "/conditions/weight-management/"
+  },
+  {
+    "image": "hair",
+    "title": "Hair Problems",
+    "description": "Hair fall, dandruff, premature greying",
+    "href": "/conditions/hair-concerns/"
+  },
+  {
+    "image": "eye",
+    "title": "Eye Care",
+    "description": "Eye strain, redness, allergic eye problems",
+    "href": "/conditions/eye-concerns/"
+  },
+  {
+    "image": "men",
+    "title": "Men’s Health",
+    "description": "Vitality, stamina and general wellness",
+    "href": "/conditions/mens-health/"
+  },
+  {
+    "image": "women",
+    "title": "Women’s Health",
+    "description": "Menstrual health, PCOS, menopause and related concerns",
+    "href": "/conditions/womens-health/"
+  }
+]

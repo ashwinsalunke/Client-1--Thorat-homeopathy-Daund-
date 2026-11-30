@@ -38,6 +38,7 @@ ICON_PATHS = {
     "family": "M20 12a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-9-8c2 1 3 3 1 5m-3 4h.01m6 0h.01M9 16c2 2 4 2 6 0",
     "infection": "M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2m0 5a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM10 10h.01m4 2h.01m-3 3h.01",
     "care": "M7 22c3-4 8-10 10-15 1-4-2-5-5-5S6 3 7 7c2 5 7 11 10 15m-9-17c2 2 6 2 8 0",
+    "info": "M12 11v5m0-8h.01m9 4a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
     "arrow": "M4 12h15m-6-6 6 6-6 6",
 }
 
@@ -66,59 +67,78 @@ def topic_link(topic):
     return f'<a href="/conditions/{escape(topic.slug)}/">{escape(topic.title)}</a>'
 
 
-def cards(groups, featured_only=False):
+def cards(groups):
     markup = []
-    heading = "h3" if featured_only else "h2"
     for group in groups:
-        topics = group["topics"]
-        if featured_only:
-            by_slug = {topic.slug: topic for topic in topics}
-            topics = [by_slug[slug] for slug in group["featured"]]
-        links = "".join(f"<li>{topic_link(topic)}</li>" for topic in topics)
+        links = "".join(f"<li>{topic_link(topic)}</li>" for topic in group["topics"])
         markup.append(f"""
       <article class="treatment-card" id="category-{group['icon']}">
         <span class="treatment-card__icon">{icon(group['icon'])}</span>
         <div class="treatment-card__content">
-          <{heading}>{escape(group['name'])}</{heading}>
+          <h2>{escape(group['name'])}</h2>
           <ul>{links}</ul>
         </div>
       </article>""")
     return "".join(markup)
 
 
-def booking_link():
-    return f'<a class="treatment-button treatment-button--light" href="{escape(BOOKING_URL)}">Book a consultation {icon("arrow")}</a>'
+def booking_link(label="Book a consultation"):
+    return f'<a class="treatment-button treatment-button--light" href="{escape(BOOKING_URL)}">{escape(label)} {icon("arrow")}</a>'
 
 
-def banner(heading="h2"):
+def banner():
     return f"""
     <div class="treatment-banner">
       <span class="treatment-banner__icon">{icon("leaf")}</span>
       <div>
-        <{heading}>Homeopathy consultations in Daund</{heading}>
+        <h2>Homeopathy consultations in Daund</h2>
         <p>Meet with Dr. Thorat to discuss your health history and questions.</p>
       </div>
       {booking_link()}
     </div>"""
 
 
-def homepage_section(groups):
+def showcase_cards():
+    entries = json.loads((ROOT / "content/treatment-cards.json").read_text(encoding="utf-8"))
+    markup = []
+    for entry in entries:
+        image = escape(entry["image"])
+        markup.append(f"""
+      <a class="treatment-showcase__card" href="{escape(entry['href'])}" aria-labelledby="treatment-{image}" aria-describedby="treatment-{image}-description">
+        <img class="treatment-showcase__icon" src="/assets/images/treatments/{image}.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+        <div>
+          <h3 id="treatment-{image}">{escape(entry['title'])}</h3>
+          <p id="treatment-{image}-description">{escape(entry['description'])}</p>
+        </div>
+      </a>""")
+    return "".join(markup)
+
+
+def homepage_section():
     return f"""
 <link rel="stylesheet" href="/assets/css/treatments.css">
-<section class="treatments treatment-theme" id="treatments" aria-labelledby="treatments-title">
-  <div class="treatment-wrap">
-    <div class="treatment-heading">
-      <p class="treatment-label">{icon("leaf")} Our Treatments</p>
-      <h2 id="treatments-title">Explore <span>health concerns</span></h2>
-      <p>Browse the clinic’s listed topics and see what information to have ready.</p>
+<section class="treatment-showcase treatment-theme" id="treatments" aria-labelledby="treatments-title">
+  <div class="treatment-showcase__inner">
+    <div class="treatment-showcase__header">
+      <a class="treatment-showcase__label" href="/conditions/" aria-label="Our Treatments, view all conditions">
+        <img src="/assets/images/treatments/label-leaf.webp" alt="" width="26" height="23"> Our Treatments
+      </a>
+      <h2 id="treatments-title">Conditions &amp; <span>Homeopathy Consultations</span></h2>
+      <p>Browse common health concerns and prepare questions for a homeopathy consultation at our Daund clinic.</p>
     </div>
-    <div class="treatment-grid">
-      {cards(groups, featured_only=True)}
+    <div class="treatment-showcase__grid">
+      {showcase_cards()}
     </div>
-    <div class="treatment-actions">
-      <a class="treatment-button treatment-button--outline" href="/conditions/">View all conditions {icon("arrow")}</a>
+    <div class="treatment-showcase__banner">
+      <div class="treatment-showcase__banner-mark">
+        <img src="/assets/images/treatments/banner-leaf.webp" alt="" width="69" height="73" loading="lazy" decoding="async">
+      </div>
+      <div class="treatment-showcase__banner-copy">
+        <h3>Personalized Homeopathic Care</h3>
+        <p>Meet with Dr. Thorat to discuss your symptoms, health history, and care options.</p>
+      </div>
+      {booking_link("Book a Consultation")}
     </div>
-    {banner("h3")}
   </div>
 </section>"""
 
@@ -153,11 +173,11 @@ def page(title, description, body):
 
 
 def directory_page(groups):
-    return page("Treatment directory", "Browse the conditions listed by Thorat Homeopathy Clinic in Daund, with a patient information page for each topic.", f"""
+    return page("Treatment directory", "Browse conditions listed at Thorat Homeopathy Clinic in Daund and additional patient information on common health concerns.", f"""
     <nav class="condition-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Treatment directory</span></nav>
     <div class="treatment-heading treatment-heading--left">
       <h1>Treatment directory</h1>
-      <p>Browse the clinic’s listed topics by category.</p>
+      <p>Browse the clinic’s listed topics and additional health information by category.</p>
     </div>
     <div class="treatment-grid">
       {cards(groups)}
@@ -167,7 +187,8 @@ def directory_page(groups):
 
 def detail_page(topic, group):
     source_name = SOURCE_NAMES[urlsplit(topic.source).hostname]
-    related = [item for item in group["topics"] if item != topic][:3]
+    information_only = group.get("information_only", False)
+    related = [] if information_only else [item for item in group["topics"] if item != topic][:3]
     related_section = (
         f'<section class="condition-related"><h2>Related topics</h2>'
         f'<ul>{"".join(f"<li>{topic_link(item)}</li>" for item in related)}</ul></section>'
@@ -179,6 +200,7 @@ def detail_page(topic, group):
           <h2>Medical care first</h2>
           <p>Contact an appropriate medical professional for assessment and treatment. Follow the care plan agreed with your treating team.</p>
         </aside>"""
+    consultation = banner() if not topic.medical_first and not information_only else ""
 
     return page(topic.title, topic.summary, f"""
     <nav class="condition-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/conditions/">Treatment directory</a><span aria-hidden="true">/</span><span aria-current="page">{escape(topic.title)}</span></nav>
@@ -200,7 +222,7 @@ def detail_page(topic, group):
         <a href="https://www.nccih.nih.gov/health/homeopathy">Read the NIH overview of homeopathy.</a>
       </p>
     </article>
-    {banner() if not topic.medical_first else ''}""")
+    {consultation}""")
 
 
 def render_path(path):

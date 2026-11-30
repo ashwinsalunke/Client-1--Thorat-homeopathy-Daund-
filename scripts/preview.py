@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from conditions import homepage_section, load_groups, render_path
+from conditions import homepage_section, render_path
 
 ROOT = Path(__file__).resolve().parents[1]
 SNIPPETS = (
@@ -42,7 +42,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
             return
 
         sections = [path.read_text(encoding="utf-8") for path in SNIPPETS]
-        sections.insert(2, homepage_section(load_groups()))
+        sections.insert(2, homepage_section())
         content = "\n".join(sections)
         page = f"""<!doctype html>
 <html lang="en">
