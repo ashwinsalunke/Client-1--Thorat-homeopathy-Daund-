@@ -9,6 +9,9 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Approved split-layout clinic section with a photo carousel. |
+| `content/conditions.json` | Clinic sign topics, category groups, summaries and patient information sources. |
+| `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
+| `assets/css/treatments.css` | Treatment cards, directory and condition page styles. |
 | `assets/css/our-clinic.css` | Responsive clinic layout and crossfade styles. |
 | `assets/js/our-clinic.js` | Five-second rotation, manual controls, and accessible pause behavior. |
 | `assets/images/clinic/` | Local reception, consultation room, and entrance photos. |
@@ -26,7 +29,13 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The preview contains the hero, Our Clinic, and reels. `#home`, `#our-clinic`, and `#instagram` resolve in the preview. Links to `#treatments`, `#doctor`, `#youtube`, and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, treatments and reels. `#home`, `#our-clinic`, `#treatments` and `#instagram` resolve in the preview. Links to `#doctor`, `#youtube` and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+
+### Treatment directory
+
+Open `/conditions/` for the full directory. Each topic has a separate `/conditions/<slug>/` URL, an HTML title and description, and a patient information source. Edit `content/conditions.json` to maintain the topics. Within each group, `featured` determines which topics appear on the homepage. Each topic entry contains the slug, title, summary, preparation guidance, source URL, and an optional flag for topics where medical care comes first.
+
+To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include `assets/css/treatments.css` at the same path in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
 
 ### Clinic content and photos
 

@@ -1,0 +1,128 @@
+[
+  {
+    "name": "Skin & hair",
+    "icon": "skin",
+    "featured": ["acne", "psoriasis", "hair-concerns"],
+    "topics": [
+      ["skin-conditions", "Skin conditions", "Rashes, itching and changes in skin colour or texture can have many causes. A healthcare professional can assess a persistent or changing skin concern.", "Note when the change appeared and whether it followed a new product or medicine.", "https://medlineplus.gov/skinconditions.html"],
+      ["acne", "Acne", "Acne can cause blackheads, whiteheads and inflamed spots. It often affects the face, chest or back.", "Make a list of skin products and medicines you have tried, and mention any scarring.", "https://www.nhs.uk/conditions/acne/"],
+      ["psoriasis", "Psoriasis", "Psoriasis is a long-term condition that can cause thick, scaly patches of skin. It can affect the scalp and nails as well as other areas.", "Mention where patches appear and whether you also have joint pain or stiffness.", "https://www.nhs.uk/conditions/psoriasis/"],
+      ["warts", "Warts", "Warts are small growths on the skin caused by a virus. They can occur on the hands or on the soles of the feet.", "Note where the growth is, how long it has been there and whether it hurts or has changed.", "https://www.nhs.uk/conditions/warts-and-verrucas/"],
+      ["hair-concerns", "Hair concerns", "Hair loss can be gradual, sudden or patchy. Illness and other health changes can sometimes affect how much hair you shed.", "Note when shedding or thinning started and bring a list of recent medication changes.", "https://www.nhs.uk/symptoms/hair-loss/"]
+    ]
+  },
+  {
+    "name": "Breathing & sinuses",
+    "icon": "lungs",
+    "featured": ["asthma", "sinusitis", "tonsil-problems"],
+    "topics": [
+      ["colds", "Colds", "The common cold is a viral infection that can cause a runny nose, sore throat and cough.", "Note when symptoms started and whether they are improving or getting worse.", "https://www.nhs.uk/conditions/common-cold/"],
+      ["sinusitis", "Sinusitis", "Sinusitis is swelling of the sinuses. Symptoms can include a blocked nose and pressure around the cheeks, eyes or forehead.", "Track how long the pressure and congestion last and whether they keep returning.", "https://www.nhs.uk/conditions/sinusitis-sinus-infection/"],
+      ["tonsil-problems", "Tonsil problems", "Inflamed tonsils can cause a sore throat and difficulty swallowing. Tonsillitis can be caused by a virus or bacteria.", "Note how often you get throat symptoms and bring the results of any prior throat tests.", "https://www.nhs.uk/conditions/tonsillitis/"],
+      ["asthma", "Asthma", "Asthma affects the airways and can cause wheezing, cough, tightness in the chest and shortness of breath.", "Bring your inhaler names and asthma action plan. Follow the plan from your treating clinician.", "https://www.nhs.uk/conditions/asthma/"]
+    ]
+  },
+  {
+    "name": "Digestive health",
+    "icon": "stomach",
+    "featured": ["piles", "anal-fissures", "colitis"],
+    "topics": [
+      ["digestive-conditions", "Digestive conditions", "Digestive symptoms can include bloating, abdominal discomfort and changes in bowel habits. These symptoms can come from several different conditions.", "Keep a record of when symptoms happen, their relation to meals and any changes in bowel habits.", "https://medlineplus.gov/digestivediseases.html"],
+      ["piles", "Piles (haemorrhoids)", "Piles are swollen blood vessels around the anus or inside the lower rectum. They can cause itching, discomfort or bleeding.", "Mention pain, any change in bowel habits and any bleeding. A clinician can check whether the bleeding has another cause.", "https://www.nhs.uk/conditions/piles-haemorrhoids/"],
+      ["anal-fissures", "Anal fissures", "An anal fissure is a small tear near the opening of the anus. It can cause sharp pain with bowel movements and some bleeding.", "Note whether pain occurs during or after a bowel movement and whether stools have become harder.", "https://www.nhs.uk/conditions/anal-fissure/"],
+      ["colitis", "Colitis", "Colitis means inflammation of the colon. Ulcerative colitis is one form of colitis, and diagnosis depends on the cause.", "Bring your diagnosis and any colonoscopy, stool test or biopsy reports you already have.", "https://www.niddk.nih.gov/health-information/digestive-diseases/ulcerative-colitis"]
+    ]
+  },
+  {
+    "name": "Liver & gallbladder",
+    "icon": "liver",
+    "featured": ["gallbladder-conditions", "jaundice", "pancreatitis"],
+    "topics": [
+      ["gallbladder-conditions", "Gallbladder conditions", "Gallstones are one common gallbladder condition. Some cause no symptoms, while a blocked duct can cause abdominal pain.", "Bring any ultrasound report and note where the pain is and how long it lasts.", "https://www.nhs.uk/conditions/gallstones/"],
+      ["jaundice", "Jaundice", "Jaundice is yellowing of the skin or the whites of the eyes. It can be a sign of an underlying medical condition that needs assessment.", "Tell your healthcare professional when the yellowing started and bring your medication list and recent blood tests.", "https://www.nhs.uk/conditions/jaundice/", true],
+      ["pancreatitis", "Pancreatitis", "Pancreatitis is inflammation of the pancreas. Acute pancreatitis can cause sudden, severe upper abdominal pain and needs urgent medical care.", "If you have already been diagnosed, keep your hospital summary and imaging reports available for your treating team.", "https://www.nhs.uk/conditions/acute-pancreatitis/", true]
+    ]
+  },
+  {
+    "name": "Heart & circulation",
+    "icon": "heart",
+    "featured": ["high-blood-pressure", "high-cholesterol", "heart-disease"],
+    "topics": [
+      ["high-blood-pressure", "High blood pressure", "High blood pressure often has no noticeable symptoms. Regular readings help your clinician monitor it.", "Bring dated blood pressure readings and the names and doses of medicines you take.", "https://www.nhs.uk/conditions/high-blood-pressure/"],
+      ["heart-disease", "Heart disease", "Heart disease covers several conditions. Coronary heart disease involves reduced blood flow to the heart muscle and is one common type.", "Keep your cardiology reports and current medications available, and follow your cardiology team's care plan.", "https://www.nhs.uk/conditions/coronary-heart-disease/", true],
+      ["high-cholesterol", "High cholesterol", "High cholesterol is usually identified with a blood test rather than symptoms. Your clinician uses the results alongside other factors to assess cardiovascular risk.", "Bring your most recent cholesterol results and mention any family history of early heart disease.", "https://www.nhs.uk/conditions/high-cholesterol/"]
+    ]
+  },
+  {
+    "name": "Hormones & metabolism",
+    "icon": "thyroid",
+    "featured": ["diabetes", "thyroid-conditions", "gland-disorders"],
+    "topics": [
+      ["diabetes", "Diabetes", "Diabetes affects how the body controls blood glucose. The type of diabetes and your individual circumstances guide the care you need.", "Bring glucose records, your latest HbA1c if available and a list of your diabetes medicines.", "https://www.nhs.uk/conditions/diabetes/"],
+      ["thyroid-conditions", "Thyroid conditions", "The thyroid can produce too much or too little hormone. Blood tests help your clinician diagnose and monitor thyroid conditions.", "Bring any thyroid blood tests, ultrasound results and details of your current medication.", "https://medlineplus.gov/thyroiddiseases.html"],
+      ["gland-disorders", "Gland disorders", "Endocrine glands produce hormones that help regulate functions such as growth and metabolism. Different glands can be affected by different conditions.", "Bring any hormone test results and note the name of the gland or diagnosis discussed by your clinician.", "https://medlineplus.gov/endocrinediseases.html"]
+    ]
+  },
+  {
+    "name": "Joints & spine",
+    "icon": "joint",
+    "featured": ["arthritis", "rheumatoid-arthritis", "spine-conditions"],
+    "topics": [
+      ["arthritis", "Arthritis", "Arthritis refers to conditions that affect the joints. Pain and stiffness are common, and different types of arthritis need different care.", "Note which joints feel stiff and whether the stiffness changes with activity or time of day.", "https://www.nhs.uk/conditions/arthritis/"],
+      ["rheumatoid-arthritis", "Rheumatoid arthritis", "Rheumatoid arthritis is an autoimmune condition that can cause swollen, painful and stiff joints. A rheumatology team can help manage it.", "Bring your rheumatology reports, medication list and details of any recent joint flare.", "https://www.nhs.uk/conditions/rheumatoid-arthritis/"],
+      ["spine-conditions", "Spine conditions", "Spine conditions can involve the bones, discs or nerves of the back and neck. A diagnosis can help identify what is causing pain or mobility changes.", "Note the location of pain, whether it travels to a limb and what movements make it worse. Bring any imaging already done.", "https://medlineplus.gov/spineinjuriesanddisorders.html"]
+    ]
+  },
+  {
+    "name": "Kidney & bladder",
+    "icon": "kidneys",
+    "featured": ["kidney-stones", "bladder-conditions", "kidney-failure"],
+    "topics": [
+      ["kidney-stones", "Kidney stones", "Kidney stones are hard deposits that form in the kidneys. A stone moving into the urinary tract can cause severe pain.", "Bring any scan report and mention prior stones, infections or procedures.", "https://www.nhs.uk/conditions/kidney-stones/"],
+      ["bladder-conditions", "Bladder conditions", "Bladder concerns can include needing to urinate frequently, pain during urination or leakage. These symptoms can have different causes.", "Note how often symptoms occur and bring any urine test reports you already have.", "https://medlineplus.gov/bladderdiseases.html"],
+      ["kidney-failure", "Kidney failure", "Kidney failure means the kidneys can no longer filter blood well enough to meet the body's needs. It requires care from a kidney specialist.", "Keep your kidney test results and dialysis or treatment plan available for your nephrology team.", "https://www.niddk.nih.gov/health-information/kidney-disease/kidney-failure/what-is-kidney-failure", true]
+    ]
+  },
+  {
+    "name": "Reproductive health",
+    "icon": "reproductive",
+    "featured": ["menstrual-concerns", "sperm-disorders", "infertility"],
+    "topics": [
+      ["menstrual-concerns", "Menstrual concerns", "Changes in cycle timing, bleeding or pain can have many causes. A history of your cycles can help a clinician assess what has changed.", "Bring cycle dates and note how bleeding or pain affects your daily activities.", "https://medlineplus.gov/menstruation.html"],
+      ["sperm-disorders", "Sperm disorders", "Low sperm count or changes in how sperm move or are shaped can contribute to difficulty conceiving. Semen analysis is one part of a fertility assessment.", "Bring any semen analysis results and details of a previous fertility assessment.", "https://www.nhs.uk/conditions/low-sperm-count/"],
+      ["infertility", "Infertility", "Difficulty conceiving can have more than one cause. A fertility assessment may involve both partners.", "Gather the results of any prior fertility tests and note how long you have been trying to conceive.", "https://www.nhs.uk/conditions/infertility/"]
+    ]
+  },
+  {
+    "name": "Children & pregnancy",
+    "icon": "family",
+    "featured": ["child-health", "pregnancy-questions"],
+    "topics": [
+      ["child-health", "Children’s health", "A child's age, growth and health history help their clinician understand a new concern. Keep regular paediatric care and vaccinations current.", "Bring your child's vaccination or growth record and note any recent changes in symptoms, activity or appetite.", "https://medlineplus.gov/childrenshealth.html"],
+      ["pregnancy-questions", "Pregnancy-related questions", "Antenatal care helps monitor your health and your baby's development. Check with your maternity clinician before taking any medicines or supplements in pregnancy.", "Have your antenatal record, due date and list of medicines or supplements with you.", "https://www.nhs.uk/pregnancy/your-pregnancy-care/your-antenatal-care-and-appointments/", true]
+    ]
+  },
+  {
+    "name": "Fever & infections",
+    "icon": "infection",
+    "featured": ["fever", "viral-infections", "dengue"],
+    "topics": [
+      ["fever", "Fever", "Fever is a raised body temperature that can occur with many different illnesses. Its duration and associated symptoms help a clinician assess it.", "Record the temperature, when it was taken and any other symptoms.", "https://medlineplus.gov/fever.html"],
+      ["communicable-illnesses", "Communicable illnesses", "Some infections can spread between people. How an infection spreads and the precautions it needs vary by illness.", "Tell your clinician about recent contact with someone who was ill and any travel or known exposure.", "https://medlineplus.gov/infectiousdiseases.html"],
+      ["viral-infections", "Viral infections", "Viruses can cause illnesses in many parts of the body. The type of virus determines which tests, precautions or treatments may be appropriate.", "Note the order in which symptoms appeared and bring any relevant test results.", "https://medlineplus.gov/viralinfections.html"],
+      ["typhoid", "Typhoid", "Typhoid is a bacterial infection that can spread through contaminated food or water. It needs medical diagnosis and antibiotic treatment.", "Tell your treating clinician about recent travel or food and water exposures and bring any test results.", "https://www.who.int/news-room/fact-sheets/detail/typhoid", true],
+      ["malaria", "Malaria", "Malaria is a mosquito-borne infection that needs prompt testing and medical treatment. Untreated malaria can become severe.", "Tell your healthcare team about recent travel and the dates and pattern of any fever.", "https://www.who.int/news-room/fact-sheets/detail/malaria", true],
+      ["tick-borne-fever", "Tick-borne fever", "Several infections spread by ticks can cause fever. A clinician can assess possible infection after a tick bite or outdoor exposure.", "Note when and where the suspected exposure occurred and whether a rash followed.", "https://www.cdc.gov/ticks/about/index.html", true],
+      ["dengue", "Dengue", "Dengue is a mosquito-borne viral infection. Some cases can become severe and need urgent medical care.", "Tell your treating clinician when the fever started and share any dengue test or blood count results.", "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue", true],
+      ["tuberculosis", "Tuberculosis (TB)", "Tuberculosis is a bacterial infection that often affects the lungs. It needs specific tests and a full course of prescribed medicines.", "If you have been exposed to TB or are already under care, discuss testing, precautions and follow-up with your treating team.", "https://www.who.int/news-room/fact-sheets/detail/tuberculosis", true]
+    ]
+  },
+  {
+    "name": "Cancer information",
+    "icon": "care",
+    "featured": ["cancer"],
+    "topics": [
+      ["cancer", "Cancer", "Cancer includes many different diseases and treatment depends on the type and stage. An oncology team can explain your diagnosis and recommended options.", "Discuss any complementary products with your oncology team and share a list of everything you take.", "https://www.cancer.gov/about-cancer/understanding/what-is-cancer", true]
+    ]
+  }
+]

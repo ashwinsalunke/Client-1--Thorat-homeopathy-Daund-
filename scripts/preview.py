@@ -7,6 +7,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from conditions import homepage_section, load_groups, render_path
+
 ROOT = Path(__file__).resolve().parents[1]
 SNIPPETS = (
     ROOT / "Coastal Teal - Elementor.html",
@@ -28,11 +30,20 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 return
             self.send_content(asset.read_bytes(), mimetypes.guess_type(asset.name)[0] or "application/octet-stream")
             return
+        if request_path.startswith("/conditions/"):
+            conditions_page = render_path(request_path)
+            if conditions_page is None:
+                self.send_error(HTTPStatus.NOT_FOUND)
+                return
+            self.send_content(conditions_page.encode("utf-8"), "text/html; charset=utf-8")
+            return
         if request_path != "/":
             self.send_error(HTTPStatus.NOT_FOUND)
             return
 
-        sections = "\n".join(path.read_text(encoding="utf-8") for path in SNIPPETS)
+        sections = [path.read_text(encoding="utf-8") for path in SNIPPETS]
+        sections.insert(2, homepage_section(load_groups()))
+        content = "\n".join(sections)
         page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -42,7 +53,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
   <style>body {{ margin: 0; }}</style>
 </head>
 <body>
-{sections}
+{content}
 </body>
 </html>""".encode("utf-8")
 
