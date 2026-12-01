@@ -1,12 +1,20 @@
 html:has(.appointment-dialog[open]) { overflow: hidden; }
 
-.appointment-dialog {
+:is(.appointment-dialog, .appointment-section) {
   --booking-ink: #0a292a;
   --booking-copy: #33484b;
   --booking-green: #075d49;
   --booking-mint: #e1f5ed;
   --booking-line: #cbd7d8;
   --booking-radius: 26px;
+  --booking-background:
+    radial-gradient(ellipse 38% 25% at -9% 108%, #d3f0e6 58%, transparent 59%),
+    radial-gradient(ellipse 34% 22% at 97% 108%, #c9ece0 64%, transparent 65%),
+    linear-gradient(115deg, #effbf7 5%, #e2f6ee 65%, #d0eee4);
+  color: var(--booking-ink);
+  font: 400 1rem/1.45 "DM Sans", sans-serif;
+}
+.appointment-dialog {
   width: min(calc(100% - 28px), 1300px);
   max-width: none;
   max-height: calc(100vh - 26px);
@@ -16,15 +24,19 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
   overflow: hidden;
   border: 1px solid #d6ede5;
   border-radius: var(--booking-radius);
-  color: var(--booking-ink);
   background: #eaf8f2;
   box-shadow: 0 20px 65px #042d2870;
-  font: 400 1rem/1.45 "DM Sans", sans-serif;
 }
 .appointment-dialog:not([open]) { display: none; }
 .appointment-dialog::backdrop { background: #082b27a3; }
-.appointment-dialog *, .appointment-dialog *::before, .appointment-dialog *::after { box-sizing: border-box; }
-.appointment-dialog :focus-visible { outline: 3px solid #258c74; outline-offset: 3px; }
+.appointment-section {
+  background: var(--booking-background);
+  scroll-margin-top: var(--tc-anchor-offset, 105px);
+}
+:is(.appointment-dialog, .appointment-section) *,
+:is(.appointment-dialog, .appointment-section) *::before,
+:is(.appointment-dialog, .appointment-section) *::after { box-sizing: border-box; }
+:is(.appointment-dialog, .appointment-section) :focus-visible { outline: 3px solid #258c74; outline-offset: 3px; }
 .appointment-symbols { position: absolute; width: 0; height: 0; overflow: hidden; }
 .appointment-icon {
   display: block;
@@ -66,11 +78,9 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
   align-items: center;
   gap: clamp(26px, 3vw, 42px);
   padding: clamp(23px, 3.2vw, 46px);
-  background:
-    radial-gradient(ellipse 38% 25% at -9% 108%, #d3f0e6 58%, transparent 59%),
-    radial-gradient(ellipse 34% 22% at 97% 108%, #c9ece0 64%, transparent 65%),
-    linear-gradient(115deg, #effbf7 5%, #e2f6ee 65%, #d0eee4);
+  background: var(--booking-background);
 }
+.appointment-section .appointment-layout { width: min(100%, 1300px); margin-inline: auto; background: none; }
 .appointment-card {
   grid-area: card;
   min-width: 0;
@@ -155,7 +165,17 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
   font-size: .9375rem;
   font-weight: 700;
 }
-.appointment-control--date input { color-scheme: light; }
+.appointment-control--date { gap: 0; }
+.appointment-control--date > .appointment-icon { margin-right: 3px; }
+.appointment-date-part {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 9px 0;
+}
+.appointment-date-part + .appointment-date-part { border-left: 1px solid var(--booking-line); }
+.appointment-date-part span { display: block; font-size: .75rem; font-weight: 700; }
+.appointment-date-part input { min-height: 27px; padding: 1px 0 5px; }
+.appointment-date-part:focus-within { background: #eaf8f2; }
 .appointment-choices {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -326,7 +346,8 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
     gap: 22px;
     padding: 26px 16px 19px;
   }
-  .appointment-card__heading { padding-right: 24px; }
+  .appointment-section .appointment-layout { max-width: 620px; }
+  .appointment-dialog .appointment-card__heading { padding-right: 24px; }
   .appointment-overview { padding: 0 8px 4px; }
   .appointment-overview h3 { font-size: clamp(1.8rem, 6.2vw, 2.75rem); }
 }
@@ -335,11 +356,13 @@ html:has(.appointment-dialog[open]) { overflow: hidden; }
   .appointment-close { inset: 6px 6px auto auto; }
   .appointment-layout { padding: 25px 8px 15px; }
   .appointment-card { padding: 15px 12px; }
-  .appointment-card__heading { gap: 9px; padding-right: 26px; }
+  .appointment-card__heading { gap: 9px; }
+  .appointment-dialog .appointment-card__heading { padding-right: 26px; }
   .appointment-card__heading .appointment-mark { width: 42px; border-radius: 12px; }
   .appointment-card__heading h2 { font-size: clamp(1.42rem, 5.85vw, 1.7rem); }
   .appointment-card__heading p { font-size: .875rem; }
   .appointment-control { gap: 8px; padding: 0 9px; }
+  .appointment-control--date { gap: 0; }
   .appointment-choices { gap: 7px; }
   .appointment-choice { gap: 6px; padding: 8px; }
   .appointment-choice input { width: 16px; height: 16px; }

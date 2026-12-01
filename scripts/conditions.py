@@ -7,6 +7,8 @@ from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import urlsplit
 
+from appointments import APPOINTMENT_ASSETS, render_appointment_popup
+
 ROOT = Path(__file__).resolve().parents[1]
 FONTS_URL = (
     "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700"
@@ -129,7 +131,8 @@ def homepage_section():
 
 def page(title, description, body, *, allow_booking=False):
     footer = (ROOT / "sections/site-footer.html").read_text(encoding="utf-8")
-    appointment = (ROOT / "sections/appointment.html").read_text(encoding="utf-8") if allow_booking else ""
+    appointment_assets = APPOINTMENT_ASSETS if allow_booking else ""
+    appointment = render_appointment_popup() if allow_booking else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -140,6 +143,7 @@ def page(title, description, body, *, allow_booking=False):
   <link rel="stylesheet" href="{escape(FONTS_URL)}">
   <link rel="stylesheet" href="/assets/css/treatments.css">
   <link rel="stylesheet" href="/assets/css/brand.css">
+  {appointment_assets}
 </head>
 <body class="condition-page treatment-theme">
   <a class="condition-skip" href="#content">Skip to content</a>

@@ -7,6 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+from appointments import APPOINTMENT_ASSETS, render_appointment_popup, render_appointment_section
 from conditions import homepage_section, render_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +17,6 @@ SNIPPETS = (
     ROOT / "Coastal Teal - Instagram Reels Elementor.html",
     ROOT / "sections/doctor.html",
     ROOT / "sections/youtube.html",
-    ROOT / "sections/site-footer.html",
-    ROOT / "sections/appointment.html",
 )
 
 
@@ -47,6 +46,11 @@ class PreviewHandler(BaseHTTPRequestHandler):
 
         sections = [path.read_text(encoding="utf-8") for path in SNIPPETS]
         sections.insert(2, homepage_section())
+        sections.extend((
+            render_appointment_section(),
+            (ROOT / "sections/site-footer.html").read_text(encoding="utf-8"),
+            render_appointment_popup(),
+        ))
         content = "\n".join(sections)
         page = f"""<!doctype html>
 <html lang="en">
@@ -55,6 +59,7 @@ class PreviewHandler(BaseHTTPRequestHandler):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Thorat Homeopathy Clinic | Local Preview</title>
   <style>body {{ margin: 0; }}</style>
+  {APPOINTMENT_ASSETS}
 </head>
 <body>
 {content}

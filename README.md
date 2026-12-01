@@ -10,7 +10,8 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
 | `sections/doctor.html` | Doctor profile, qualifications and registration details. |
-| `sections/appointment.html` | Reusable appointment popup and consultation form. |
+| `sections/appointment.html` | Shared booking panel for the popup and the section below YouTube. |
+| `scripts/appointments.py` | Renders both booking layouts with unique field and icon IDs. |
 | `assets/css/appointment.css` | Responsive popup and form styles. |
 | `assets/js/appointment.js` | Opens the popup, validates the request and prepares the WhatsApp draft. |
 | `assets/css/doctor.css` | Responsive doctor profile styles. |
@@ -40,7 +41,7 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The preview contains the hero, Our Clinic, treatments, reels, doctor profile and YouTube library. Open the appointment popup with a booking button or visit `/#appointment`. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, treatments, reels, doctor profile, YouTube library and appointment booking. Visit `/#book-appointment` for the form below YouTube. Open the popup with a booking button or visit `/#appointment`. Reel actions become available after their URLs are added.
 
 ### Treatment directory
 
@@ -54,7 +55,7 @@ Edit the clinic introduction, address and hours in `sections/our-clinic.html`. T
 
 ### Appointment booking
 
-The form in `sections/appointment.html` runs in the browser. The clinic phone and WhatsApp destination are both +91 98606 57166. A valid request opens a prefilled WhatsApp draft for the patient to send. The website has no appointment storage or delivery backend. Keep the session times in the popup consistent with the hours shown in the clinic section.
+Both forms use `sections/appointment.html` and accept the preferred date as Day, Month and Year. The clinic phone and WhatsApp destination are both +91 98606 57166. A valid request opens a prefilled WhatsApp draft for the patient to send. The website has no appointment storage or delivery backend. Keep the session times consistent with the hours shown in the clinic section.
 
 ## Branches and releases
 
