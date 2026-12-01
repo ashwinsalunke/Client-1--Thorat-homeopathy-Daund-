@@ -105,7 +105,9 @@ def showcase_cards():
         image = escape(entry["image"])
         markup.append(f"""
       <a class="treatment-showcase__card" href="{escape(entry['href'])}" aria-labelledby="treatment-{image}" aria-describedby="treatment-{image}-description">
-        <img class="treatment-showcase__icon" src="/assets/images/treatments/{image}.webp" alt="" width="76" height="76" loading="lazy" decoding="async">
+        <span class="treatment-showcase__icon" aria-hidden="true">
+          <img src="/assets/images/treatments/icons/{image}.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
+        </span>
         <div>
           <h3 id="treatment-{image}">{escape(entry['title'])}</h3>
           <p id="treatment-{image}-description">{escape(entry['description'])}</p>
@@ -123,8 +125,8 @@ def homepage_section():
       <a class="treatment-showcase__label" href="/conditions/" aria-label="Our Treatments, view all conditions">
         <img src="/assets/images/treatments/label-leaf.webp" alt="" width="26" height="23"> Our Treatments
       </a>
-      <h2 id="treatments-title">Conditions &amp; <span>Homeopathy Consultations</span></h2>
-      <p>Browse common health concerns and prepare questions for a homeopathy consultation at our Daund clinic.</p>
+      <h2 id="treatments-title">Browse <span>health concerns</span></h2>
+      <p>Choose a topic to learn more before your visit.</p>
     </div>
     <div class="treatment-showcase__grid">
       {showcase_cards()}

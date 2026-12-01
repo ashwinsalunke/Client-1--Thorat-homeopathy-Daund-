@@ -13,7 +13,7 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `content/treatment-cards.json` | Homepage card labels, descriptions, navigation targets and artwork names. |
 | `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
 | `assets/css/treatments.css` | Treatment cards, directory and condition page styles. |
-| `assets/images/treatments/` | Icons and banner artwork from the supplied treatment section design. |
+| `assets/images/treatments/` | Treatment banner artwork and local SVGs adapted from [Health Icons](https://healthicons.org/licenses) (CC0). |
 | `assets/css/our-clinic.css` | Responsive clinic layout and crossfade styles. |
 | `assets/js/our-clinic.js` | Five-second rotation, manual controls, and accessible pause behavior. |
 | `assets/images/clinic/` | Local reception, consultation room, and entrance photos. |

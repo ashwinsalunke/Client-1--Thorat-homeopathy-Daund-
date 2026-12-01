@@ -95,14 +95,19 @@
   text-wrap: pretty;
 }
 .treatment-showcase__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.014fr) minmax(0, 1fr) minmax(0, .993fr) minmax(0, 1fr) minmax(0, 1.014fr);
-  gap: 9px;
+  --showcase-columns: 5;
+  --showcase-gap: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--showcase-gap);
 }
 .treatment-showcase__card {
   display: flex;
+  flex: 0 0 calc((100% - (var(--showcase-columns) - 1) * var(--showcase-gap)) / var(--showcase-columns));
   align-items: center;
   gap: clamp(11px, .94vw, 15px);
+  min-width: 0;
   min-height: 104px;
   padding: 8px 6px 8px 15px;
   border: 1px solid #daecea;
@@ -114,15 +119,15 @@
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 .treatment-showcase__icon {
-  display: block;
+  display: grid;
+  place-items: center;
   flex: none;
   width: clamp(50px, 4.2vw, 64px);
-  height: auto;
   aspect-ratio: 1;
   border-radius: 28%;
-  object-fit: cover;
   background: #e4f6f0;
 }
+.treatment-showcase__icon img { display: block; width: 80%; height: auto; }
 .treatment-showcase__card h3 {
   margin: 0 0 5px;
   font: 700 1.15625rem/1.11 var(--treatment-body);
@@ -440,17 +445,17 @@
   .treatment-button:hover svg { transform: translateX(3px); }
 }
 @media (max-width: 1250px) {
-  .treatment-showcase__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .treatment-showcase__grid { --showcase-columns: 4; }
 }
 @media (max-width: 1150px) {
   .treatment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 1010px) {
-  .treatment-showcase__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .treatment-showcase__grid { --showcase-columns: 3; }
   .treatment-showcase__banner .treatment-button { min-width: 0; font-size: 1rem; }
 }
 @media (max-width: 820px) {
-  .treatment-showcase__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .treatment-showcase__grid { --showcase-columns: 2; }
   .treatment-showcase__card { min-height: 92px; }
   .treatment-showcase__banner { grid-template-columns: auto minmax(0, 1fr); }
   .treatment-showcase__banner .treatment-button { grid-column: 2; justify-self: start; }
@@ -459,7 +464,7 @@
   .treatment-banner .treatment-button { grid-column: 2; justify-self: start; }
 }
 @media (max-width: 540px) {
-  .treatment-showcase__grid { gap: 8px; }
+  .treatment-showcase__grid { --showcase-gap: 8px; }
   .treatment-showcase__card {
     flex-direction: column;
     align-items: flex-start;
