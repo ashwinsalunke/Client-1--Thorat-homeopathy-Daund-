@@ -82,10 +82,6 @@ def cards(groups):
     return "".join(markup)
 
 
-def booking_link(label="Book a consultation"):
-    return f'<a class="treatment-button treatment-button--light" href="{escape(BOOKING_URL)}">{escape(label)} {icon("arrow")}</a>'
-
-
 def banner():
     return f"""
     <div class="treatment-banner">
@@ -94,7 +90,7 @@ def banner():
         <h2>Homeopathy consultations in Daund</h2>
         <p>Meet with Dr. Thorat to discuss your health history and questions.</p>
       </div>
-      {booking_link()}
+      <a class="treatment-button treatment-button--light" href="{escape(BOOKING_URL)}">Book a consultation {icon("arrow")}</a>
     </div>"""
 
 
@@ -130,16 +126,6 @@ def homepage_section():
     </div>
     <div class="treatment-showcase__grid">
       {showcase_cards()}
-    </div>
-    <div class="treatment-showcase__banner">
-      <div class="treatment-showcase__banner-mark">
-        <img src="/assets/images/treatments/banner-leaf.webp" alt="" width="69" height="73" loading="lazy" decoding="async">
-      </div>
-      <div class="treatment-showcase__banner-copy">
-        <h3>Personalized Homeopathic Care</h3>
-        <p>Meet with Dr. Thorat to discuss your symptoms, health history, and care options.</p>
-      </div>
-      {booking_link("Book a Consultation")}
     </div>
   </div>
 </section>"""

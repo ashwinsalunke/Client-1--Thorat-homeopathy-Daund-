@@ -60,12 +60,6 @@
     "href": "/conditions/#category-thyroid"
   },
   {
-    "image": "child",
-    "title": "Child Health",
-    "description": "Frequent colds, growth & development",
-    "href": "/conditions/child-health/"
-  },
-  {
     "image": "eye",
     "title": "Eye Care",
     "description": "Eye strain, redness and irritation",
@@ -76,11 +70,5 @@
     "title": "Immunity & General Health",
     "description": "Immune health and general wellness",
     "href": "/conditions/general-health/"
-  },
-  {
-    "image": "weight",
-    "title": "Weight Management",
-    "description": "Healthy habits and sustainable weight goals",
-    "href": "/conditions/weight-management/"
   }
 ]
