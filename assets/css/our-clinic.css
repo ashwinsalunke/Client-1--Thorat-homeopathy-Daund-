@@ -196,26 +196,14 @@
   transition: background-color 180ms ease, transform 180ms ease;
 }
 .clinic__button svg { width: 21px; height: 21px; }
-.clinic__button--book { color: #fff; background: var(--clinic-teal); }
-.clinic__button--book:disabled { cursor: default; opacity: .82; }
+.clinic__button--book { color: #fff; background: var(--clinic-teal); cursor: pointer; }
 .clinic__button--call { min-width: 140px; }
 .clinic__phone-icon { fill: currentColor; stroke: none; }
-.clinic__sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
 @media (hover: hover) {
   .clinic__directions:hover { text-decoration: underline; }
-  .clinic__button:not(:disabled):hover { transform: translateY(-2px); }
+  .clinic__button:hover { transform: translateY(-2px); }
   .clinic__button--call:hover { background: var(--clinic-mint); }
-  .clinic__button--book:not(:disabled):hover { background: #0a5047; }
+  .clinic__button--book:hover { background: #0a5047; }
 }
 @media (max-width: 960px) {
   .clinic__inner {
@@ -248,5 +236,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .clinic__button { transition: none; }
-  .clinic__button:not(:disabled):hover { transform: none; }
+  .clinic__button:hover { transform: none; }
 }

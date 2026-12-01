@@ -17,6 +17,7 @@ SNIPPETS = (
     ROOT / "sections/doctor.html",
     ROOT / "sections/youtube.html",
     ROOT / "sections/site-footer.html",
+    ROOT / "sections/appointment.html",
 )
 
 

@@ -8,10 +8,6 @@ from typing import NamedTuple
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-BOOKING_URL = (
-    "https://wa.me/917588072127?text=Hello%2C%20I%20would%20like%20to%20book"
-    "%20a%20consultation%20with%20Dr.%20Thorat."
-)
 FONTS_URL = (
     "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700"
     "&family=DM+Sans:wght@400;500;600;700&display=swap"
@@ -90,7 +86,7 @@ def banner():
         <h2>Homeopathy consultations in Daund</h2>
         <p>Meet with Dr. Thorat to discuss your health history and questions.</p>
       </div>
-      <a class="treatment-button treatment-button--light" href="{escape(BOOKING_URL)}">Book a consultation {icon("arrow")}</a>
+      <a class="treatment-button treatment-button--light" href="#appointment" data-appointment-open aria-haspopup="dialog" aria-controls="appointment">Book a consultation {icon("arrow")}</a>
     </div>"""
 
 
@@ -131,8 +127,9 @@ def homepage_section():
 </section>"""
 
 
-def page(title, description, body):
+def page(title, description, body, *, allow_booking=False):
     footer = (ROOT / "sections/site-footer.html").read_text(encoding="utf-8")
+    appointment = (ROOT / "sections/appointment.html").read_text(encoding="utf-8") if allow_booking else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -159,6 +156,7 @@ def page(title, description, body):
     {body}
   </main>
   {footer}
+  {appointment}
 </body>
 </html>
 """
@@ -174,7 +172,7 @@ def directory_page(groups):
     <div class="treatment-grid">
       {cards(groups)}
     </div>
-    {banner()}""")
+    {banner()}""", allow_booking=True)
 
 
 def detail_page(topic, group):
@@ -192,7 +190,8 @@ def detail_page(topic, group):
           <h2>Medical care first</h2>
           <p>Contact an appropriate medical professional for assessment and treatment. Follow the care plan agreed with your treating team.</p>
         </aside>"""
-    consultation = banner() if not topic.medical_first and not information_only else ""
+    allow_booking = not topic.medical_first and not information_only
+    consultation = banner() if allow_booking else ""
 
     return page(topic.title, topic.summary, f"""
     <nav class="condition-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/conditions/">Treatment directory</a><span aria-hidden="true">/</span><span aria-current="page">{escape(topic.title)}</span></nav>
@@ -214,7 +213,7 @@ def detail_page(topic, group):
         <a href="https://www.nccih.nih.gov/health/homeopathy">Read the NIH overview of homeopathy.</a>
       </p>
     </article>
-    {consultation}""")
+    {consultation}""", allow_booking=allow_booking)
 
 
 def render_path(path):

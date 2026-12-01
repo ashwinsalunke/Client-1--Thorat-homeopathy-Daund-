@@ -10,6 +10,9 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
 | `sections/doctor.html` | Doctor profile, qualifications and registration details. |
+| `sections/appointment.html` | Reusable appointment popup and consultation form. |
+| `assets/css/appointment.css` | Responsive popup and form styles. |
+| `assets/js/appointment.js` | Opens the popup, validates the request and prepares the WhatsApp draft. |
 | `assets/css/doctor.css` | Responsive doctor profile styles. |
 | `assets/images/doctor/` | Portrait from the clinic's published profile. |
 | `sections/site-footer.html` | Shared footer branding for the homepage and condition pages. |
@@ -37,17 +40,21 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The preview contains the hero, Our Clinic, treatments, reels and doctor profile. `#home`, `#our-clinic`, `#treatments`, `#instagram` and `#doctor` resolve in the preview. Links to `#youtube` and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, treatments, reels, doctor profile and YouTube library. Open the appointment popup with a booking button or visit `/#appointment`. Reel actions become available after their URLs are added.
 
 ### Treatment directory
 
 Choose **Our Treatments** above the homepage cards to open `/conditions/`. Each topic has a separate `/conditions/<slug>/` URL, an HTML title and description, and a patient information source. Maintain the homepage cards in `content/treatment-cards.json` and the directory topics in `content/conditions.json`. Each topic entry contains the slug, title, summary, preparation guidance, source URL, and an optional flag for topics where medical care comes first. Groups marked `information_only` contain general health information.
 
-To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include `assets/css/treatments.css`, `assets/css/brand.css` and `assets/images/brand/` at the same paths in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
+To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include the `assets/` folder at the same path in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
 
 ### Clinic content and photos
 
-Edit the clinic introduction, address and hours in `sections/our-clinic.html`. The interior photo is cropped from the supplied design. Keep its alternative text and caption accurate when replacing it. The Call Now action uses the clinic's phone number, and the disabled Book a Consultation button is reserved for the future form.
+Edit the clinic introduction, address and hours in `sections/our-clinic.html`. The interior photo is cropped from the supplied design. Keep its alternative text and caption accurate when replacing it. Call Now dials the clinic, and Book a Consultation opens the appointment popup.
+
+### Appointment booking
+
+The form in `sections/appointment.html` runs in the browser. The clinic phone and WhatsApp destination are both +91 98606 57166. A valid request opens a prefilled WhatsApp draft for the patient to send. The website has no appointment storage or delivery backend. Keep the session times in the popup consistent with the hours shown in the clinic section.
 
 ## Branches and releases
 
