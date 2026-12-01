@@ -14,6 +14,7 @@ SNIPPETS = (
     ROOT / "Coastal Teal - Elementor.html",
     ROOT / "sections/our-clinic.html",
     ROOT / "Coastal Teal - Instagram Reels Elementor.html",
+    ROOT / "sections/doctor.html",
     ROOT / "sections/site-footer.html",
 )
 

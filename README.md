@@ -9,6 +9,9 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
+| `sections/doctor.html` | Doctor profile, qualifications and registration details. |
+| `assets/css/doctor.css` | Responsive doctor profile styles. |
+| `assets/images/doctor/` | Portrait from the clinic's published profile. |
 | `sections/site-footer.html` | Shared footer branding for the homepage and condition pages. |
 | `assets/css/brand.css` | Logo mask and footer styling. |
 | `assets/images/brand/` | Clinic logo supplied for use in the site header and footer. |
@@ -34,7 +37,7 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The preview contains the hero, Our Clinic, treatments and reels. `#home`, `#our-clinic`, `#treatments` and `#instagram` resolve in the preview. Links to `#doctor`, `#youtube` and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, treatments, reels and doctor profile. `#home`, `#our-clinic`, `#treatments`, `#instagram` and `#doctor` resolve in the preview. Links to `#youtube` and `#appointment` will resolve when those sections are built. Reel actions become available after their URLs are added.
 
 ### Treatment directory
 
