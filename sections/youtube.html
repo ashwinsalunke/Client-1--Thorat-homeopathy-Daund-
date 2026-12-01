@@ -1,0 +1,73 @@
+<link rel="stylesheet" href="/assets/css/youtube.css">
+
+<section class="clinic-videos" id="youtube" aria-labelledby="clinic-videos-title">
+  <div class="clinic-videos__inner">
+    <header class="clinic-videos__header">
+      <div>
+        <img class="clinic-videos__logo" src="/assets/images/youtube/youtube-logo.png" width="1705" height="573" alt="YouTube" loading="lazy" decoding="async">
+        <h2 id="clinic-videos-title">Watch Dr. Thorat</h2>
+        <p>Videos, Shorts, and live replays from the clinic’s YouTube channel.</p>
+      </div>
+      <a class="clinic-videos__channel" href="https://www.youtube.com/@drthoratmodernhomeopathy" target="_blank" rel="noopener">
+        Visit YouTube channel
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+      </a>
+    </header>
+
+    <div class="clinic-videos__library" data-video-library hidden>
+      <div class="clinic-videos__toolbar">
+        <div class="clinic-videos__filters" role="group" aria-label="YouTube collections">
+          <button type="button" data-video-category="videos" aria-pressed="true">Latest videos</button>
+          <button type="button" data-video-category="popular" aria-pressed="false">Popular</button>
+          <button type="button" data-video-category="shorts" aria-pressed="false">Shorts</button>
+          <button type="button" data-video-category="live" aria-pressed="false">Live replays</button>
+        </div>
+        <div class="clinic-videos__arrows" role="group" aria-label="Scroll the carousel">
+          <button type="button" data-video-scroll="-1" aria-label="Scroll to previous videos" aria-controls="clinic-video-rail">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+          <button type="button" data-video-scroll="1" aria-label="Scroll to next videos" aria-controls="clinic-video-rail">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="clinic-videos__rail" id="clinic-video-rail" aria-label="Latest videos" tabindex="0"></ul>
+      <div class="clinic-videos__pagination">
+        <p data-video-range role="status"></p>
+        <div data-video-pager hidden>
+          <button type="button" data-video-page="-1" aria-controls="clinic-video-rail">Previous page</button>
+          <button type="button" data-video-page="1" aria-controls="clinic-video-rail">Next page</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="clinic-videos__dialog" aria-labelledby="clinic-video-dialog-title">
+      <div class="clinic-videos__dialog-header">
+        <h3 id="clinic-video-dialog-title"></h3>
+        <form method="dialog">
+          <button type="submit" aria-label="Close video">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </form>
+      </div>
+      <div class="clinic-videos__player" data-video-player></div>
+      <a class="clinic-videos__watch-link" data-video-watch target="_blank" rel="noopener">Open on YouTube</a>
+    </dialog>
+
+    <template id="clinic-video-card">
+      <li class="clinic-videos__card">
+        <a class="clinic-videos__video-link" target="_blank" rel="noopener">
+          <span class="clinic-videos__thumbnail">
+            <img alt="" loading="lazy" decoding="async">
+            <span class="clinic-videos__play" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 5v14l10-7z"/></svg>
+            </span>
+            <span class="clinic-videos__duration" aria-hidden="true" hidden></span>
+          </span>
+          <span class="clinic-videos__video-title" dir="auto"></span>
+        </a>
+      </li>
+    </template>
+  </div>
+</section>
+<script src="/assets/js/youtube.js" defer></script>

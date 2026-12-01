@@ -1,0 +1,236 @@
+.clinic-videos {
+  --video-ink: #103a3a;
+  --video-teal: #125953;
+  --video-border: #c8e0d7;
+  --video-paper: #fafffb;
+  color: var(--video-ink);
+  background: #eef8f4;
+  font: 400 1rem/1.5 "DM Sans", sans-serif;
+  scroll-margin-top: var(--tc-anchor-offset, 105px);
+}
+.clinic-videos *, .clinic-videos *::before, .clinic-videos *::after { box-sizing: border-box; }
+.clinic-videos [hidden] { display: none !important; }
+.clinic-videos:focus { outline: none; }
+.clinic-videos :focus-visible { outline: 3px solid #328575; outline-offset: 3px; }
+.clinic-videos__inner {
+  width: min(100%, 1184px);
+  margin-inline: auto;
+  padding: clamp(32px, 4.5vw, 62px) clamp(18px, 3.2vw, 42px);
+}
+.clinic-videos__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: 22px;
+}
+.clinic-videos__logo { display: block; width: 125px; height: auto; margin: 0 0 4px -15px; }
+.clinic-videos h2 {
+  margin: 0;
+  font: 600 clamp(2rem, 3.55vw, 3.125rem)/1.06 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.046em;
+}
+.clinic-videos__header p { margin: 9px 0 0; color: #365652; }
+.clinic-videos__channel, .clinic-videos__watch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 8px 15px;
+  border: 1px solid var(--video-border);
+  border-radius: 11px;
+  color: var(--video-teal);
+  background: var(--video-paper);
+  font-weight: 700;
+  text-decoration: none;
+}
+.clinic-videos svg {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clinic-videos__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid var(--video-border);
+}
+.clinic-videos button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid var(--video-border);
+  border-radius: 10px;
+  background: var(--video-paper);
+  color: var(--video-teal);
+  font: 700 .9rem/1.2 "DM Sans", sans-serif;
+  cursor: pointer;
+}
+.clinic-videos button[aria-disabled="true"] { opacity: .55; cursor: default; }
+.clinic-videos__filters, .clinic-videos__arrows, .clinic-videos [data-video-pager] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.clinic-videos__filters button, .clinic-videos [data-video-pager] button { padding: 8px 13px; }
+.clinic-videos__filters button[aria-pressed="true"] {
+  border-color: var(--video-teal);
+  color: #fff;
+  background: var(--video-teal);
+}
+.clinic-videos__arrows button, .clinic-videos__dialog-header button {
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+.clinic-videos__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 32px) / 3);
+  align-items: stretch;
+  gap: 16px;
+  overflow-x: auto;
+  margin: 12px 0 0;
+  padding: 5px 5px 13px;
+  scroll-padding-inline: 5px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #79a89b transparent;
+  list-style: none;
+}
+.clinic-videos__rail[data-format="shorts"] { grid-auto-columns: clamp(145px, 17vw, 208px); }
+.clinic-videos__card {
+  display: flex;
+  min-width: 0;
+  border: 1px solid var(--video-border);
+  border-radius: 16px;
+  background: var(--video-paper);
+  scroll-snap-align: start;
+}
+.clinic-videos__video-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  color: inherit;
+  border-radius: inherit;
+  text-decoration: none;
+}
+.clinic-videos__video-link:focus-visible { outline-offset: -3px; }
+.clinic-videos__thumbnail {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 15px 15px 0 0;
+  background: #143d3c;
+}
+.clinic-videos__rail[data-format="shorts"] .clinic-videos__thumbnail { aspect-ratio: 9 / 13; }
+.clinic-videos__thumbnail img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clinic-videos__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border: 1px solid #ffffffa3;
+  border-radius: 50%;
+  color: #fff;
+  background: #102a29dc;
+}
+.clinic-videos__play svg { fill: currentColor; stroke: none; }
+.clinic-videos__duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: #142321ee;
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.clinic-videos__video-title {
+  display: block;
+  padding: 12px 13px;
+  font-size: .975rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.clinic-videos__pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 9px;
+}
+.clinic-videos__pagination p { margin: 0; color: #365652; font-size: .875rem; }
+.clinic-videos__dialog {
+  width: min(calc(100% - 24px), 790px);
+  max-height: calc(100dvh - 24px);
+  padding: clamp(12px, 2.5vw, 20px);
+  border: 1px solid var(--video-border);
+  border-radius: 16px;
+  color: var(--video-ink);
+  background: var(--video-paper);
+}
+.clinic-videos__dialog[data-format="shorts"] { max-width: 430px; }
+.clinic-videos__dialog::backdrop { background: #0b2526b8; }
+.clinic-videos__dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.clinic-videos__dialog-header h3 { margin: 4px 0 0; font-size: 1rem; overflow-wrap: anywhere; }
+.clinic-videos__player iframe {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  max-height: 62dvh;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 10px;
+  background: #172c2c;
+}
+.clinic-videos__dialog[data-format="shorts"] iframe { aspect-ratio: 9 / 16; }
+.clinic-videos__watch-link { margin-top: 12px; }
+@media (hover: hover) {
+  .clinic-videos__channel:hover, .clinic-videos__watch-link:hover,
+  .clinic-videos button:not([aria-disabled="true"], [aria-pressed="true"]):hover { background: #dff2e9; }
+  .clinic-videos__video-link:hover .clinic-videos__play { background: var(--video-teal); }
+  .clinic-videos__video-link:hover .clinic-videos__video-title { text-decoration: underline; }
+}
+@media (max-width: 900px) {
+  .clinic-videos__rail { grid-auto-columns: calc((100% - 16px) / 2); }
+}
+@media (max-width: 570px) {
+  .clinic-videos__rail { grid-auto-columns: min(85%, 325px); gap: 12px; }
+  .clinic-videos__rail[data-format="shorts"] { grid-auto-columns: min(53%, 172px); }
+  .clinic-videos__toolbar { gap: 9px; }
+  .clinic-videos__filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    gap: 6px;
+  }
+  .clinic-videos__filters button { padding-inline: 4px; font-size: .8125rem; }
+  .clinic-videos__arrows { margin-inline-start: auto; }
+}
