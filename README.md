@@ -9,6 +9,9 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
 | `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
+| `sections/site-footer.html` | Shared footer branding for the homepage and condition pages. |
+| `assets/css/brand.css` | Logo mask and footer styling. |
+| `assets/images/brand/` | Clinic logo supplied for use in the site header and footer. |
 | `content/conditions.json` | Clinic sign topics, category groups, summaries and patient information sources. |
 | `content/treatment-cards.json` | Homepage card labels, descriptions, navigation targets and artwork names. |
 | `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
@@ -37,7 +40,7 @@ The preview contains the hero, Our Clinic, treatments and reels. `#home`, `#our-
 
 Choose **Our Treatments** above the homepage cards to open `/conditions/`. Each topic has a separate `/conditions/<slug>/` URL, an HTML title and description, and a patient information source. Maintain the homepage cards in `content/treatment-cards.json` and the directory topics in `content/conditions.json`. Each topic entry contains the slug, title, summary, preparation guidance, source URL, and an optional flag for topics where medical care comes first. Groups marked `information_only` contain general health information.
 
-To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include `assets/css/treatments.css` at the same path in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
+To export the condition pages into an existing static release folder, run `python3 scripts/conditions.py <release-folder>`. Include `assets/css/treatments.css`, `assets/css/brand.css` and `assets/images/brand/` at the same paths in the release. The export writes `conditions/index.html` and one `index.html` per topic so hosting can serve them without Python.
 
 ### Clinic content and photos
 

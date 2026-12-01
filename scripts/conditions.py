@@ -132,6 +132,7 @@ def homepage_section():
 
 
 def page(title, description, body):
+    footer = (ROOT / "sections/site-footer.html").read_text(encoding="utf-8")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -141,13 +142,15 @@ def page(title, description, body):
   <meta name="description" content="{escape(description)}">
   <link rel="stylesheet" href="{escape(FONTS_URL)}">
   <link rel="stylesheet" href="/assets/css/treatments.css">
+  <link rel="stylesheet" href="/assets/css/brand.css">
 </head>
 <body class="condition-page treatment-theme">
   <a class="condition-skip" href="#content">Skip to content</a>
   <header class="condition-header">
     <div class="treatment-wrap condition-header__inner">
       <a href="/" class="condition-brand">
-        {icon("leaf")} <span><strong>Thorat</strong><small>Homeopathy Clinic</small></span>
+        <img class="clinic-brand-logo" src="/assets/images/brand/thorat-clinic-logo.webp" width="42" height="42" alt="" decoding="async">
+        <span><strong>Thorat</strong><small>Homeopathy Clinic</small></span>
       </a>
       <a class="condition-header__link" href="/conditions/">Treatment directory</a>
     </div>
@@ -155,6 +158,7 @@ def page(title, description, body):
   <main class="treatment-wrap condition-main" id="content">
     {body}
   </main>
+  {footer}
 </body>
 </html>
 """

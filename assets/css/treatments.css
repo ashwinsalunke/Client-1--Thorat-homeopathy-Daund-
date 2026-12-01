@@ -302,7 +302,6 @@
   color: var(--treatment-ink);
   text-decoration: none;
 }
-.condition-brand svg { width: 34px; height: 34px; }
 .condition-brand strong { display: block; font: 700 1.5rem/1 var(--treatment-title); }
 .condition-brand small { display: block; margin-top: 4px; font-size: .75rem; }
 .condition-header__link { color: var(--treatment-teal); font-weight: 600; text-underline-offset: 4px; }
