@@ -8,15 +8,15 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | --- | --- |
 | `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
 | `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
-| `sections/our-clinic.html` | Approved split-layout clinic section with a photo carousel. |
+| `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
 | `content/conditions.json` | Clinic sign topics, category groups, summaries and patient information sources. |
 | `content/treatment-cards.json` | Homepage card labels, descriptions, navigation targets and artwork names. |
 | `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
 | `assets/css/treatments.css` | Treatment cards, directory and condition page styles. |
 | `assets/images/treatments/` | Treatment banner artwork and local SVGs adapted from [Health Icons](https://healthicons.org/licenses) (CC0). |
-| `assets/css/our-clinic.css` | Responsive clinic layout and crossfade styles. |
-| `assets/js/our-clinic.js` | Five-second rotation, manual controls, and accessible pause behavior. |
-| `assets/images/clinic/` | Local reception, consultation room, and entrance photos. |
+| `assets/css/our-clinic.css` | Responsive clinic section and contact card styles. |
+| `assets/js/our-clinic.js` | Script for the earlier photo carousel, retained for reference. |
+| `assets/images/clinic/` | Clinic photos, including the interior crop used in the current design. |
 | `scripts/preview.py` | Local preview that assembles the sections on each refresh and serves public assets. |
 | `.gitignore` | Excludes credentials, local files, and the existing design exports and source photos. |
 
@@ -41,9 +41,7 @@ To export the condition pages into an existing static release folder, run `pytho
 
 ### Clinic content and photos
 
-Edit the clinic introduction and address in `sections/our-clinic.html`. Keep image alternatives and captions accurate when replacing photos in `assets/images/clinic/`. These three public-facing photos were copied from the clinic's Google Business Profile assets used during design review; the local originals remain intact.
-
-The gallery changes photos every five seconds with a 700 ms opacity transition. Hover pauses it temporarily. Keyboard focus, manual navigation, or the pause button stops rotation until Play is selected. It also stops while outside the viewport or in a hidden browser tab. Reduced-motion preferences disable autoplay by default and remove transitions. Without JavaScript, the first photo and clinic information remain visible. Change `interval` in `assets/js/our-clinic.js` to adjust the timing.
+Edit the clinic introduction, address and hours in `sections/our-clinic.html`. The interior photo is cropped from the supplied design. Keep its alternative text and caption accurate when replacing it. The Call Now action uses the clinic's phone number, and the disabled Book a Consultation button is reserved for the future form.
 
 ## Branches and releases
 
