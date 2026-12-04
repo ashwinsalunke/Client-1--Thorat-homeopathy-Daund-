@@ -149,8 +149,18 @@
       renderPage();
     } catch {
       library.hidden = true;
+      section.querySelector("[data-video-error]").hidden = false;
     }
   }
 
-  loadCatalogue();
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      loadCatalogue();
+    }, { rootMargin: "800px" });
+    observer.observe(section);
+  } else {
+    loadCatalogue();
+  }
 })();

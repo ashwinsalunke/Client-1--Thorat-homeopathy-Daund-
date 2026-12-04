@@ -57,6 +57,7 @@
       field.addEventListener("input", () => day.setCustomValidity(""));
     }
 
+    form.querySelector(".appointment-submit").disabled = false;
     form.addEventListener("submit", event => {
       event.preventDefault();
       fullName.setCustomValidity(fullName.value.trim() ? "" : "Enter your full name.");

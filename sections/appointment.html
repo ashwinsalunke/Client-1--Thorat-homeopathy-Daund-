@@ -24,6 +24,7 @@
       </div>
     </header>
 
+    <noscript><p>To request an appointment, <a href="tel:+919860657166">call the clinic</a>.</p></noscript>
     <form class="appointment-form" id="{{id}}-form" method="dialog">
       <div class="appointment-field">
         <label for="{{id}}-name">Full name <span class="appointment-required" aria-hidden="true">*</span></label>
@@ -105,7 +106,7 @@
         <span>I agree to be contacted regarding my appointment.</span>
       </label>
 
-      <button class="appointment-submit" type="submit" aria-describedby="{{id}}-handoff">
+      <button class="appointment-submit" type="submit" disabled aria-describedby="{{id}}-handoff">
         <svg class="appointment-icon" aria-hidden="true"><use href="#{{id}}-calendar-check"/></svg>
         Request an appointment
       </button>

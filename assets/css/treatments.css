@@ -1,10 +1,10 @@
 .treatment-theme {
   --treatment-ink: #103b3c;
   --treatment-muted: #355556;
-  --treatment-teal: #125953;
+  --treatment-teal: var(--clinic-teal);
   --treatment-line: #cfe2dc;
   --treatment-mint: #e3f3ed;
-  --treatment-paper: #fafffb;
+  --treatment-paper: var(--clinic-paper);
   --treatment-body: "DM Sans", sans-serif;
   --treatment-title: "Bricolage Grotesque", sans-serif;
   color: var(--treatment-ink);
@@ -17,7 +17,7 @@
   box-sizing: border-box;
 }
 .treatment-theme :focus-visible {
-  outline: 3px solid #328575;
+  outline: 3px solid var(--clinic-focus);
   outline-offset: 4px;
 }
 .treatment-theme svg {

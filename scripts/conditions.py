@@ -7,13 +7,10 @@ from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import urlsplit
 
+from site_head import head
 from appointments import APPOINTMENT_ASSETS, render_appointment_popup
 
 ROOT = Path(__file__).resolve().parents[1]
-FONTS_URL = (
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700"
-    "&family=DM+Sans:wght@400;500;600;700&display=swap"
-)
 SOURCE_NAMES = {
     "www.nhs.uk": "NHS",
     "medlineplus.gov": "MedlinePlus",
@@ -88,7 +85,7 @@ def banner():
         <h2>Homeopathy consultations in Daund</h2>
         <p>Meet with Dr. Thorat to discuss your health history and questions.</p>
       </div>
-      <a class="treatment-button treatment-button--light" href="#appointment" data-appointment-open aria-haspopup="dialog" aria-controls="appointment">Book a consultation {icon("arrow")}</a>
+      <a class="treatment-button treatment-button--light" href="/#book-appointment" data-appointment-open aria-haspopup="dialog" aria-controls="appointment">Book a consultation {icon("arrow")}</a>
     </div>"""
 
 
@@ -98,7 +95,7 @@ def showcase_cards():
     for entry in entries:
         image = escape(entry["image"])
         markup.append(f"""
-      <a class="treatment-showcase__card" href="{escape(entry['href'])}" aria-labelledby="treatment-{image}" aria-describedby="treatment-{image}-description">
+      <a class="treatment-showcase__card" href="{escape(entry['href'])}">
         <span class="treatment-showcase__icon" aria-hidden="true">
           <img src="/assets/images/treatments/icons/{image}.svg" alt="" width="48" height="48" loading="lazy" decoding="async">
         </span>
@@ -112,7 +109,6 @@ def showcase_cards():
 
 def homepage_section():
     return f"""
-<link rel="stylesheet" href="/assets/css/treatments.css">
 <section class="treatment-showcase treatment-theme" id="treatments" aria-labelledby="treatments-title">
   <div class="treatment-showcase__inner">
     <div class="treatment-showcase__header">
@@ -129,20 +125,15 @@ def homepage_section():
 </section>"""
 
 
-def page(title, description, body, *, allow_booking=False):
+def page(title, description, body, *, path, origin="", allow_booking=False):
     footer = (ROOT / "sections/site-footer.html").read_text(encoding="utf-8")
     appointment_assets = APPOINTMENT_ASSETS if allow_booking else ""
     appointment = render_appointment_popup() if allow_booking else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{escape(title)} | Thorat Homeopathy Clinic, Daund</title>
-  <meta name="description" content="{escape(description)}">
-  <link rel="stylesheet" href="{escape(FONTS_URL)}">
+  {head(f"{title} | Thorat Homeopathy Clinic, Daund", description, path, origin)}
   <link rel="stylesheet" href="/assets/css/treatments.css">
-  <link rel="stylesheet" href="/assets/css/brand.css">
   {appointment_assets}
 </head>
 <body class="condition-page treatment-theme">
@@ -150,8 +141,8 @@ def page(title, description, body, *, allow_booking=False):
   <header class="condition-header">
     <div class="treatment-wrap condition-header__inner">
       <a href="/" class="condition-brand">
-        <img class="clinic-brand-logo" src="/assets/images/brand/thorat-clinic-logo.webp" width="42" height="42" alt="" decoding="async">
-        <span><strong>Thorat</strong><small>Homeopathy Clinic</small></span>
+        <img class="clinic-brand-logo" src="/assets/images/brand/clinic-seal-128.webp" width="42" height="42" alt="" decoding="async">
+        <span><strong>Thorat</strong> <small>Homeopathy Clinic</small></span>
       </a>
       <a class="condition-header__link" href="/conditions/">Treatment directory</a>
     </div>
@@ -166,7 +157,7 @@ def page(title, description, body, *, allow_booking=False):
 """
 
 
-def directory_page(groups):
+def directory_page(groups, origin=""):
     return page("Treatment directory", "Browse conditions listed at Thorat Homeopathy Clinic in Daund and additional patient information on common health concerns.", f"""
     <nav class="condition-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Treatment directory</span></nav>
     <div class="treatment-heading treatment-heading--left">
@@ -176,10 +167,10 @@ def directory_page(groups):
     <div class="treatment-grid">
       {cards(groups)}
     </div>
-    {banner()}""", allow_booking=True)
+    {banner()}""", path="/conditions/", origin=origin, allow_booking=True)
 
 
-def detail_page(topic, group):
+def detail_page(topic, group, origin=""):
     source_name = SOURCE_NAMES[urlsplit(topic.source).hostname]
     information_only = group.get("information_only", False)
     related = [] if information_only else [item for item in group["topics"] if item != topic][:3]
@@ -217,7 +208,7 @@ def detail_page(topic, group):
         <a href="https://www.nccih.nih.gov/health/homeopathy">Read the NIH overview of homeopathy.</a>
       </p>
     </article>
-    {consultation}""", allow_booking=allow_booking)
+    {consultation}""", path=f"/conditions/{topic.slug}/", origin=origin, allow_booking=allow_booking)
 
 
 def render_path(path):
@@ -231,16 +222,16 @@ def render_path(path):
     return None
 
 
-def export(output):
+def export(output, origin=""):
     groups = load_groups()
     target = output / "conditions"
     target.mkdir(parents=True, exist_ok=True)
-    (target / "index.html").write_text(directory_page(groups), encoding="utf-8")
+    (target / "index.html").write_text(directory_page(groups, origin), encoding="utf-8")
     for group in groups:
         for topic in group["topics"]:
             directory = target / topic.slug
             directory.mkdir(exist_ok=True)
-            (directory / "index.html").write_text(detail_page(topic, group), encoding="utf-8")
+            (directory / "index.html").write_text(detail_page(topic, group, origin), encoding="utf-8")
 
 
 if __name__ == "__main__":

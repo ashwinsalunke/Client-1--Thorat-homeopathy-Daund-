@@ -52,3 +52,41 @@
   outline: 3px solid #328575;
   outline-offset: 4px;
 }
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+:root {
+  --clinic-teal: #125953;
+  --clinic-paper: #fafffb;
+  --clinic-focus: #328575;
+}
+body { margin: 0; }
+.clinic-home :focus-visible { scroll-margin-block: 100px 16px; }
+.site-skip {
+  position: fixed;
+  inset: 8px auto auto 12px;
+  z-index: 1100;
+  padding: 12px 18px;
+  background: var(--clinic-paper);
+  color: var(--clinic-teal);
+  font: 600 1rem "DM Sans", sans-serif;
+}
+.site-skip:not(:focus) { clip-path: inset(50%); pointer-events: none; }
+.site-error {
+  max-width: 54rem;
+  margin: 8vh auto;
+  padding: 1.5rem;
+  font: 1rem/1.6 "DM Sans", sans-serif;
+  color: #103b3c;
+}
+.site-error a { color: var(--clinic-teal); }

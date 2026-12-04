@@ -1,13 +1,13 @@
 # Thorat Homeopathy Clinic
 
-Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned site uses plain HTML, CSS, and JavaScript and will be reviewed locally section by section before release.
+Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The site uses plain HTML, CSS and JavaScript. Preview changes locally on `develop` before release.
 
 ## Repository contents
 
 | Path | Purpose |
 | --- | --- |
-| `Coastal Teal - Elementor.html` | Existing Coastal Teal hero and sticky header reference. |
-| `Coastal Teal - Instagram Reels Elementor.html` | Existing reels carousel reference. Its video, cover, and Instagram URLs are blank. |
+| `Coastal Teal - Elementor.html` | Homepage hero markup. The sticky navigation lives in `sections/header.html`. |
+| `Coastal Teal - Instagram Reels Elementor.html` | Reels section and player. Configure media URLs in `assets/js/reels.js`. |
 | `sections/our-clinic.html` | Clinic introduction, interior photo, address, timings and contact actions. |
 | `sections/doctor.html` | Doctor profile, qualifications and registration details. |
 | `sections/appointment.html` | Shared booking panel for the popup and the section below YouTube. |
@@ -30,7 +30,7 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The planned 
 | `scripts/preview.py` | Local preview that assembles the sections on each refresh and serves public assets. |
 | `.gitignore` | Excludes credentials, local files, and the existing design exports and source photos. |
 
-The two snippets use browser-native HTML, CSS, and JavaScript. They have no package manager, build command, or server runtime. The preview needs Python 3. The snippets load fonts from Google Fonts and the hero image from an external URL, so those assets need internet access. The original design exports are kept in the local workspace as visual references.
+The release is static and has no application dependencies. Python 3.9+ assembles the HTML locally. Fonts and clinic photos are served locally. The YouTube catalogue loads near the video section. Its thumbnails and player use YouTube services.
 
 ## Local development and preview
 
@@ -41,7 +41,7 @@ python3 scripts/preview.py
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
 
-The preview contains the hero, Our Clinic, treatments, reels, doctor profile, YouTube library and appointment booking. Visit `/#book-appointment` for the form below YouTube. Open the popup with a booking button or visit `/#appointment`. Reel actions become available after their URLs are added.
+The preview contains the hero, Our Clinic, treatments, reels, doctor profile, YouTube library and appointment booking. Visit `/#book-appointment` for the form below YouTube. Open the popup with a booking button or visit `/#appointment`. The Instagram profile link is available immediately. For each reel, set `video` to a hosted MP4 or a path under `/assets/media/`, `poster` to the cover image and `instagram` to the post permalink in `assets/js/reels.js`. A reel appears when it has a video or post URL.
 
 ### Treatment directory
 
@@ -65,16 +65,13 @@ Both forms use `sections/appointment.html` and accept the preferred date as Day,
 
 ## Hostinger deployment
 
-The production branch will be `main`. The plain HTML/CSS/JS site will require no install or build command. Its entry point should be `index.html` at the root of the release, with referenced styles, scripts, and media included. The baseline contains section snippets and has no production entry point.
+Production uses an approved release from `main`. The build runs locally or in a separately configured GitHub workflow. Hostinger serves the resulting static files.
 
-After the owner approves the release and separately authorizes deployment:
-
-1. Confirm the target Hostinger site and domain. Check what the target directory already contains and back it up before replacing existing files.
-2. For a custom HTML site, open **Websites → Manage site → Advanced → Git** in hPanel. Authorize the private repository through **Connect with GitHub** and select `main`.
-3. Use `public_html` for the domain root, or the target site's confirmed document root. Deploy only the approved production branch. Check how the chosen hosting plan handles automatic updates before enabling a deployment workflow.
-4. Verify the deployed commit, HTTPS, page content, mobile navigation, and outbound links. Review Hostinger deployment history if a release fails.
-
-[Hostinger Git deployment guide](https://www.hostinger.com/support/1583302-how-to-deploy-a-git-repository-in-hostinger/)
+1. Run `python3 -m unittest discover -s tests -v`. To run browser regressions, supply Playwright through the QA environment, start the preview and run `node tests/browser.cjs`. Set `CLINIC_TEST_URL` to test a local release server and `CLINIC_ENGINE=webkit` for WebKit. Tests intercept WhatsApp drafts locally.
+2. For a local review build, run `python3 scripts/build.py .tmp/review` using a fresh output directory. Serve it with `python3 -m http.server --bind 127.0.0.1 --directory .tmp/review 8001`. This build marks every page noindex. An Apache-compatible server is needed to exercise the bundled error page and security headers.
+3. For release, pass `--origin "$CLINIC_ORIGIN"` with the approved public HTTPS origin to `scripts/build.py` and use a new output directory. This generates canonical URLs, social metadata, robots.txt and a sitemap. Review the homepage, directory, booking, missing-page response and headers against that exact output.
+4. After explicit deployment approval, deliver **only the contents of the build directory**, including its hidden `.htaccess`, to the confirmed domain document root (typically `public_html`). For Git-based delivery configure an approved pipeline that builds the approved `main` revision and publishes its artifact. A raw source checkout into the public directory would expose project files and lacks a root homepage.
+5. Verify DNS, the HTTPS certificate and redirect, the canonical hostname, sitemap, headers, and clinic contact actions on the public domain. Retain the previous approved static release for rollback.
 
 ## Maintenance
 
