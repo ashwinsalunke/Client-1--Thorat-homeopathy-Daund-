@@ -111,7 +111,15 @@ async function main() {
     await page.locator("[data-video-error]").waitFor();
     assert.ok(await page.locator(".clinic-videos__channel").isVisible());
     assert.ok(await page.locator(".tr-account").isVisible());
-    assert.equal(await page.locator(".tr-carousel").isVisible(),false);
+    const reels = page.locator(".tr-card:not([aria-hidden])");
+    assert.equal(await reels.count(), 5);
+    for (const reel of await reels.all()) {
+      const permalink = await reel.locator(".tr-instagram").getAttribute("href");
+      assert.match(permalink, /^https:\/\/www\.instagram\.com\/dr_ranjitthorat\/reel\/[\w-]+\/$/);
+      await reel.locator(".tr-play").click();
+      await page.waitForFunction(() => document.querySelector(".tr-dialog[open] video")?.currentTime > 0);
+      await page.locator(".tr-close").click();
+    }
     assert.deepEqual([...new Set(await page.locator('a[href^="tel:"]').evaluateAll(links=>links.map(a=>a.getAttribute("href"))))],["tel:+919860657166"]);
     assert.equal(await page.locator(".clinic__directions").getAttribute("href"),"https://maps.app.goo.gl/BMD7MJegjeVFtAm37");
     const missing = await page.goto(base+"/missing-clinic-page");

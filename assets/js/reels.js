@@ -1,12 +1,35 @@
 (() => {
-  // Edit the title and paste your URLs between the quotes for each reel.
-  // video = hosted MP4 file URL, poster = optional image URL, instagram = reel permalink.
   const reels = [
-    { title: "Acidity and antacids", video: "", poster: "", instagram: "" },
-    { title: "Hair loss questions", video: "", poster: "", instagram: "" },
-    { title: "A closer look at the scalp", video: "", poster: "", instagram: "" },
-    { title: "Skin in the rainy season", video: "", poster: "", instagram: "" },
-    { title: "Understanding blood pressure", video: "", poster: "", instagram: "" }
+    {
+      title: "Diabetes and numb feet",
+      video: "/assets/media/reels/Dgg78djt263.mp4",
+      poster: "/assets/media/reels/Dgg78djt263.webp",
+      instagram: "https://www.instagram.com/dr_ranjitthorat/reel/Dgg78djt263/"
+    },
+    {
+      title: "Gutkha and oral health",
+      video: "/assets/media/reels/DgfjBL5tSRF.mp4",
+      poster: "/assets/media/reels/DgfjBL5tSRF.webp",
+      instagram: "https://www.instagram.com/dr_ranjitthorat/reel/DgfjBL5tSRF/"
+    },
+    {
+      title: "Understanding blood sugar readings",
+      video: "/assets/media/reels/Dge8eHCIr1u.mp4",
+      poster: "/assets/media/reels/Dge8eHCIr1u.webp",
+      instagram: "https://www.instagram.com/dr_ranjitthorat/reel/Dge8eHCIr1u/"
+    },
+    {
+      title: "What is Guillain-Barré syndrome?",
+      video: "/assets/media/reels/DgbpSzJIqAN.mp4",
+      poster: "/assets/media/reels/DgbpSzJIqAN.webp",
+      instagram: "https://www.instagram.com/dr_ranjitthorat/reel/DgbpSzJIqAN/"
+    },
+    {
+      title: "Acidity and antacids",
+      video: "/assets/media/reels/DeJ9YocST3j.mp4",
+      poster: "/assets/media/reels/DeJ9YocST3j.webp",
+      instagram: "https://www.instagram.com/dr_ranjitthorat/reel/DeJ9YocST3j/"
+    }
   ];
 
   const host = document.querySelector(".thorat-reels-host");
