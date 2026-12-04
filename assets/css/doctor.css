@@ -15,11 +15,11 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
   grid-template-areas: "intro portrait" "details portrait";
-  gap: clamp(18px, 2.05vw, 26px) clamp(36px, 5.5vw, 80px);
+  gap: clamp(16px, 1.8vw, 22px) clamp(28px, 4.5vw, 58px);
   align-items: center;
-  width: min(100%, 1184px);
+  width: var(--home-width);
   margin-inline: auto;
-  padding: clamp(36px, 4vw, 64px) clamp(20px, 3.5vw, 50px);
+  padding-block: var(--home-section-padding);
 }
 .doctor-profile__intro {
   grid-area: intro;
@@ -146,12 +146,10 @@
   .doctor-profile__inner {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "intro" "portrait" "details";
-    gap: 22px;
   }
-  .doctor-profile__portrait { margin-bottom: 10px; justify-self: center; width: min(calc(100% - 12px), 360px); }
+  .doctor-profile__portrait { margin-bottom: 8px; justify-self: center; width: min(calc(100% - 12px), 360px); }
 }
 @media (max-width: 500px) {
-  .doctor-profile__inner { gap: 19px; }
   .doctor-profile__credentials { grid-template-columns: minmax(0, 1fr); }
   .doctor-profile__portrait { width: min(calc(100% - 12px), 318px); }
 }

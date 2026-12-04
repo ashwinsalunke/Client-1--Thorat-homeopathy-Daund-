@@ -13,17 +13,17 @@
 .clinic-videos:focus { outline: none; }
 .clinic-videos :focus-visible { outline: 3px solid #328575; outline-offset: 3px; }
 .clinic-videos__inner {
-  width: min(100%, 1184px);
+  width: var(--home-width);
   margin-inline: auto;
-  padding: clamp(32px, 4.5vw, 62px) clamp(18px, 3.2vw, 42px);
+  padding-block: var(--home-section-padding);
 }
 .clinic-videos__header {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 24px;
-  margin-bottom: 22px;
+  gap: 10px 24px;
+  margin-bottom: 16px;
 }
 .clinic-videos__logo { display: block; width: 125px; height: auto; margin: 0 0 4px -15px; }
 .clinic-videos h2 {
@@ -62,7 +62,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 15px;
+  padding-top: 10px;
   border-top: 1px solid var(--video-border);
 }
 .clinic-videos button {
@@ -101,7 +101,7 @@
   align-items: stretch;
   gap: 16px;
   overflow-x: auto;
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   padding: 5px 5px 13px;
   scroll-padding-inline: 5px;
   scroll-snap-type: x proximity;

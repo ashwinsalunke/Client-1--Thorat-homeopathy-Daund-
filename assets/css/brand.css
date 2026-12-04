@@ -71,6 +71,18 @@
   --clinic-focus: #328575;
 }
 body { margin: 0; }
+.clinic-home {
+  --home-mint: #dcefe7;
+  --home-gutter: clamp(18px, 3vw, 40px);
+  --home-width: min(1184px, calc(100% - 2 * var(--home-gutter)));
+  --home-section-padding: clamp(24px, 3vw, 40px);
+  --tc-anchor-offset: 94px;
+  background: var(--home-mint);
+}
+.clinic-home .site-footer__inner {
+  width: var(--home-width);
+  padding-inline: 0;
+}
 .clinic-home :focus-visible { scroll-margin-block: 100px 16px; }
 .site-skip {
   position: fixed;

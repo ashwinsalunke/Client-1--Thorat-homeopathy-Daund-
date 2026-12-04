@@ -1,6 +1,6 @@
 .thorat-reels {
   --reel-ink: #0d4645;
-  --reel-mint: #dcefe7;
+  --reel-mint: var(--home-mint);
   --reel-teal: var(--clinic-teal);
   --reel-paper: var(--clinic-paper);
   --reel-soft: #edf7f1;
@@ -15,7 +15,7 @@
   width: 100%;
 
   min-width: 0;
-  padding: clamp(38px, 5vw, 62px) 0 clamp(30px, 4vw, 48px);
+  padding-block: var(--home-section-padding) clamp(22px, 2.4vw, 32px);
   background: var(--reel-mint);
   color: var(--reel-ink);
   border-block: 1px solid var(--reel-line);
@@ -56,7 +56,7 @@
 .thorat-reels .tr-carousel {
   position: relative;
   max-width: 1410px;
-  margin: 10px auto 0;
+  margin: 6px auto 0;
   --reel-gutter: clamp(52px, 5.1cqi, 72px);
   padding-inline: var(--reel-gutter);
 }
@@ -71,7 +71,7 @@
 .thorat-reels .tr-track {
   display: flex;
   width: max-content;
-  padding: 28px 14px;
+  padding: 18px 14px 22px;
   gap: 16px;
 }
 .thorat-reels .tr-card {
@@ -216,7 +216,7 @@
 }
 @container thorat-reels (max-width: 760px) {
   .thorat-reels .tr-carousel { padding-inline: 0; }
-  .thorat-reels .tr-track { padding: 21px 18px; gap: 12px; }
+  .thorat-reels .tr-track { padding-inline: var(--home-gutter); gap: 12px; }
   .thorat-reels .tr-card { width: min(69cqi, 232px); }
   .thorat-reels .tr-arrow { position: static; }
   .thorat-reels .tr-prev { order: -1; }

@@ -1,6 +1,6 @@
 .thorat-coastal {
   --tc-ink: #0d4645;
-  --tc-mint: #dcefe7;
+  --tc-mint: var(--home-mint);
   --tc-teal: var(--clinic-teal);
   --tc-dark: #094844;
   --tc-paper: var(--clinic-paper);
@@ -129,14 +129,13 @@
 }
 .thorat-coastal .tc-dropdown a:hover { background: var(--tc-mint); }
 .thorat-coastal .tc-inner {
-  width: 100%;
-  max-width: 1248px;
+  width: var(--home-width);
   margin: 0 auto;
-  padding: 36px 24px;
+  padding-block: clamp(28px, 3.5vw, 44px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 25px;
+  gap: 22px;
 }
 .thorat-coastal .tc-copy { min-width: 0; }
 .thorat-coastal .tc-location {
@@ -215,8 +214,7 @@
 @container thorat (min-width: 700px) {
   .thorat-coastal .tc-inner {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 48px;
-    padding: 56px 32px;
+    gap: clamp(24px, 4vw, 48px);
   }
   .thorat-coastal .tc-title { font-size: clamp(42px, 5cqi, 64px); }
   .thorat-coastal .tc-description { font-size: 17px; }
