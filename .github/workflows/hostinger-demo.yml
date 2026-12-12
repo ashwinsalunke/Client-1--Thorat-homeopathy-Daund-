@@ -1,0 +1,43 @@
+name: Publish Hostinger demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: hostinger-demo
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Test and build the review site
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/build.py "$RUNNER_TEMP/site"
+
+      - name: Publish the Hostinger demo branch
+        run: |
+          git fetch origin main codex/hostinger-demo
+          if [[ "$(git rev-parse origin/main)" != "$GITHUB_SHA" ]]; then
+            exit 0
+          fi
+
+          git switch --detach origin/codex/hostinger-demo
+          rsync -a --delete --exclude='/.git' "$RUNNER_TEMP/site/" ./
+          git add -A
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Publish Hostinger demo from $GITHUB_SHA"
+          git push origin HEAD:refs/heads/codex/hostinger-demo
