@@ -1,0 +1,61 @@
+.condition-article--guide { max-width: none; }
+.condition-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(15px, 3vw, 38px);
+  padding: clamp(18px, 3.2vw, 42px);
+  border: 1px solid var(--treatment-line);
+  border-radius: clamp(18px, 2vw, 26px);
+  background: linear-gradient(135deg, #f5fbf8, #e5f3ed);
+}
+.condition-hero .treatment-heading { margin: 0; }
+.condition-hero__figure { max-width: 540px; margin: 0; }
+.condition-hero__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #d1e5db;
+  border-radius: 15px;
+  background: #e8f4ee;
+}
+.condition-hero__figure figcaption { margin-top: 5px; color: var(--treatment-muted); font-size: .8rem; }
+.condition-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 36px);
+  margin-top: clamp(18px, 3vw, 32px);
+}
+.condition-sections { min-width: 0; max-width: 760px; }
+.condition-sections > section { margin-bottom: 1.75rem; }
+.condition-sections [id] { scroll-margin-top: 24px; }
+.condition-warning {
+  padding: 15px clamp(14px, 2vw, 22px);
+  border-inline-start: 4px solid var(--treatment-teal);
+}
+.condition-warning h2 { margin-bottom: 3px; }
+.condition-contents {
+  padding: 16px;
+  border: 1px solid var(--treatment-line);
+  border-radius: 15px;
+  background: var(--treatment-paper);
+}
+.condition-contents h2 { font-size: 1.1rem; }
+.condition-contents ul, .condition-references {
+  display: grid;
+  gap: 6px;
+  margin: .45rem 0 0;
+  padding-inline-start: 1.15rem;
+}
+.condition-contents ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+.condition-reading a { color: var(--treatment-teal); text-underline-offset: .2em; }
+.condition-answer { margin: 0; }
+.condition-answer dt { font-weight: 700; }
+.condition-answer dd { margin: .25rem 0 0; }
+@media (min-width: 900px) {
+  .condition-hero--illustrated { grid-template-columns: 1.35fr minmax(0, 420px); }
+  .condition-reading { grid-template-columns: minmax(185px, .3fr) minmax(0, 1fr); }
+  .condition-contents ul { grid-template-columns: 1fr; }
+}
+.condition-hero + .condition-warning { margin-top: clamp(16px, 3vw, 24px); }

@@ -1,5 +1,6 @@
 Options -Indexes
 DirectoryIndex index.html
+AddType image/avif .avif
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
@@ -8,7 +9,7 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; media-src 'self' https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'"
-  <FilesMatch "\.(css|js|woff2|webp|png|svg|jpg|json)$">
+  <FilesMatch "\.(css|js|woff2|webp|avif|mp4|png|svg|jpg|json)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">
@@ -17,4 +18,14 @@ ErrorDocument 404 /404.html
 </IfModule>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Limit the artifact to public paths. Keep certificate validation under .well-known.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [R=404,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, follow"
 </IfModule>
