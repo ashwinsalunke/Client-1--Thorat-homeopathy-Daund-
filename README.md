@@ -71,6 +71,8 @@ Both forms use `sections/appointment.html` and accept the preferred date as Day,
 
 ## Hostinger deployment
 
+The [temporary Hostinger site](https://beaming-mediumpurple-cod-41.hostingersite.com/) serves `codex/hostinger-demo`. After a merge into `main`, the [demo workflow](.github/workflows/hostinger-demo.yml) tests and builds the review site, then publishes the generated files to that branch. The review build includes `noindex` on every page.
+
 Production uses an approved release from `main`. The build runs locally or in a separately configured GitHub workflow. Hostinger serves the resulting static files.
 
 1. Run `python3 -m unittest discover -s tests -v`. To run browser regressions, supply Playwright through the QA environment, start the preview and run `node tests/browser.cjs`. Set `CLINIC_TEST_URL` to test a local release server and `CLINIC_ENGINE=webkit` for WebKit. Tests intercept WhatsApp drafts locally.
