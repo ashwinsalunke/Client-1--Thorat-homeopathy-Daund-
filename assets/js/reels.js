@@ -93,9 +93,11 @@
       const image = document.createElement("img");
       image.className = "tr-poster";
       image.alt = "";
+      image.width = 360;
+      image.height = 640;
       image.loading = "lazy";
       image.decoding = "async";
-      image.src = poster;
+      image.dataset.poster = poster;
       card.prepend(image);
     }
     if (copy) {
@@ -119,6 +121,14 @@
       track.append(...available.map(reel => makeCard(reel, true)));
     }
   }
+  const posterObserver = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    for (const image of track.querySelectorAll("[data-poster]")) {
+      image.src = image.dataset.poster;
+    }
+    observer.disconnect();
+  }, { rootMargin: "400px" });
+  posterObserver.observe(section);
   section.querySelector(".tr-controls").hidden = !loop;
   previous.innerHTML = icon("left", 22);
   next.innerHTML = icon("right", 22);

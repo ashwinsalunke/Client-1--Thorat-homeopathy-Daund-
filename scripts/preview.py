@@ -7,7 +7,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlsplit
 
 from conditions import render_path
-from site_pages import ROOT, homepage, error_page
+from site_pages import INFORMATION_PAGES, ROOT, homepage, error_page, information_page
 
 
 class PreviewHandler(BaseHTTPRequestHandler):
@@ -36,6 +36,18 @@ class PreviewHandler(BaseHTTPRequestHandler):
                 self.send_content(error_page().encode(), "text/html; charset=utf-8", HTTPStatus.NOT_FOUND)
                 return
             self.send_content(conditions_page.encode("utf-8"), "text/html; charset=utf-8")
+            return
+        if request_path in INFORMATION_PAGES:
+            self.send_content(information_page(request_path).encode("utf-8"), "text/html; charset=utf-8")
+            return
+        canonical = request_path + "/"
+        if canonical in INFORMATION_PAGES:
+            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+            self.send_header("Location", canonical)
+            self.end_headers()
+            return
+        if request_path == "/robots.txt":
+            self.send_content(b"User-agent: *\nAllow: /\n", "text/plain; charset=utf-8")
             return
         if request_path != "/":
             self.send_content(error_page().encode(), "text/html; charset=utf-8", HTTPStatus.NOT_FOUND)

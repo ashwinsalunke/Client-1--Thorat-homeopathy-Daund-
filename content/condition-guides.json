@@ -1,0 +1,665 @@
+{
+  "skin-conditions": {
+    "overview": "A change in the skin can involve its surface, hair follicles or deeper layers. Its location and appearance help narrow down the cause.",
+    "signs": "Look for itching, new patches, swelling, blisters, scale or changes in a mole. Colour changes can look different across skin tones.",
+    "causes": "Irritation, allergy, infection, inflammation and sun exposure are among the possible causes.",
+    "assessment": "A clinician checks the area and timing. They may use a swab, skin scraping, dermoscopy or biopsy when the finding warrants it.",
+    "care": "Care may involve moisturisers, condition-specific medicines or a procedure based on the diagnosis.",
+    "prevention": "Use sun protection and record reactions to new products. A dated photo can show how a rash has changed.",
+    "seek": "Seek urgent care for a rapidly spreading rash with fever, or emergency care for trouble breathing with sudden swelling.",
+    "faq": [
+      "What should I tell the clinician about a rash?",
+      "Mention when it began, whether it itches or hurts and any recent medicines, travel or new products."
+    ]
+  },
+  "acne": {
+    "overview": "Acne can involve blocked pores, inflamed spots or deeper nodules. The type and extent of the spots help guide care.",
+    "signs": "Blackheads, whiteheads and inflamed spots often appear on the face, chest or back. Deep lumps can hurt and leave scars.",
+    "causes": "Oil and dead skin can block hair follicles. Hormonal changes, family history and some medicines can influence acne.",
+    "assessment": "A clinician usually examines the skin and asks about prior treatments, possible triggers and scarring.",
+    "care": "A pharmacist or clinician may discuss benzoyl peroxide or prescription treatments. Deep or scarring acne may need a dermatologist.",
+    "prevention": "Wash gently and avoid squeezing spots. Choose skin products labelled non-comedogenic.",
+    "seek": "Arrange medical advice for painful lumps, scarring, persistent acne or a significant impact on mood.",
+    "faq": [
+      "When is it worth seeing a dermatologist?",
+      "Ask for assessment if acne is severe, leaving scars or continuing despite a course of appropriate treatment."
+    ]
+  },
+  "psoriasis": {
+    "overview": "Psoriasis is a long-term inflammatory condition. Plaque psoriasis is common, and some people have scalp, nail or joint involvement.",
+    "signs": "Raised, scaly patches can itch or crack. Nail pitting and joint pain or swelling are worth mentioning.",
+    "causes": "Immune activity and family history play a role. Stress, infections or injury to skin can trigger flares in some people.",
+    "assessment": "A clinician examines the skin and nails. Joint symptoms may lead to an assessment for psoriatic arthritis.",
+    "care": "Established options include topical medicines, phototherapy and specialist systemic medicines.",
+    "prevention": "Moisturiser can help with dry skin. Keep track of flares and discuss possible triggers at follow-up.",
+    "seek": "Seek urgent care for widespread, rapidly worsening skin redness with fever or feeling very unwell.",
+    "faq": [
+      "Can I pass psoriasis to someone else?",
+      "Psoriasis is a non-contagious inflammatory condition."
+    ]
+  },
+  "warts": {
+    "overview": "Ordinary warts often develop on fingers or hands. Warts on the sole, called verrucas, can be painful under pressure.",
+    "signs": "A wart can feel rough and raised. A verruca can be flat and have small dark dots.",
+    "causes": "Skin warts arise from certain types of human papillomavirus. Contact and moist shared surfaces can help them spread.",
+    "assessment": "A pharmacist or clinician can check whether the spot looks like a wart and whether another lesion needs assessment.",
+    "care": "Warts often clear with time. Appropriate options may include salicylic acid or freezing by a clinician.",
+    "prevention": "Avoid picking or sharing towels. Wear footwear in shared showers and cover verrucas when swimming.",
+    "seek": "Get a changing, bleeding, large or painful lesion checked. Ask a clinician before treating a foot lesion if you have diabetes or poor circulation.",
+    "faq": [
+      "Do all warts need treatment?",
+      "Many clear on their own. Treatment can be considered for warts that cause discomfort or persist."
+    ]
+  },
+  "hair-concerns": {
+    "overview": "Hair thinning, increased shedding and a new bald patch can point to different causes. The pattern matters for treatment.",
+    "signs": "Notice whether the part is widening, hair is shedding diffusely or there are distinct patches. Mention scalp pain, itch or redness.",
+    "causes": "Possible contributors include family-pattern hair loss, a recent illness, nutritional deficiency and some medicines.",
+    "assessment": "A clinician examines hair and scalp and may check blood tests when illness, iron deficiency or thyroid disease is suspected.",
+    "care": "Care depends on the cause. Pattern hair loss, scalp infection and an underlying deficiency each call for a different approach.",
+    "prevention": "Avoid hairstyles that pull tightly and mention recent changes in diet, medicines or illness.",
+    "seek": "Have sudden, patchy or progressive hair loss assessed, especially when there is pain, redness or scalp inflammation.",
+    "faq": [
+      "What is useful to bring to a visit?",
+      "Bring a medication list, photos of the change over time and details of illness or stress in the preceding months."
+    ]
+  },
+  "colds": {
+    "overview": "A common cold is a short-lived viral infection of the nose and throat. Several viruses can cause similar symptoms.",
+    "signs": "A runny or blocked nose, sneezing, sore throat, cough and mild aches can occur.",
+    "causes": "Cold viruses spread through close contact and contaminated hands. Flu and other infections can produce overlapping symptoms.",
+    "assessment": "Most colds are recognised from the history. A clinician may assess persistent symptoms or breathing problems for other causes.",
+    "care": "Rest, fluids and advice from a pharmacist can help with symptoms. Antibiotics treat certain bacterial infections. Usual cold care focuses on symptom relief.",
+    "prevention": "Wash hands, cover coughs and avoid sharing items when you are unwell.",
+    "seek": "Get medical advice if symptoms worsen, last longer than expected or come with breathing difficulty, chest pain or persistent fever.",
+    "faq": [
+      "Can a cold turn into sinus symptoms?",
+      "Nasal congestion after a cold can affect the sinuses. Get advice if symptoms persist or become severe."
+    ]
+  },
+  "sinusitis": {
+    "overview": "The sinuses are air spaces in the skull. Swelling after a cold can block drainage and cause pressure around the face.",
+    "signs": "Facial pressure, blocked nose, reduced smell and nasal discharge are common. Some people also have headache or fever.",
+    "causes": "Most acute episodes follow a viral infection. Allergies and nasal problems can contribute to recurring symptoms.",
+    "assessment": "A clinician asks how long symptoms have lasted and whether they keep returning. Persistent or one-sided symptoms may need specialist review.",
+    "care": "Self-care and pharmacist advice can help mild episodes. Depending on the pattern, a clinician may recommend a nasal medicine or, in selected cases, antibiotics.",
+    "prevention": "Avoid tobacco smoke. If allergies are a trigger, ask how to manage them.",
+    "seek": "Seek urgent medical care for swelling around an eye, a change in vision, a severe headache or rapidly worsening illness.",
+    "faq": [
+      "Does sinusitis always need antibiotics?",
+      "Many acute cases improve as the viral illness settles. A clinician can decide when bacterial infection is more likely."
+    ]
+  },
+  "tonsil-problems": {
+    "overview": "Tonsillitis means inflammation of the tonsils. Viral and bacterial throat infections can look similar.",
+    "signs": "A sore throat, painful swallowing, fever and swollen glands can occur. Some people see white patches on their tonsils.",
+    "causes": "Viruses are a common cause. Bacteria such as group A streptococcus can also infect the throat.",
+    "assessment": "A clinician looks at the throat and reviews symptoms. A swab or another test may help in selected cases.",
+    "care": "Rest, fluids and appropriate pain relief can ease many episodes. A clinician may prescribe antibiotics for a bacterial cause.",
+    "prevention": "Wash hands and avoid sharing cups while you are ill.",
+    "seek": "Go to emergency care if breathing becomes difficult, you cannot swallow saliva or throat swelling worsens quickly.",
+    "faq": [
+      "What if tonsillitis keeps coming back?",
+      "Record the dates and severity of episodes. A clinician can discuss whether an ear, nose and throat referral would help."
+    ]
+  },
+  "asthma": {
+    "overview": "Asthma causes variable narrowing and inflammation of the airways. Symptoms and triggers can change over time.",
+    "signs": "Wheezing, a tight chest, shortness of breath and cough, especially at night or with exercise, can occur.",
+    "causes": "Family history, allergies and airway sensitivity are common factors. Smoke, infections and exercise can trigger symptoms.",
+    "assessment": "A clinician may use breathing tests and a symptom history to assess variable airflow and other explanations.",
+    "care": "Follow a written asthma plan and use prescribed inhalers. An asthma review can check inhaler technique and adjust treatment.",
+    "prevention": "Avoid tobacco smoke, identify your triggers and keep routine asthma reviews.",
+    "seek": "Get emergency help for severe breathing difficulty or an attack that fails to improve with the prescribed rescue plan.",
+    "faq": [
+      "What is the purpose of an asthma action plan?",
+      "It tells you how to recognise worsening symptoms and when to follow your prescribed treatment or seek emergency care."
+    ]
+  },
+  "digestive-conditions": {
+    "overview": "Digestive symptoms can arise from the stomach, bowel or another organ. Timing, location and changes in bowel habit matter.",
+    "signs": "Bloating, heartburn, pain, constipation or diarrhoea can have several causes.",
+    "causes": "Infections, medicines, food intolerances and inflammatory conditions can contribute. Similar symptoms can come from different causes.",
+    "assessment": "A clinician may ask about diet, medicines and stool changes. Blood tests, stool tests or endoscopy may be appropriate for some symptoms.",
+    "care": "Established treatments vary by diagnosis. Acid-related symptoms, constipation and inflammatory disease need different management.",
+    "prevention": "Keep a short symptom diary. Discuss any restrictive diet or supplements with a clinician before making major changes.",
+    "seek": "Seek prompt medical advice for unexplained weight loss or blood in stool. Sudden severe pain, vomiting blood or black stool needs urgent assessment.",
+    "faq": [
+      "What details make a symptom diary useful?",
+      "Record meals, timing of symptoms, stool changes and medicines taken so the clinician can see patterns."
+    ]
+  },
+  "piles": {
+    "overview": "Haemorrhoids are swollen tissues near the anus. They can be internal or external.",
+    "signs": "Itch, a lump or bright red bleeding after passing a stool can occur. Pain can have other causes, including a fissure.",
+    "causes": "Repeated straining, constipation and pregnancy can increase the likelihood of piles.",
+    "assessment": "A clinician asks about bleeding and may examine the area to check for other explanations.",
+    "care": "Options include fibre, stool-softening measures, short-term symptom relief and procedures for persistent piles.",
+    "prevention": "Avoid prolonged straining and increase dietary fibre gradually as tolerated. Keep hydrated if your clinician has not limited fluid.",
+    "seek": "Have rectal bleeding assessed. Heavy or continuous bleeding or severe pain needs urgent care.",
+    "faq": [
+      "Can rectal bleeding be assumed to be piles?",
+      "Several conditions can cause bleeding. An assessment helps identify the source."
+    ]
+  },
+  "anal-fissures": {
+    "overview": "A fissure is a small tear in the lining at the anus. A fissure that does not heal may need specialist assessment.",
+    "signs": "Sharp pain during bowel movements and a little bright blood on paper are typical.",
+    "causes": "Hard stools and straining can start a fissure. Frequent diarrhoea or an inflammatory condition can contribute.",
+    "assessment": "A clinician reviews symptoms and examines the area when appropriate, particularly if symptoms recur.",
+    "care": "Keeping stools soft helps many fissures heal. Persistent symptoms may need prescription ointment or specialist treatment.",
+    "prevention": "Address constipation and avoid prolonged straining.",
+    "seek": "Book a medical review for bleeding, ongoing pain or symptoms that keep returning. Seek urgent care for heavy bleeding or fever with severe pain.",
+    "faq": [
+      "How can a fissure differ from piles?",
+      "A fissure often causes a sharp tearing pain with a bowel movement. An examination helps confirm the cause."
+    ]
+  },
+  "colitis": {
+    "overview": "Colitis means inflammation of the colon. Infectious colitis and ulcerative colitis have different causes and treatments.",
+    "signs": "Diarrhoea, urgency, cramping, and blood or mucus in stool can occur.",
+    "causes": "An infection, inflammatory bowel disease or another injury to the bowel may be responsible. Symptoms alone cannot establish which.",
+    "assessment": "Blood and stool tests can help identify infection or inflammation. A colonoscopy with samples may be needed for suspected ulcerative colitis.",
+    "care": "Treatment depends on the diagnosis. Ulcerative colitis is managed with specialist medicines and follow-up, with surgery considered in some cases.",
+    "prevention": "Follow the plan from your treating team. Keep track of bowel symptoms and dehydration during a flare.",
+    "seek": "Seek urgent medical care for heavy bleeding, severe pain, fever or signs of dehydration.",
+    "faq": [
+      "Is all colitis ulcerative colitis?",
+      "Ulcerative colitis is one form. Testing is often needed to distinguish it from an infection or another cause."
+    ]
+  },
+  "gallbladder-conditions": {
+    "overview": "The gallbladder stores bile. Stones may stay quiet or block a duct and cause symptoms.",
+    "signs": "Gallstone pain often occurs in the upper abdomen or under the right ribs and can come with nausea.",
+    "causes": "Stones form when substances in bile harden. Risk varies with age, family history and factors such as rapid weight loss.",
+    "assessment": "A clinician may arrange an ultrasound and liver blood tests when gallstones or blocked ducts are suspected.",
+    "care": "Stones without symptoms often need observation. Recurrent pain or complications may need surgery or a procedure to clear a blocked duct.",
+    "prevention": "Discuss steady weight management with your clinician. If certain foods trigger pain, note them for your care team.",
+    "seek": "Seek urgent attention for severe or persistent upper abdominal pain, fever or yellowing of the eyes.",
+    "faq": [
+      "Can gallstones be found by chance?",
+      "Yes. Some appear on scans done for another reason and cause no symptoms."
+    ]
+  },
+  "jaundice": {
+    "overview": "Jaundice is a sign of rising bilirubin. Liver, bile duct and blood disorders can each cause it.",
+    "signs": "The whites of the eyes or skin can turn yellow. Dark urine, pale stools or itching can also occur.",
+    "causes": "Possible causes include hepatitis, a blocked bile duct and conditions that affect red blood cells.",
+    "assessment": "Medical evaluation often begins with blood tests. An ultrasound or other tests can check for an obstruction or other causes.",
+    "care": "Treating jaundice depends on diagnosing the cause promptly, such as managing liver disease or relieving a blocked duct.",
+    "prevention": "Follow healthcare advice on liver health and any vaccines or medicine monitoring appropriate to you.",
+    "seek": "Get urgent assessment for new jaundice. Seek emergency care with severe pain, fever, confusion or a rapid decline.",
+    "faq": [
+      "Is jaundice itself a diagnosis?",
+      "Jaundice is a visible sign. Tests can determine what is causing the bilirubin to rise."
+    ]
+  },
+  "pancreatitis": {
+    "overview": "Acute pancreatitis starts suddenly and can be serious. Chronic pancreatitis involves continuing damage and needs specialist follow-up.",
+    "signs": "Acute attacks can cause severe upper abdominal pain, pain spreading to the back, nausea and vomiting.",
+    "causes": "Gallstones and heavy alcohol use are common causes of acute pancreatitis. A hospital team considers other possibilities.",
+    "assessment": "Medical assessment may include pancreatic enzyme tests, examination and imaging.",
+    "care": "Suspected acute pancreatitis needs hospital care. Treatment can include fluids, pain relief, nutrition support and care for the cause.",
+    "prevention": "Ask the treating team how to reduce recurrence based on the cause, including gallstone treatment or alcohol support where relevant.",
+    "seek": "Go to emergency care for severe sudden upper abdominal pain, especially with persistent vomiting or pain spreading to the back.",
+    "faq": [
+      "Can I wait for a routine appointment if I suspect acute pancreatitis?",
+      "Sudden severe pain needs emergency assessment. A hospital team can check for pancreatitis and provide any necessary treatment."
+    ]
+  },
+  "high-blood-pressure": {
+    "overview": "Hypertension raises the long-term risk of stroke, heart disease and kidney problems. Repeated measurements help establish it.",
+    "signs": "High blood pressure often causes no noticeable symptoms. Measuring it is the practical way to find out.",
+    "causes": "Age, family history, high salt intake and some health conditions may contribute.",
+    "assessment": "A clinician may repeat the reading or recommend home or ambulatory monitoring and assess heart and kidney risk.",
+    "care": "Lifestyle changes and prescribed blood pressure medicines can reduce risk. Review results and medicines with your clinician.",
+    "prevention": "Discuss regular activity, lower salt intake and avoiding tobacco. Keep an accurate home log if advised.",
+    "seek": "Seek emergency care if very high readings occur with chest pain, difficulty breathing, weakness on one side or trouble speaking.",
+    "faq": [
+      "Does one high reading mean I have hypertension?",
+      "Blood pressure varies. A clinician often uses repeat measurements or home monitoring to confirm a diagnosis."
+    ]
+  },
+  "heart-disease": {
+    "overview": "Coronary heart disease can occur as arteries supplying the heart narrow. Other heart conditions need different assessment.",
+    "signs": "Pressure or discomfort in the chest, breathlessness and fatigue can occur, particularly with activity.",
+    "causes": "Smoking, diabetes, high cholesterol and high blood pressure increase the risk of coronary artery disease.",
+    "assessment": "A medical team may use an ECG, blood tests or heart imaging based on the symptoms and history.",
+    "care": "Established care can include risk-factor treatment, prescribed heart medicines, procedures to improve blood flow and cardiac rehabilitation.",
+    "prevention": "Follow your cardiac care plan, including activity advice, tobacco cessation and monitoring of blood pressure and cholesterol.",
+    "seek": "Seek emergency help for new or persistent chest pressure, especially with sweating, breathlessness, nausea or pain spreading to an arm or jaw.",
+    "faq": [
+      "Is it useful to bring earlier heart reports?",
+      "Yes. Bring prior ECGs or hospital reports, current medicines and details of when symptoms occur."
+    ]
+  },
+  "high-cholesterol": {
+    "overview": "A lipid test measures different blood fats. LDL cholesterol and overall cardiovascular risk help guide treatment.",
+    "signs": "High cholesterol usually has no symptoms. A blood test is needed to measure it.",
+    "causes": "Family history, dietary patterns, inactivity and some medical conditions can contribute.",
+    "assessment": "A clinician interprets lipid results alongside your age, blood pressure and other heart risk factors.",
+    "care": "Usual care can include changes in diet and activity and cholesterol-lowering medication based on risk.",
+    "prevention": "Follow food and activity advice appropriate to you. Keep scheduled reviews if you have a strong family history or take medication.",
+    "seek": "Arrange regular follow-up for abnormal results. Sudden chest pressure or stroke symptoms need emergency care.",
+    "faq": [
+      "Why does a clinician ask about family history?",
+      "Inherited cholesterol conditions and early heart disease in relatives can affect testing and treatment decisions."
+    ]
+  },
+  "diabetes": {
+    "overview": "Type 1 diabetes, type 2 diabetes and gestational diabetes differ in cause and management. Blood glucose control is important in each.",
+    "signs": "Thirst, frequent urination, fatigue, blurred vision and unexpected weight loss can occur. Type 2 diabetes can be present without obvious symptoms.",
+    "causes": "Type 1 involves loss of insulin production. Type 2 involves difficulties responding to insulin or making enough of it.",
+    "assessment": "A medical team uses blood glucose tests and sometimes HbA1c. Other tests may clarify the type.",
+    "care": "Continue your prescribed diabetes treatment. Care may include insulin, other glucose-lowering medicines, education and checks for complications.",
+    "prevention": "Ask for individual guidance on activity, food, foot care and your glucose monitoring plan.",
+    "seek": "Get emergency care for severe drowsiness, confusion, fast breathing or repeated vomiting, especially with high blood glucose.",
+    "faq": [
+      "Should I change diabetes medicines before a homeopathy visit?",
+      "Keep taking prescribed medicines and discuss any changes with the clinician responsible for your diabetes care."
+    ]
+  },
+  "thyroid-conditions": {
+    "overview": "An underactive and an overactive thyroid can both affect energy, weight and heart rate. A lump or swelling is a separate concern.",
+    "signs": "Fatigue, temperature intolerance, weight changes or a racing heartbeat may occur. Symptoms vary with the condition.",
+    "causes": "Autoimmune disease is one possible cause. Thyroid inflammation, nodules and some medicines can also affect function.",
+    "assessment": "A clinician often starts with TSH and other thyroid blood tests. Imaging may be helpful for a swelling or nodule.",
+    "care": "The cause guides treatment. Options include thyroid hormone replacement for an underactive thyroid or specialist treatment for overactivity.",
+    "prevention": "Keep scheduled blood tests if you take thyroid medication. Discuss supplements containing iodine before taking them.",
+    "seek": "Get a new neck lump assessed. Fast heartbeat with fever, agitation or severe breathlessness needs urgent care.",
+    "faq": [
+      "What thyroid results should I bring?",
+      "Bring the full reports, including dates, reference ranges and your medicine list."
+    ]
+  },
+  "gland-disorders": {
+    "overview": "Endocrine conditions can affect glands such as the thyroid, pituitary and adrenals. Their effects depend on the hormone involved.",
+    "signs": "Persistent changes in energy, weight, blood pressure, growth or menstrual cycles can be clues with several possible causes.",
+    "causes": "Autoimmune illness, medication effects and growths in a gland can affect hormone levels.",
+    "assessment": "A clinician may order targeted blood tests at particular times of day and refer you for additional assessment or imaging.",
+    "care": "Treatment can involve replacing a missing hormone, reducing excess production or treating the underlying cause.",
+    "prevention": "Keep copies of test results and follow scheduled monitoring. Ask your treating team about illness plans for a known endocrine disorder.",
+    "seek": "Seek urgent medical care for fainting, confusion or severe vomiting in someone with a known adrenal disorder.",
+    "faq": [
+      "Can the same blood test check every gland?",
+      "Different glands require different tests. The symptoms and history help decide which tests are useful."
+    ]
+  },
+  "arthritis": {
+    "overview": "Osteoarthritis and inflammatory arthritis affect joints in different ways. The pattern of stiffness and swelling helps distinguish them.",
+    "signs": "Pain, swelling, stiffness and difficulty moving a joint are common. Symptoms may vary with rest or activity.",
+    "causes": "Age, previous injury and joint loading can play a role in osteoarthritis. Immune inflammation contributes to rheumatoid arthritis.",
+    "assessment": "A clinician examines the joints and may order X-rays or blood tests depending on what is suspected.",
+    "care": "Established options include exercise and physiotherapy, pain management and, for specific types, specialist medicines or joint surgery.",
+    "prevention": "Discuss joint-friendly movement, strengthening and pacing that match your symptoms.",
+    "seek": "A suddenly hot, swollen joint with fever needs urgent evaluation. Arrange a review for persistent swelling or morning stiffness.",
+    "faq": [
+      "Can an X-ray diagnose every type of arthritis?",
+      "X-rays show some joint changes. The clinical examination and other tests help identify inflammatory types."
+    ]
+  },
+  "rheumatoid-arthritis": {
+    "overview": "Rheumatoid arthritis is an autoimmune disease that can affect joints and other organs. Early specialist care can reduce joint damage.",
+    "signs": "Swollen, tender joints and prolonged morning stiffness are common, often in the hands or feet.",
+    "causes": "The immune system attacks joint tissues. Genetic factors and smoking can contribute to risk.",
+    "assessment": "A rheumatology assessment can include a joint examination, inflammation markers, antibody blood tests and imaging.",
+    "care": "Disease-modifying medicines and ongoing specialist monitoring help manage inflammation. Rehabilitation can support function.",
+    "prevention": "Keep follow-up and medication monitoring appointments. Discuss activity and stopping smoking with your healthcare team.",
+    "seek": "Seek urgent care for a hot, very painful joint with fever, or symptoms of serious infection while taking immune-suppressing treatment.",
+    "faq": [
+      "Can the condition be managed even when symptoms improve?",
+      "Keep the agreed follow-up and medication plan. Your rheumatology team can check inflammation and decide whether to adjust treatment."
+    ]
+  },
+  "spine-conditions": {
+    "overview": "Spine concerns can involve joints, discs, nerves or injury. A focused assessment helps identify which structure may be involved.",
+    "signs": "Pain, stiffness, or discomfort spreading down an arm or leg can occur. Mention numbness or weakness separately.",
+    "causes": "Muscle strain, age-related changes, a disc problem or trauma can contribute.",
+    "assessment": "A clinician checks movement, strength and sensation. Imaging is used when the findings or history make it useful.",
+    "care": "Many mechanical problems improve with appropriate activity, physiotherapy and pain management. Specific problems can require surgical advice.",
+    "prevention": "Build activity gradually and follow any lifting or work advice given by your clinician.",
+    "seek": "Get emergency care for new loss of bladder or bowel control, numbness around the groin or rapidly worsening leg weakness.",
+    "faq": [
+      "Should I bring older imaging?",
+      "Bring the report if available and describe how symptoms have changed since it was taken."
+    ]
+  },
+  "kidney-stones": {
+    "overview": "Stones may stay in the kidney or move into a ureter. Location and size affect how they are managed.",
+    "signs": "Severe pain coming in waves from the side towards the groin, nausea or blood in urine can occur.",
+    "causes": "Stone risk depends on urine chemistry, fluid intake, family history and some medicines or health conditions.",
+    "assessment": "A clinician may arrange urine and blood tests and imaging such as ultrasound or CT.",
+    "care": "Small stones may pass with monitoring. Larger stones or a blocked ureter can need a procedure.",
+    "prevention": "Ask for a prevention plan based on your stone type. Fluid advice varies when kidney or heart conditions are present.",
+    "seek": "Seek urgent care for severe pain, fever, chills, inability to pass urine or ongoing vomiting.",
+    "faq": [
+      "Why does the type of stone matter?",
+      "Knowing the composition can guide dietary advice, fluid recommendations or other prevention measures."
+    ]
+  },
+  "bladder-conditions": {
+    "overview": "Urinary urgency, pain and leakage can have different causes. Infections, overactive bladder and other conditions need different care.",
+    "signs": "Notice stinging, frequent trips to the toilet, sudden urges, leaking urine or visible blood.",
+    "causes": "Possible causes include infection, medication effects, pelvic floor changes and bladder irritation.",
+    "assessment": "A clinician may use a urine test and a diary of fluid intake and bathroom visits to guide further assessment.",
+    "care": "Options depend on the diagnosis and can include antibiotics for an infection, bladder training or specialist treatment.",
+    "prevention": "Follow the bladder advice appropriate to your diagnosis. Avoid limiting fluids severely on your own.",
+    "seek": "Seek urgent care if urinary symptoms occur with fever, flank pain, vomiting or inability to pass urine.",
+    "faq": [
+      "What goes in a bladder diary?",
+      "Record when you drink, when you pass urine, episodes of urgency and any leakage over several days."
+    ]
+  },
+  "kidney-failure": {
+    "overview": "Advanced loss of kidney function affects fluid balance and the removal of waste. A kidney specialist guides treatment decisions.",
+    "signs": "Swelling, fatigue, reduced appetite, changes in urination and breathlessness can occur.",
+    "causes": "Long-term diabetes and hypertension are common causes of chronic kidney damage. Sudden severe illness can also harm kidney function.",
+    "assessment": "Kidney teams use blood and urine tests and examine changes over time, sometimes with imaging.",
+    "care": "Established care may include managing complications, dialysis, a transplant or conservative kidney management agreed with the specialist.",
+    "prevention": "Keep kidney appointments and review all new medicines and supplements with your kidney team.",
+    "seek": "Get emergency help for severe breathlessness, confusion or a sudden major decline. Report rapid changes in swelling or urination to your kidney team.",
+    "faq": [
+      "Why does a kidney team ask about supplements?",
+      "Some supplements can affect kidney function or interact with prescribed care. Bring an up-to-date list."
+    ]
+  },
+  "menstrual-concerns": {
+    "overview": "Changes in timing, flow and period pain have different possible causes. Tracking several cycles helps describe the pattern.",
+    "signs": "Irregular periods, bleeding between periods, heavy flow and cramps that disrupt activities are worth discussing.",
+    "causes": "Pregnancy, hormone changes, fibroids, medication effects and other conditions can affect bleeding.",
+    "assessment": "A clinician asks about the cycle and pregnancy possibility. Blood tests, an examination or imaging may be useful.",
+    "care": "Options depend on the cause and may include pain relief, hormonal medicines, iron for confirmed deficiency or other gynaecology care.",
+    "prevention": "Record cycle dates, pain levels and how often protection needs changing. Mention new medication or contraception.",
+    "seek": "Get urgent care for very heavy bleeding with faintness, severe pelvic pain or bleeding with possible pregnancy.",
+    "faq": [
+      "What cycle changes should I write down?",
+      "Track the first and last day, spotting between periods, flow and how pain affects daily activities."
+    ]
+  },
+  "sperm-disorders": {
+    "overview": "A semen analysis can measure sperm count, movement and shape. More than one factor can affect conception.",
+    "signs": "A change in sperm parameters usually has no obvious symptom. Difficulty conceiving may be the first reason for testing.",
+    "causes": "Previous illness or treatment, some medicines, hormonal factors and other conditions can affect sperm production or function.",
+    "assessment": "A clinician may repeat a semen analysis and review medicines, history and related tests.",
+    "care": "A fertility specialist can discuss treating an underlying cause and assisted reproduction when appropriate.",
+    "prevention": "Ask the fertility team about smoking, alcohol, medicines and other modifiable factors that may apply to you.",
+    "seek": "Arrange fertility evaluation if conception is taking longer than expected. Sudden severe testicular pain needs emergency care.",
+    "faq": [
+      "Why might the semen test be repeated?",
+      "Results can vary between samples. A repeat test can help determine whether a finding is persistent."
+    ]
+  },
+  "infertility": {
+    "overview": "Difficulty conceiving can involve ovulation, fallopian tubes, sperm factors or a combination. Some assessments find no clear cause.",
+    "signs": "The main concern is difficulty conceiving. Irregular cycles, pelvic pain or previous fertility problems can guide the assessment.",
+    "causes": "Age, medical conditions, prior surgery or infection and sperm factors can all play a role.",
+    "assessment": "Both partners may be offered relevant testing, such as cycle assessment, semen analysis or imaging.",
+    "care": "Established options include treating an identified cause, medicines to support ovulation and specialist assisted reproduction.",
+    "prevention": "Ask about preconception health and how existing medicines or medical conditions could affect a pregnancy.",
+    "seek": "Seek early advice if cycles are very irregular, there is a known medical or fertility problem, or age may affect your timeline.",
+    "faq": [
+      "Can both partners be assessed together?",
+      "A shared assessment can identify what testing is useful and help the team explain options."
+    ]
+  },
+  "child-health": {
+    "overview": "Routine paediatric visits track growth, development, nutrition and immunisation. New concerns should be discussed in the context of the child's age.",
+    "signs": "Changes in feeding, activity, sleep, weight gain or usual development may be worth discussing.",
+    "causes": "Common illnesses, feeding difficulties and developmental or medical conditions can lead to changes. Age and duration help guide the assessment.",
+    "assessment": "A paediatric clinician considers the growth chart and relevant milestones, examines the child and selects tests if needed.",
+    "care": "Treatment depends on the diagnosis. Continue scheduled paediatric visits and the vaccination plan advised by the child's care team.",
+    "prevention": "Keep growth and vaccine records and discuss age-appropriate nutrition and safety at check-ups.",
+    "seek": "Get urgent care for a young infant with fever or a child with breathing difficulty, unusual drowsiness or signs of dehydration.",
+    "faq": [
+      "Which records are helpful at a child health visit?",
+      "Bring the child's growth record, vaccination history, medication list and a short timeline of symptoms."
+    ]
+  },
+  "pregnancy-questions": {
+    "overview": "Antenatal appointments monitor the health of the pregnant person and baby. The maternity team recommends screening and follow-up for the stage of pregnancy.",
+    "signs": "Bring up new pain, bleeding, vomiting, headaches or a change in the baby's usual movement pattern with your maternity team.",
+    "causes": "Pregnancy-related symptoms can come from normal changes or from conditions that need treatment.",
+    "assessment": "Care can include blood pressure and urine checks, blood tests, ultrasound and tailored review.",
+    "care": "Follow the maternity team's plan and check with them before taking new medicines, herbs or supplements.",
+    "prevention": "Attend scheduled appointments and discuss vaccinations, nutrition and the best number to call for urgent concerns.",
+    "seek": "Contact maternity care urgently for bleeding, severe headaches, changes in vision or reduced fetal movement. Heavy bleeding or collapse needs emergency help.",
+    "faq": [
+      "Should I bring my antenatal notes to a different appointment?",
+      "Bring the records and a complete list of medicines and supplements. Inform the team that you are pregnant."
+    ]
+  },
+  "fever": {
+    "overview": "Fever is a sign the body may be responding to an illness. Age, medical history and other symptoms influence how urgently it should be assessed.",
+    "signs": "A raised measured temperature, chills, sweating, aches or fatigue can occur. Other symptoms help locate the cause.",
+    "causes": "Infections are common causes. Some inflammatory conditions and medicines can also raise temperature.",
+    "assessment": "A clinician asks when fever started, how it was measured, where you have travelled and which other symptoms appeared.",
+    "care": "Treatment depends on the cause and the risk of complications. Keep hydrated as advised and get assessment if you are becoming more unwell.",
+    "prevention": "Record the temperature, time, medicines taken and symptoms such as rash, cough or painful urination.",
+    "seek": "Get urgent care for fever in a young infant or fever with severe drowsiness, a stiff neck, breathing difficulty or a rash that does not fade when pressed.",
+    "faq": [
+      "Is the temperature the only thing that matters?",
+      "How ill someone looks and behaves, their age and accompanying symptoms also guide decisions."
+    ]
+  },
+  "communicable-illnesses": {
+    "overview": "Communicable illnesses can spread through different routes, including air, contact, food, water or insect bites.",
+    "signs": "Symptoms vary by infection and may include fever, cough, diarrhoea, rash or fatigue.",
+    "causes": "Viruses, bacteria and other infectious agents can spread in different ways. Knowing the likely exposure helps guide precautions.",
+    "assessment": "A clinician may ask about travel, vaccinations and household contacts. Testing is selected based on the suspected infection.",
+    "care": "Supportive care, antibiotics or other medicines may be used depending on the diagnosis. Follow relevant public health advice.",
+    "prevention": "Keep vaccinations current, wash hands and follow any guidance on ventilation, food safety or staying home when ill.",
+    "seek": "Seek urgent care if you have breathing difficulty, confusion, signs of dehydration or a rapidly worsening illness.",
+    "faq": [
+      "How can I find out if I need to avoid contact with others?",
+      "Ask the clinician or public health team about precautions for the suspected infection and for how long."
+    ]
+  },
+  "viral-infections": {
+    "overview": "Different viruses can affect the breathing passages, digestive tract or other organs. Treatment depends on the virus and the person's health.",
+    "signs": "Common symptoms include fever, tiredness, cough or stomach upset. Some viral illnesses cause a rash.",
+    "causes": "Transmission can occur through respiratory droplets, contact, contaminated food or an insect bite, depending on the virus.",
+    "assessment": "Some infections are recognised from symptoms. Tests can be useful when results change treatment or precautions.",
+    "care": "Many viral infections need supportive care. A clinician may prescribe an antiviral for specific infections or higher-risk patients.",
+    "prevention": "Use recommended vaccination, hand hygiene and infection-specific precautions.",
+    "seek": "Get urgent evaluation for breathing trouble, confusion, dehydration or a worsening illness in someone at higher risk.",
+    "faq": [
+      "Do antibiotics treat a virus?",
+      "Antibiotics treat susceptible bacteria. A clinician may use them when a bacterial complication is suspected or confirmed."
+    ]
+  },
+  "typhoid": {
+    "overview": "Typhoid is a serious infection associated with food or water contaminated with the bacteria that cause it.",
+    "signs": "Persistent fever, headache, fatigue, abdominal discomfort, constipation or diarrhoea can occur.",
+    "causes": "The infection spreads through contaminated food or water. Food and water exposure and travel can help guide testing.",
+    "assessment": "Medical teams use history and tests such as blood cultures when typhoid is suspected.",
+    "care": "Clinicians prescribe antibiotics and consider local resistance patterns. Persistent symptoms and complications need medical follow-up.",
+    "prevention": "Use safe drinking water and good food hygiene. Ask about typhoid vaccination if appropriate.",
+    "seek": "Get prompt medical assessment for prolonged fever. Severe abdominal pain, bleeding, confusion or signs of dehydration need urgent care.",
+    "faq": [
+      "Does vaccination replace food and water precautions?",
+      "Vaccination can reduce the risk. Safe water and food handling remain important."
+    ]
+  },
+  "malaria": {
+    "overview": "Malaria can be mild at first and can become severe. Prompt testing after symptoms in a risk area is important.",
+    "signs": "Fever, chills, headache and tiredness are common. Early symptoms can look like other infections.",
+    "causes": "Malaria parasites are usually passed on through the bite of an infected mosquito.",
+    "assessment": "A clinician arranges a blood test when malaria is suspected and uses the results to guide care.",
+    "care": "Confirmed malaria needs effective antimalarial medicines selected by a clinician. Severe malaria needs hospital care.",
+    "prevention": "Use mosquito protection and ask a travel clinician about prevention appropriate to your destination.",
+    "seek": "Get medical testing promptly for fever after possible exposure. Confusion, breathing difficulty, seizures or extreme weakness need emergency care.",
+    "faq": [
+      "Should I mention travel even if I returned some time ago?",
+      "Yes. Tell the clinician where and when you travelled and when the fever started."
+    ]
+  },
+  "tick-borne-fever": {
+    "overview": "Several infections caused by tick bites can lead to fever. The risks vary by region and species.",
+    "signs": "Fever, headache, muscle aches or a rash can appear after tick exposure. A bite may be hard to notice.",
+    "causes": "Ticks can pick up infectious agents and pass them on during a bite. Outdoor exposure and geography matter.",
+    "assessment": "Tell the clinician when exposure was possible, where you were and when fever or a rash appeared. Tests depend on the suspected infection.",
+    "care": "Some tick-borne bacterial illnesses need prompt antibiotics. The clinician selects treatment according to the suspected cause.",
+    "prevention": "Use appropriate repellents and clothing outdoors, and check for ticks afterward. Follow public health guidance after a bite.",
+    "seek": "Seek prompt medical advice for fever or a rash after a bite or likely exposure. Seek urgent care if symptoms deteriorate quickly.",
+    "faq": [
+      "Can a tick-borne infection occur when I never saw a tick?",
+      "Bites can go unnoticed. Mention recent outdoor activity and travel even if you did not see a tick."
+    ]
+  },
+  "dengue": {
+    "overview": "Dengue is a mosquito-borne viral infection. A person with dengue can develop warning signs as their fever starts to fall.",
+    "signs": "Fever, headache, pain behind the eyes, muscle aches, nausea or rash can occur.",
+    "causes": "Infected mosquitoes can transmit the dengue virus. Exposure is more likely where dengue is circulating.",
+    "assessment": "Medical staff use the timing of illness and the appropriate blood tests to distinguish dengue from other causes of fever.",
+    "care": "Clinical monitoring and supportive care are important. Ask the treating team which pain relievers are safe because some increase bleeding risk.",
+    "prevention": "Use mosquito bite protection and reduce standing water where mosquitoes can breed.",
+    "seek": "Get urgent care for severe abdominal pain, persistent vomiting, bleeding, rapid breathing or severe weakness, including after fever falls.",
+    "faq": [
+      "Does a lower fever mean dengue is over?",
+      "Keep monitoring for warning signs and follow the clinician's advice as the fever falls."
+    ]
+  },
+  "tuberculosis": {
+    "overview": "TB most often affects the lungs but can affect other parts of the body. TB infection and active TB disease are different.",
+    "signs": "A persistent cough, weight loss, fever and night sweats are common with active lung TB.",
+    "causes": "TB bacteria can spread through the air from someone with infectious pulmonary TB.",
+    "assessment": "A TB service may arrange sputum testing, imaging and other tests. Testing also helps guide the medicines used.",
+    "care": "Active TB needs a prescribed course of effective treatment and follow-up with the TB team.",
+    "prevention": "Follow TB service guidance on completing treatment, contact testing and precautions to protect others.",
+    "seek": "Get prompt assessment for a lasting cough with fever, night sweats or unexplained weight loss. Significant coughing up of blood or severe breathing trouble needs emergency care.",
+    "faq": [
+      "What should I do if someone I live with has TB?",
+      "Contact a medical or TB service about testing and follow the advice given for household contacts."
+    ]
+  },
+  "cancer": {
+    "overview": "Cancer describes many diseases in which certain cells grow abnormally. Care depends on the site, type and stage.",
+    "signs": "Unexplained lumps, bleeding, persistent pain or weight loss can have many causes and deserve medical assessment.",
+    "causes": "Risk factors vary widely by cancer. Age, tobacco, some infections, genetic changes and exposures can play a role.",
+    "assessment": "A cancer team may use examination, scans, laboratory tests and a biopsy to identify and stage the disease.",
+    "care": "Established treatment may include surgery, radiotherapy and medicines chosen by an oncology team. Supportive and palliative care can help with symptoms.",
+    "prevention": "Ask a medical clinician about recommended screening and risk reduction for your age and history.",
+    "seek": "Get persistent unexplained changes checked. Follow your oncology team's urgent contact plan for new fever or severe symptoms during treatment.",
+    "faq": [
+      "How should I discuss complementary products during treatment?",
+      "Tell the oncology team what you are considering or using so they can check for interactions and safety."
+    ]
+  },
+  "general-health": {
+    "overview": "A general health review can cover recurring illness, everyday functioning and preventive care based on individual history.",
+    "signs": "Note frequent, prolonged or unusually severe infections, persistent fatigue or changes that interfere with daily activities.",
+    "causes": "Many issues can look similar. Sleep, medicines, recent illness, chronic conditions and exposure can all matter.",
+    "assessment": "A primary care clinician considers the history, examination and which targeted tests, if any, are useful.",
+    "care": "The cause guides care. Keep routine preventive visits and follow the treatment plans for diagnosed conditions.",
+    "prevention": "Discuss recommended vaccines, sleep, regular activity and preventive checks with your usual clinician.",
+    "seek": "Arrange an assessment for repeated severe infections, persistent fever or unexplained weight loss.",
+    "faq": [
+      "What makes a record of repeat illness helpful?",
+      "Record dates, diagnoses and recovery time. Mention whether tests or prescribed treatment were needed."
+    ]
+  },
+  "mental-wellness": {
+    "overview": "Mental well-being can change with health, life events and stress. Persistent or difficult symptoms deserve support.",
+    "signs": "Changes in mood, sleep, appetite, concentration or enjoyment can affect work, school or relationships.",
+    "causes": "Life experiences, medical conditions, sleep difficulties and other factors can contribute in different combinations.",
+    "assessment": "A qualified mental health professional can explore symptoms, their impact and other possible causes.",
+    "care": "Depending on the assessment, support can include talking therapies, practical support and prescribed medication.",
+    "prevention": "Regular sleep, supportive relationships and activity can support well-being. Reach out to a qualified professional if symptoms persist.",
+    "seek": "Seek immediate emergency support if there is an immediate risk of harm. Arrange timely professional help when symptoms affect daily life.",
+    "faq": [
+      "What should I mention in a first mental health visit?",
+      "Describe when symptoms started, how they affect daily activities and any medicines or support you already use."
+    ]
+  },
+  "ear-nose-and-throat": {
+    "overview": "The ears, nose and throat are linked. Persistent hearing, nasal or swallowing symptoms may need assessment by the relevant specialist.",
+    "signs": "Earache, hearing changes, blocked nose, persistent hoarseness and painful swallowing are examples.",
+    "causes": "Infection, inflammation, wax, allergy and injuries can each cause symptoms in this area.",
+    "assessment": "An examination and, when appropriate, a hearing test or specialist referral can clarify the cause.",
+    "care": "Treatment may include managing infection or allergy, treating wax safely, hearing support or specialist procedures.",
+    "prevention": "Use hearing protection in loud places and avoid inserting tools into the ear canal.",
+    "seek": "Sudden hearing loss needs urgent assessment. Trouble breathing or inability to swallow saliva needs emergency care.",
+    "faq": [
+      "Can ear pain come from somewhere else?",
+      "Throat, dental or jaw conditions can sometimes cause pain felt in an ear. An examination can identify likely causes."
+    ]
+  },
+  "headache-and-migraine": {
+    "overview": "Migraine is one cause of recurring headache. Some migraine attacks are preceded by temporary sensory or visual symptoms called aura.",
+    "signs": "Throbbing pain, nausea and sensitivity to light or sound can occur. Note the timing and any warning signs before the pain.",
+    "causes": "Migraine can run in families. Sleep changes, missed meals and other triggers can contribute for some people.",
+    "assessment": "A clinician checks the headache pattern and associated symptoms. New or unusual features may need further testing.",
+    "care": "Established care can include medicines for attacks, preventive treatment when attacks are frequent and guidance on managing triggers.",
+    "prevention": "Record symptoms and medicines to help identify patterns such as sleep changes or frequent use of pain relief.",
+    "seek": "Get emergency care for a sudden extremely severe headache or a headache with new weakness, trouble speaking, confusion, or fever and stiff neck.",
+    "faq": [
+      "What is useful in a migraine diary?",
+      "Note duration, pain location, possible triggers, other symptoms and how well medicines worked."
+    ]
+  },
+  "allergies": {
+    "overview": "Allergies vary from mild nasal or skin symptoms to severe reactions. Finding the trigger helps guide an action plan.",
+    "signs": "Sneezing, itchy eyes, a rash, swelling or wheezing can occur, depending on the trigger.",
+    "causes": "The immune system reacts to substances such as pollen, foods, medicines, insect stings or dust mites.",
+    "assessment": "A clinician reviews what happened after exposure and may offer targeted skin or blood tests.",
+    "care": "Usual care includes avoiding confirmed triggers and prescribed treatment. People at risk of anaphylaxis may need an adrenaline auto-injector and a written plan.",
+    "prevention": "Learn your confirmed triggers and keep the agreed emergency plan available.",
+    "seek": "Get emergency help for sudden throat or tongue swelling, breathing difficulty, faintness or collapse after a possible exposure.",
+    "faq": [
+      "Is every food reaction an allergy?",
+      "Intolerance and other causes are possible. A clinician can assess the reaction and advise on testing."
+    ]
+  },
+  "weight-management": {
+    "overview": "Weight and health are influenced by many factors. A clinical review can focus on realistic goals, well-being and health risks.",
+    "signs": "An unexpected or rapid weight change, fatigue or new limitations in daily activities may warrant assessment.",
+    "causes": "Medical conditions, medicines, sleep, stress and food or activity patterns can all affect weight.",
+    "assessment": "A clinician reviews the history and may check measurements or tests alongside the underlying health concerns.",
+    "care": "Established options can include dietary and activity support, specialist programmes and medicines or surgery for eligible patients.",
+    "prevention": "Choose realistic habits that fit your circumstances and discuss major diet changes if you have an existing condition.",
+    "seek": "Get medical advice for an unexplained or rapid weight change, especially with other new symptoms.",
+    "faq": [
+      "What can I ask at a weight management visit?",
+      "Ask how your medicines, sleep and existing conditions may affect weight, and what goals make sense for your health."
+    ]
+  },
+  "eye-concerns": {
+    "overview": "Eye irritation, pain and visual changes can involve different structures and may need an eye examination.",
+    "signs": "Notice redness, itching, discharge, sensitivity to light, blur or a change in vision.",
+    "causes": "Dryness, allergy, infection, eye injury and other conditions can cause overlapping symptoms.",
+    "assessment": "Eye-care professionals can check visual acuity and examine the eye. They choose further tests based on symptoms.",
+    "care": "Treatment depends on the diagnosis. Use prescribed eye treatment and seek advice about contact lens use when symptoms occur.",
+    "prevention": "Use eye protection where appropriate and follow safe contact lens hygiene and regular eye checks.",
+    "seek": "Sudden loss of vision, severe eye pain or an eye injury needs urgent assessment. Pain or redness with contact lens use should be checked promptly.",
+    "faq": [
+      "When is it useful to bring my glasses or lenses?",
+      "Bring your glasses and prescription if available and tell the examiner when you usually wear contact lenses."
+    ]
+  },
+  "mens-health": {
+    "overview": "Men's health covers preventive care, mental health and sexual or urinary concerns. Screening needs vary with age and history.",
+    "signs": "Persistent changes in mood, energy, urination or sexual function, or a new lump, are worth discussing.",
+    "causes": "Medicines, chronic conditions, infections, stress and other factors can contribute to similar symptoms.",
+    "assessment": "A clinician may review blood pressure, family history, medicines and any tests relevant to your symptoms.",
+    "care": "Treatment follows the diagnosis and may include medical treatment, counselling or specialist referral.",
+    "prevention": "Discuss appropriate screening, vaccination, activity and tobacco cessation at a routine health review.",
+    "seek": "Seek emergency care for sudden severe testicular pain. Arrange prompt assessment for a new testicular lump or visible blood in urine.",
+    "faq": [
+      "How do I prepare for a preventive check-up?",
+      "Bring a medication list and your family history. Note concerns about sleep, mood, sexual health or urination you would like to discuss."
+    ]
+  },
+  "womens-health": {
+    "overview": "Women's health needs change across life stages. Menstrual health, menopause symptoms and preventive screening each call for individual advice.",
+    "signs": "Mention changes in bleeding, pelvic pain, troublesome menopause symptoms or a new breast change.",
+    "causes": "Hormonal changes, medicines and conditions affecting reproductive or general health can contribute to symptoms.",
+    "assessment": "A primary care or gynaecology review can address symptoms and discuss appropriate tests or screening.",
+    "care": "Options depend on the concern and may include medication, screening follow-up or specialist care.",
+    "prevention": "Ask which cervical, breast and other preventive checks are appropriate for your age and history.",
+    "seek": "Get prompt assessment for a new breast change or bleeding after menopause. Severe pain with heavy bleeding or fainting needs urgent care.",
+    "faq": [
+      "What should I record before a visit about bleeding?",
+      "Note dates, flow and accompanying pain. Mention contraception, recent medicines and when your periods last changed."
+    ]
+  }
+}

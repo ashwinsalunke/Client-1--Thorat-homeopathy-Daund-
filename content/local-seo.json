@@ -1,0 +1,38 @@
+{
+  "expected_origin": "https://thoratmodernhomeopathy.com",
+  "clinic_name": "Thorat Modern Homeopathy",
+  "phone_number": "+919860657166",
+  "phone_display": "+91 98606 57166",
+  "whatsapp_number": "919860657166",
+  "address": {
+    "street": "Janta Colony",
+    "landmark": "Opposite Deshmukh Garaj",
+    "locality": "Daund",
+    "region": "Maharashtra",
+    "postal_code": "413801"
+  },
+  "sessions": {
+    "afternoon": [
+      "12:00",
+      "16:00"
+    ],
+    "evening": [
+      "19:00",
+      "21:00"
+    ]
+  },
+  "confirmed_areas": [
+    "Daund"
+  ],
+  "maps_url": "https://maps.app.goo.gl/BMD7MJegjeVFtAm37",
+  "pin": [
+    18.4579208,
+    74.5755585
+  ],
+  "profiles": {
+    "instagram": "https://www.instagram.com/dr_ranjitthorat/",
+    "youtube": "https://www.youtube.com/@drthoratmodernhomeopathy",
+    "facebook": "https://www.facebook.com/THORATMODERNHOMEOPATHY/"
+  },
+  "marathi_address": "दौंड येथील जनता कॉलनीत, देशमुख गॅरेजसमोर"
+}

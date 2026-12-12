@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from build import build
 from conditions import load_groups
+from site_pages import INFORMATION_PAGES
 
 
 class Document(HTMLParser):
@@ -50,12 +51,12 @@ class ReleaseTest(unittest.TestCase):
         for file in self.output.rglob("*.html"):
             route = "/" + file.relative_to(self.output).as_posix().removesuffix("index.html")
             pages[route] = Document(file)
-        expected = {"/", "/404.html", "/conditions/"}
+        expected = {"/", "/404.html", "/conditions/", *INFORMATION_PAGES}
         expected.update(f"/conditions/{t.slug}/" for g in load_groups() for t in g["topics"])
         self.assertEqual(set(pages), expected)
         self.assertEqual(len({p.title for p in pages.values()}), len(pages))
         sitemap = ElementTree.parse(self.output / "sitemap.xml")
-        self.assertEqual({x.text for x in sitemap.iterfind(".//{*}loc")},
+        self.assertEqual({x.text for x in sitemap.iterfind("./{*}url/{http://www.sitemaps.org/schemas/sitemap/0.9}loc")},
                          {self.origin + route for route in expected if route != "/404.html"})
         all_ids = {route: [a["id"] for _, a in p.elements if "id" in a] for route, p in pages.items()}
         for route, document in pages.items():
@@ -69,6 +70,8 @@ class ReleaseTest(unittest.TestCase):
                 for tag, a in document.elements:
                     if tag == "img":
                         self.assertIn("alt", a)
+                        self.assertGreater(int(a["width"]), 0)
+                        self.assertGreater(int(a["height"]), 0)
                     refs = [a[k] for k in ("href", "src") if k in a]
                     refs.extend(item.strip().split()[0] for item in a.get("srcset", "").split(",") if item.strip())
                     for ref in refs:

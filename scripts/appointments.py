@@ -1,15 +1,13 @@
 """Render the same booking panel inside the popup and the homepage section."""
 
-from pathlib import Path
+from site_data import fragment
 
-ROOT = Path(__file__).resolve().parents[1]
 APPOINTMENT_ASSETS = """<link rel="stylesheet" href="/assets/css/appointment.css">
   <script src="/assets/js/appointment.js" defer></script>"""
 
 
 def panel(prefix):
-    markup = (ROOT / "sections/appointment.html").read_text(encoding="utf-8")
-    return markup.replace("{{id}}", prefix)
+    return fragment("sections/appointment.html").replace("{{id}}", prefix)
 
 
 def render_appointment_section():

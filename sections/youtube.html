@@ -2,11 +2,11 @@
   <div class="clinic-videos__inner">
     <header class="clinic-videos__header">
       <div>
-        <img class="clinic-videos__logo" src="/assets/images/youtube/youtube-logo.png" width="1705" height="573" alt="YouTube" loading="lazy" decoding="async">
+        <img class="clinic-videos__logo" src="/assets/images/youtube/youtube-wordmark-342.webp" width="342" height="115" alt="YouTube" loading="lazy" decoding="async">
         <h2 id="clinic-videos-title">Watch Dr. Thorat</h2>
         <p>Videos, Shorts, and live replays from the clinic’s YouTube channel.</p>
       </div>
-      <a class="clinic-videos__channel" href="https://www.youtube.com/@drthoratmodernhomeopathy" target="_blank" rel="noopener">
+      <a class="clinic-videos__channel" href="{{youtube_url}}" target="_blank" rel="noopener">
         Visit YouTube channel
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
       </a>
@@ -50,14 +50,14 @@
         </form>
       </div>
       <div class="clinic-videos__player" data-video-player></div>
-      <a class="clinic-videos__watch-link" href="https://www.youtube.com/@drthoratmodernhomeopathy" data-video-watch target="_blank" rel="noopener">Open on YouTube</a>
+      <a class="clinic-videos__watch-link" href="{{youtube_url}}" data-video-watch target="_blank" rel="noopener">Open on YouTube</a>
     </dialog>
 
     <template id="clinic-video-card">
       <li class="clinic-videos__card">
         <a class="clinic-videos__video-link" target="_blank" rel="noopener">
           <span class="clinic-videos__thumbnail">
-            <img alt="" loading="lazy" decoding="async">
+            <img width="640" height="360" alt="" loading="lazy" decoding="async">
             <span class="clinic-videos__play" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M9 5v14l10-7z"/></svg>
             </span>

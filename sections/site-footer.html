@@ -1,8 +1,80 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
-    <a class="site-footer__brand" href="/">
-      <img class="clinic-brand-logo" src="/assets/images/brand/clinic-seal-128.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
-      <span><strong>Thorat</strong> <small>Homeopathy Clinic</small></span>
-    </a>
+    <section class="site-footer__cta" aria-labelledby="footer-appointment">
+      <div>
+        <h2 id="footer-appointment">Plan a visit to the Daund clinic</h2>
+        <p>Request an appointment with Dr. Ranjit B. Thorat.</p>
+      </div>
+      <div class="site-footer__actions">
+        <a class="site-footer__button" href="/#book-appointment">Book Appointment <span aria-hidden="true">↗</span></a>
+        <a class="site-footer__button site-footer__button--outline" href="tel:{{phone_number}}">Call the clinic</a>
+      </div>
+    </section>
+
+    <div class="site-footer__grid">
+      <div class="site-footer__about">
+        <a class="site-footer__brand" href="/">
+          <img class="clinic-brand-logo" src="/assets/images/brand/clinic-seal-128.webp" width="42" height="42" alt="" loading="lazy" decoding="async">
+          <strong>{{clinic_name}}</strong>
+        </a>
+        <p>In-person homeopathy consultations and follow-up visits in Daund, Pune district.</p>
+        <ul class="site-footer__social" aria-label="Clinic social links">
+          {{social_links}}
+        </ul>
+      </div>
+
+      <nav aria-labelledby="footer-quick">
+        <h2 id="footer-quick">Visit the clinic</h2>
+        <ul class="site-footer__links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/#doctor">About the Doctor</a></li>
+          <li><a href="/#our-clinic">Our Clinic</a></li>
+          <li><a href="/conditions/">Health Conditions</a></li>
+          <li><a href="/#book-appointment">Book Appointment</a></li>
+          <li><a href="/#clinic-faq">Frequently asked questions</a></li>
+          <li><a href="/#our-clinic">Contact and hours</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-health">
+        <h2 id="footer-health">Health information</h2>
+        <ul class="site-footer__links">
+          <li><a href="/conditions/#category-skin">Skin and hair</a></li>
+          <li><a href="/conditions/#category-stomach">Digestive health</a></li>
+          <li><a href="/conditions/#category-lungs">Breathing and sinuses</a></li>
+          <li><a href="/conditions/#category-joint">Joints and spine</a></li>
+          <li><a href="/conditions/womens-health/">Women’s health</a></li>
+          <li><a href="/conditions/">View All Conditions</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__contact">
+        <h2>Clinic contact</h2>
+        <address>{{street}}, {{landmark}}<br>{{locality}}, {{region}} {{postal_code}}</address>
+        <p><a href="tel:{{phone_number}}">{{phone_display}}</a> <span aria-hidden="true">·</span>
+          <a href="{{whatsapp_url}}" rel="noopener noreferrer" target="_blank">WhatsApp</a></p>
+        <p><strong>Mon–Sat</strong> {{afternoon_hours}}<br> Evening {{evening_hours}}<br> Sunday by prior appointment</p>
+        <a class="site-footer__directions" data-directions href="{{maps_url}}" target="_blank" rel="noopener noreferrer">Get Directions <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="site-footer__local">
+      <strong>Areas served</strong>
+      <span>{{footer_areas}}. Travelling from nearby? <a href="tel:{{phone_number}}">Call ahead</a> to confirm your visit.</span>
+    </div>
+    <div class="site-footer__bottom">
+      <nav aria-label="Site information">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/medical-disclaimer/">Medical Disclaimer</a>
+        <a href="/site-map/">Site Map</a>
+      </nav>
+      <p>&copy; {{year}} {{clinic_name}} <span aria-hidden="true">·</span> Designed and Developed by Zntx Lab</p>
+    </div>
   </div>
+  <a class="clinic-call-float" href="tel:{{phone_number}}" aria-label="Call the clinic at {{phone_display}}">
+    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M6 3H4a1.5 1.5 0 0 0-1.5 1.7 19 19 0 0 0 16.8 16.8A1.5 1.5 0 0 0 21 20v-2a1.5 1.5 0 0 0-.9-1.4l-3.8-1.7a1.5 1.5 0 0 0-1.6.3l-1.5 1.5a15 15 0 0 1-5.9-5.9l1.5-1.5a1.5 1.5 0 0 0 .3-1.6L7.4 3.9A1.5 1.5 0 0 0 6 3Z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" d="M14 2.5a7.5 7.5 0 0 1 7.5 7.5M14 6.5a3.5 3.5 0 0 1 3.5 3.5"/>
+    </svg>
+  </a>
 </footer>

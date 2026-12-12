@@ -8,9 +8,15 @@ from typing import NamedTuple
 from urllib.parse import urlsplit
 
 from site_head import head
+from site_footer import footer
+from site_images import (GUIDE_IMAGE_HEIGHT, GUIDE_IMAGE_SIZES, GUIDE_IMAGE_WIDTH,
+                         GUIDE_MOBILE_WIDTH, Image, guide_image_path)
 from appointments import APPOINTMENT_ASSETS, render_appointment_popup
 
 ROOT = Path(__file__).resolve().parents[1]
+VISIT_QUESTIONS = json.loads((ROOT / "content/visit-questions.json").read_text(encoding="utf-8"))
+GUIDES = json.loads((ROOT / "content/condition-guides.json").read_text(encoding="utf-8"))
+ILLUSTRATIONS = json.loads((ROOT / "content/condition-illustrations.json").read_text(encoding="utf-8"))
 SOURCE_NAMES = {
     "www.nhs.uk": "NHS",
     "medlineplus.gov": "MedlinePlus",
@@ -113,7 +119,7 @@ def homepage_section():
   <div class="treatment-showcase__inner">
     <div class="treatment-showcase__header">
       <a class="treatment-showcase__label" href="/conditions/" aria-label="Our Treatments, view all conditions">
-        <img src="/assets/images/treatments/label-leaf.webp" alt="" width="26" height="23"> Our Treatments
+        <img src="/assets/images/treatments/label-leaf.webp" alt="" width="26" height="23" loading="lazy" decoding="async"> Our Treatments
       </a>
       <h2 id="treatments-title">Browse <span>health concerns</span></h2>
       <p>Choose a topic to learn more before your visit.</p>
@@ -125,15 +131,17 @@ def homepage_section():
 </section>"""
 
 
-def page(title, description, body, *, path, origin="", allow_booking=False):
-    footer = (ROOT / "sections/site-footer.html").read_text(encoding="utf-8")
+def page(title, description, body, *, path, origin="", allow_booking=False, primary=None):
     appointment_assets = APPOINTMENT_ASSETS if allow_booking else ""
     appointment = render_appointment_popup() if allow_booking else ""
+    guide_styles = ('<link rel="stylesheet" href="/assets/css/condition-guide.css">'
+                    if path.startswith("/conditions/") and path != "/conditions/" else "")
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-  {head(f"{title} | Thorat Homeopathy Clinic, Daund", description, path, origin)}
+  {head(f"{title} | Thorat Homeopathy Clinic, Daund", description, path, origin, label=title, primary=primary)}
   <link rel="stylesheet" href="/assets/css/treatments.css">
+  {guide_styles}
   {appointment_assets}
 </head>
 <body class="condition-page treatment-theme">
@@ -147,10 +155,10 @@ def page(title, description, body, *, path, origin="", allow_booking=False):
       <a class="condition-header__link" href="/conditions/">Treatment directory</a>
     </div>
   </header>
-  <main class="treatment-wrap condition-main" id="content">
+  <main class="treatment-wrap condition-main" id="content" tabindex="-1">
     {body}
   </main>
-  {footer}
+  {footer()}
   {appointment}
 </body>
 </html>
@@ -170,45 +178,122 @@ def directory_page(groups, origin=""):
     {banner()}""", path="/conditions/", origin=origin, allow_booking=True)
 
 
-def detail_page(topic, group, origin=""):
+GUIDE_SECTIONS = (
+    ("overview", "Overview"),
+    ("signs", "Signs and symptoms"),
+    ("causes", "Causes and risk factors"),
+    ("assessment", "Diagnosis and assessment"),
+    ("care", "Established medical care"),
+    ("prevention", "Daily habits and prevention"),
+)
+
+INFORMATION_RELATIONS = {
+    "general-health": ("fever", "child-health"),
+    "mental-wellness": ("general-health", "thyroid-conditions"),
+    "ear-nose-and-throat": ("tonsil-problems", "sinusitis", "allergies"),
+    "headache-and-migraine": ("sinusitis", "eye-concerns"),
+    "allergies": ("asthma", "sinusitis", "skin-conditions"),
+    "weight-management": ("diabetes", "high-blood-pressure", "thyroid-conditions"),
+    "eye-concerns": ("headache-and-migraine", "allergies"),
+    "mens-health": ("general-health", "bladder-conditions", "sperm-disorders"),
+    "womens-health": ("menstrual-concerns", "pregnancy-questions", "general-health"),
+}
+
+
+def illustration(topic, primary):
+    if primary is None:
+        return ""
+    return f"""
+      <figure class="condition-hero__figure">
+        <img src="{primary.path}"
+          srcset="{guide_image_path(topic.slug, GUIDE_MOBILE_WIDTH)} {GUIDE_MOBILE_WIDTH}w, {primary.path} {primary.width}w"
+          sizes="{GUIDE_IMAGE_SIZES}" width="{primary.width}" height="{primary.height}"
+          alt="{escape(primary.alt)}" fetchpriority="high" decoding="async">
+        <figcaption>AI-generated educational illustration</figcaption>
+      </figure>"""
+
+
+def detail_page(topic, group, groups, origin=""):
+    guide = GUIDES[topic.slug]
     source_name = SOURCE_NAMES[urlsplit(topic.source).hostname]
     information_only = group.get("information_only", False)
-    related = [] if information_only else [item for item in group["topics"] if item != topic][:3]
-    related_section = (
-        f'<section class="condition-related"><h2>Related topics</h2>'
-        f'<ul>{"".join(f"<li>{topic_link(item)}</li>" for item in related)}</ul></section>'
-        if related else ""
+    visit = VISIT_QUESTIONS.get(topic.slug)
+    topics = {item.slug: item for category in groups for item in category["topics"]}
+    related_slugs = visit["related"] if visit else INFORMATION_RELATIONS.get(
+        topic.slug, [item.slug for item in group["topics"] if item != topic][:3]
     )
-    care_note = ""
-    if topic.medical_first:
-        care_note = """<aside class="condition-note">
-          <h2>Medical care first</h2>
-          <p>Contact an appropriate medical professional for assessment and treatment. Follow the care plan agreed with your treating team.</p>
-        </aside>"""
-    allow_booking = not topic.medical_first and not information_only
+    related_html = "".join(f"<li>{topic_link(topics[slug])}</li>" for slug in related_slugs)
+    discussion = (f'<section><h2>{escape(visit["heading"])}</h2>'
+                  f'<p>{escape(visit["text"])}</p></section>') if visit else ""
+    primary = None
+    if topic.slug in ILLUSTRATIONS:
+        primary = Image(guide_image_path(topic.slug, GUIDE_IMAGE_WIDTH), GUIDE_IMAGE_WIDTH, GUIDE_IMAGE_HEIGHT,
+                        ILLUSTRATIONS[topic.slug])
+    section_html = "".join(f'<section><h2 id="{key}">{title}</h2><p>{escape(guide[key])}</p></section>'
+                           for key, title in GUIDE_SECTIONS)
+    contents = "".join(f'<li><a href="#{key}">{title}</a></li>' for key, title in GUIDE_SECTIONS)
+    question, answer = guide["faq"]
+    allow_booking = not (topic.medical_first or information_only)
     consultation = banner() if allow_booking else ""
+    seek_heading = "Medical care first" if topic.medical_first else "When to seek medical care"
+    care_first = ("Contact an appropriate medical professional for assessment and follow the care plan "
+                  "agreed with your treating team.") if topic.medical_first else ""
 
     return page(topic.title, topic.summary, f"""
     <nav class="condition-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/conditions/">Treatment directory</a><span aria-hidden="true">/</span><span aria-current="page">{escape(topic.title)}</span></nav>
-    <article class="condition-article">
-      <div class="treatment-heading treatment-heading--left">
-        <p class="treatment-label">{icon(group['icon'])} {escape(group['name'])}</p>
-        <h1>{escape(topic.title)}</h1>
-        <p>{escape(topic.summary)}</p>
+    <article class="condition-article condition-article--guide">
+      <header class="condition-hero{' condition-hero--illustrated' if primary else ''}">
+        <div class="treatment-heading treatment-heading--left">
+          <p class="treatment-label">{icon(group['icon'])} {escape(group['name'])}</p>
+          <h1>{escape(topic.title)}</h1>
+          <p>{escape(topic.summary)}</p>
+        </div>
+        {illustration(topic, primary)}
+      </header>
+      <aside class="condition-note condition-warning" aria-labelledby="medical-care">
+        <h2 id="medical-care">{seek_heading}</h2>
+        <p>{escape(guide["seek"])}</p>
+        {f'<p>{care_first}</p>' if care_first else ''}
+      </aside>
+      <div class="condition-reading">
+        <nav class="condition-contents" aria-labelledby="guide-contents">
+          <h2 id="guide-contents">On this page</h2>
+          <ul>{contents}<li><a href="#medical-care">When to seek care</a></li>
+            <li><a href="#guide-question">Common question</a></li><li><a href="#guide-references">References</a></li>
+          </ul>
+        </nav>
+        <div class="condition-sections">
+          {section_html}
+          <section class="condition-preparation">
+            <h2>Preparing for a visit</h2>
+            <p>{escape(topic.preparation)}</p>
+          </section>
+          {discussion}
+          <section class="condition-evidence">
+            <h2>Homeopathy and ongoing care</h2>
+            <p>Evidence for homeopathy as a treatment for health conditions is limited. Continue prescribed care.
+              Discuss any complementary products with your treating clinician.</p>
+          </section>
+          <section aria-labelledby="guide-question">
+            <h2 id="guide-question">Common question</h2>
+            <dl class="condition-answer"><dt>{escape(question)}</dt><dd>{escape(answer)}</dd></dl>
+          </section>
+          <section class="condition-related">
+            <h2>Related health topics</h2>
+            <ul>{related_html or '<li><a href="/conditions/">Browse the treatment directory</a></li>'}</ul>
+          </section>
+          <section aria-labelledby="guide-references">
+            <h2 id="guide-references">References</h2>
+            <ul class="condition-references">
+              <li><a class="condition-source" href="{escape(topic.source)}">{escape(topic.title)} information from {escape(source_name)}</a></li>
+              <li><a href="https://www.nccih.nih.gov/health/homeopathy">NIH NCCIH overview of homeopathy</a></li>
+              <li><a href="/medical-disclaimer/">Medical disclaimer</a></li>
+            </ul>
+          </section>
+        </div>
       </div>
-      {care_note}
-      <section class="condition-preparation">
-        <h2>What to have ready</h2>
-        <p>{escape(topic.preparation)}</p>
-        <a class="condition-source" href="{escape(topic.source)}">Read more about {escape(topic.title.lower())} from {escape(source_name)}</a>
-      </section>
-      {related_section}
-      <p class="condition-evidence">
-        Evidence for homeopathy as a treatment for health conditions is limited. Continue prescribed care.
-        <a href="https://www.nccih.nih.gov/health/homeopathy">Read the NIH overview of homeopathy.</a>
-      </p>
     </article>
-    {consultation}""", path=f"/conditions/{topic.slug}/", origin=origin, allow_booking=allow_booking)
+    {consultation}""", path=f"/conditions/{topic.slug}/", origin=origin, allow_booking=allow_booking, primary=primary)
 
 
 def render_path(path):
@@ -218,7 +303,7 @@ def render_path(path):
     for group in groups:
         for topic in group["topics"]:
             if path == f"/conditions/{topic.slug}/":
-                return detail_page(topic, group)
+                return detail_page(topic, group, groups)
     return None
 
 
@@ -231,7 +316,7 @@ def export(output, origin=""):
         for topic in group["topics"]:
             directory = target / topic.slug
             directory.mkdir(exist_ok=True)
-            (directory / "index.html").write_text(detail_page(topic, group, origin), encoding="utf-8")
+            (directory / "index.html").write_text(detail_page(topic, group, groups, origin), encoding="utf-8")
 
 
 if __name__ == "__main__":

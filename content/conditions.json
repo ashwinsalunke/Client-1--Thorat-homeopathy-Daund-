@@ -52,7 +52,7 @@
     "name": "Hormones & metabolism",
     "icon": "thyroid",
     "topics": [
-      ["diabetes", "Diabetes", "Diabetes affects how the body controls blood glucose. The type of diabetes and your individual circumstances guide the care you need.", "Bring glucose records, your latest HbA1c if available and a list of your diabetes medicines.", "https://www.nhs.uk/conditions/diabetes/"],
+      ["diabetes", "Diabetes", "Diabetes affects how the body controls blood glucose. The type of diabetes and your individual circumstances guide the care you need.", "Bring glucose records, your latest HbA1c if available and a list of your diabetes medicines.", "https://www.nhs.uk/conditions/diabetes/", true],
       ["thyroid-conditions", "Thyroid conditions", "The thyroid can produce too much or too little hormone. Blood tests help your clinician diagnose and monitor thyroid conditions.", "Bring any thyroid blood tests, ultrasound results and details of your current medication.", "https://medlineplus.gov/thyroiddiseases.html"],
       ["gland-disorders", "Gland disorders", "Endocrine glands produce hormones that help regulate functions such as growth and metabolism. Different glands can be affected by different conditions.", "Bring any hormone test results and note the name of the gland or diagnosis discussed by your clinician.", "https://medlineplus.gov/endocrinediseases.html"]
     ]

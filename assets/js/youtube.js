@@ -44,6 +44,8 @@
     link.dataset.videoId = video.id;
     fragment.querySelector(".clinic-videos__video-title").textContent = video.title;
     image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    image.width = isShort ? 360 : 640;
+    image.height = isShort ? 520 : 360;
     image.src = video.image;
     if (video.duration) {
       duration.textContent = video.duration;

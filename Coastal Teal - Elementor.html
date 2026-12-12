@@ -24,13 +24,16 @@
     </div>
 
     <figure class="tc-photo">
-      <img
-        src="/assets/images/doctor/consultation-640.webp"
-        srcset="/assets/images/doctor/consultation-640.webp 640w, /assets/images/doctor/consultation-1200.webp 1200w"
-        sizes="(min-width: 1248px) 568px, (min-width: 700px) calc(50vw - 56px), calc(100vw - 48px)"
-        width="1200" height="968"
-        alt="Dr. Ranjit B. Thorat at his consultation desk in Daund"
-        fetchpriority="high">
+      <picture>
+        <source type="image/avif" srcset="{{hero_avif}}" sizes="{{hero_sizes}}">
+        <img
+          src="/assets/images/doctor/consultation-640.webp"
+          srcset="/assets/images/doctor/consultation-640.webp 640w, /assets/images/doctor/consultation-1200.webp 1200w"
+          sizes="{{hero_sizes}}"
+          width="1200" height="968"
+          alt="Dr. Ranjit B. Thorat at his consultation desk in Daund"
+          fetchpriority="high">
+      </picture>
       <figcaption>Dr. Ranjit B. Thorat</figcaption>
     </figure>
   </section>

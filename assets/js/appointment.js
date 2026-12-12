@@ -81,6 +81,7 @@
 
       const whatsapp = new URL(`https://wa.me/${panel.dataset.whatsappNumber}`);
       whatsapp.searchParams.set("text", message);
+      document.dispatchEvent(new Event("clinic:appointment-handoff"));
       window.location.assign(whatsapp.href);
     });
   }

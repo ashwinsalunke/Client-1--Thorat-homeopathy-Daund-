@@ -58,6 +58,39 @@ async function main() {
     assert.equal(await page.locator(".site-skip").evaluate(e => e === document.activeElement), true);
     await page.keyboard.press("Enter");
     assert.equal(await page.evaluate(() => document.activeElement.id), "content");
+    const faq = page.locator("#clinic-faq");
+    assert.ok(await faq.evaluate(section => section === section.parentElement.lastElementChild
+      && section.parentElement.nextElementSibling.matches(".site-footer")));
+    const questions = faq.locator("details");
+    assert.equal(await questions.count(), 9);
+    assert.equal(await faq.locator("details[open]").count(), 0);
+    assert.equal(await questions.last().getAttribute("lang"), "mr-IN");
+    await questions.first().locator("summary").press("Enter");
+    assert.equal(await questions.first().evaluate(el => el.open), true);
+    await questions.nth(1).locator("summary").click();
+    assert.equal(await questions.first().evaluate(el => el.open), false);
+    assert.equal(await questions.nth(1).evaluate(el => el.open), true);
+    await questions.nth(1).locator("summary").press("Space");
+    assert.equal(await faq.locator("details[open]").count(), 0);
+
+    const call = page.getByRole("link", {name:"Call the clinic at +91 98606 57166", exact:true});
+    assert.equal(await call.getAttribute("href"), "tel:+919860657166");
+    assert.equal(await call.evaluate(el => getComputedStyle(el).position), "fixed");
+    assert.equal(await call.locator("svg").evaluate(el => getComputedStyle(el).animationName), "none");
+
+    for (const [selector, image] of [
+      [".clinic__photo img", "thorat-modern-homeopathy-exterior"],
+      [".doctor-profile__portrait img", "dr-ranjit-thorat-clinic-portrait"]
+    ]) {
+      const photo = page.locator(selector);
+      await photo.scrollIntoViewIfNeeded();
+      assert.ok(await photo.evaluate(async img => {
+        await img.decode();
+        return img.naturalWidth > 0;
+      }));
+      assert.ok((await photo.getAttribute("src")).includes(image));
+    }
+    await page.locator(".tc-header").scrollIntoViewIfNeeded();
     const menu = page.locator(".tc-menu");
     await menu.locator("summary").click();
     await menu.getByText("Our clinic", {exact:true}).click();

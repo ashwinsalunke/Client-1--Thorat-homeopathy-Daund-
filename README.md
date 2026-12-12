@@ -20,6 +20,12 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The site use
 | `assets/css/brand.css` | Logo mask and footer styling. |
 | `assets/images/brand/` | Clinic logo supplied for use in the site header and footer. |
 | `content/conditions.json` | Clinic sign topics, category groups, summaries and patient information sources. |
+| `content/local-seo.json` | Shared production origin, contact details, hours, confirmed areas, and Maps and social links. |
+| `content/condition-guides.json` | Structured educational copy and question for each existing guide. |
+| `content/condition-illustrations.json` | Alternative text for the guide illustrations. |
+| `content/legacy-redirects.json` | Proposed destinations for legacy clinic URLs. |
+| `FINAL-SEO-AUDIT.md` | Phase 2 deliverables and measured launch checks. |
+| `GEO-LOCAL-SEO-AUDIT.md` | Hostinger crawler checks and Google and Bing registration steps. |
 | `content/treatment-cards.json` | Homepage card labels, descriptions, navigation targets and artwork names. |
 | `scripts/conditions.py` | Renders the treatment section and exports static condition pages. |
 | `assets/css/treatments.css` | Treatment cards, directory and condition page styles. |
@@ -30,7 +36,7 @@ Website project for Thorat Homeopathy Clinic in Daund, Maharashtra. The site use
 | `scripts/preview.py` | Local preview that assembles the sections on each refresh and serves public assets. |
 | `.gitignore` | Excludes credentials, local files, and the existing design exports and source photos. |
 
-The release is static and has no application dependencies. Python 3.9+ assembles the HTML locally. Fonts and clinic photos are served locally. The YouTube catalogue loads near the video section. Its thumbnails and player use YouTube services.
+Python 3.9+ assembles the static release. Fonts and clinic photos are served locally. The YouTube catalogue loads near the video section. Its thumbnails and player use YouTube services. The optional analytics relay requires PHP and cURL on the host.
 
 ## Local development and preview
 
@@ -39,7 +45,7 @@ git switch develop
 python3 scripts/preview.py
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Refresh after editing. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review and is separate from hosting.
+Open [the local preview](http://127.0.0.1:8000/). Refresh after editing templates. Restart the preview after editing clinic or condition JSON configuration. If the port is busy, run `python3 scripts/preview.py --port 8001`. The server binds to localhost for review.
 
 The preview contains the hero, Our Clinic, treatments, reels, doctor profile, YouTube library and appointment booking. Visit `/#book-appointment` for the form below YouTube. Open the popup with a booking button or visit `/#appointment`. The Instagram profile link is available immediately. For each reel, set `video` to a hosted MP4 or a path under `/assets/media/`, `poster` to the cover image and `instagram` to the post permalink in `assets/js/reels.js`. A reel appears when it has a video or post URL.
 
@@ -51,7 +57,7 @@ To export the condition pages into an existing static release folder, run `pytho
 
 ### Clinic content and photos
 
-Edit the clinic introduction, address and hours in `sections/our-clinic.html`. The interior photo is cropped from the supplied design. Keep its alternative text and caption accurate when replacing it. Call Now dials the clinic, and Book a Consultation opens the appointment popup.
+Edit the clinic introduction in `sections/our-clinic.html`. Update the shared address, map pin, phone, WhatsApp number, sessions and approved areas in `content/local-seo.json`. The interior photo is cropped from the supplied design. Keep its alternative text and caption accurate when replacing it. Call Now dials the clinic, and Book a Consultation opens the appointment popup.
 
 ### Appointment booking
 
@@ -69,10 +75,12 @@ Production uses an approved release from `main`. The build runs locally or in a 
 
 1. Run `python3 -m unittest discover -s tests -v`. To run browser regressions, supply Playwright through the QA environment, start the preview and run `node tests/browser.cjs`. Set `CLINIC_TEST_URL` to test a local release server and `CLINIC_ENGINE=webkit` for WebKit. Tests intercept WhatsApp drafts locally.
 2. For a local review build, run `python3 scripts/build.py .tmp/review` using a fresh output directory. Serve it with `python3 -m http.server --bind 127.0.0.1 --directory .tmp/review 8001`. This build marks every page noindex. An Apache-compatible server is needed to exercise the bundled error page and security headers.
-3. For release, pass `--origin "$CLINIC_ORIGIN"` with the approved public HTTPS origin to `scripts/build.py` and use a new output directory. This generates canonical URLs, social metadata, robots.txt and a sitemap. Review the homepage, directory, booking, missing-page response and headers against that exact output.
+3. For a production build, run `python3 scripts/build.py .tmp/production --production` using a fresh directory. This uses the origin in `content/local-seo.json`. To use a different approved domain, pass `--origin "$CLINIC_ORIGIN"` in place of `--production`. The build generates canonical URLs, social metadata, redirects, robots.txt and a sitemap with image entries. Review the homepage, directory, booking, missing-page response and headers against that exact output.
 4. After explicit deployment approval, deliver **only the contents of the build directory**, including its hidden `.htaccess`, to the confirmed domain document root (typically `public_html`). For Git-based delivery configure an approved pipeline that builds the approved `main` revision and publishes its artifact. A raw source checkout into the public directory would expose project files and lacks a root homepage.
-5. Verify DNS, the HTTPS certificate and redirect, the canonical hostname, sitemap, headers, and clinic contact actions on the public domain. Retain the previous approved static release for rollback.
+5. Verify DNS, the HTTPS certificate and redirects, the canonical hostname, sitemap, headers, and clinic contact actions on the public domain. Keep a copy of the existing PHP site and its database for rollback. See [the earlier migration audit](SEO-AUDIT.md) and [local search setup](GEO-LOCAL-SEO-AUDIT.md) for Hostinger and registration steps.
 
 ## Maintenance
+
+Review changes to the guides and illustrations with the clinic before publication. [Image inventory and prompts](IMAGE-GENERATION-MANIFEST.md) · [Local SEO tracking](LOCAL-SEO-TRACKING.md)
 
 When updating content, verify section anchors, asset paths, keyboard navigation, mobile layout, and carousel controls. Test video playback with a valid file once media is configured. Check the booking and social links without sending a consultation request during testing. Record the production commit at each release so an approved fix or rollback can be traced.

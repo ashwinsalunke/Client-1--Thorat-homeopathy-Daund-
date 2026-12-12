@@ -1,0 +1,47 @@
+{
+  "acne": {
+    "heading": "Talking about acne at a visit",
+    "text": "Where do spots appear, and do they leave marks or scars? Bring the names of creams and tablets you have tried and how long you used each one. Mention pain or any effect on your confidence.",
+    "related": ["skin-conditions", "hair-concerns"]
+  },
+  "skin-conditions": {
+    "heading": "Describing a skin change",
+    "text": "If a rash changes between visits, a dated photo can help you show its earlier appearance. Note where it began and whether a new product, medicine or exposure coincided with the change.",
+    "related": ["acne", "psoriasis", "allergies"]
+  },
+  "hair-concerns": {
+    "heading": "Preparing for a hair loss assessment",
+    "text": "Describe whether the change is gradual thinning, a patch or new shedding. Mention recent illness, weight change or medicines, and ask whether an examination or further investigation would help identify the cause.",
+    "related": ["skin-conditions", "thyroid-conditions"]
+  },
+  "allergies": {
+    "heading": "Recording a suspected trigger",
+    "text": "Write down what you encountered, the time symptoms started and which parts of the body were affected. Bring your existing allergy action plan if you have one. Sudden throat swelling or difficulty breathing needs emergency care.",
+    "related": ["asthma", "sinusitis", "skin-conditions"]
+  },
+  "digestive-conditions": {
+    "heading": "Questions about digestion",
+    "text": "Describe changes in bowel habits and whether discomfort occurs before or after a meal. Bring a short symptom diary and ask which changes would warrant further assessment.",
+    "related": ["colitis", "piles", "gallbladder-conditions"]
+  },
+  "headache-and-migraine": {
+    "heading": "What to record in a headache diary",
+    "text": "For each episode, record the start and end, what you were doing, accompanying symptoms and medicines taken. Mention missed work or activities so your clinician understands how the headaches affect daily life.",
+    "related": ["sinusitis", "eye-concerns"]
+  },
+  "sinusitis": {
+    "heading": "Discussing sinus symptoms",
+    "text": "Note whether pressure or a blocked nose followed a cold, how long it has lasted and whether it keeps returning. Changes in smell or symptoms affecting one side are useful details to share.",
+    "related": ["colds", "allergies", "ear-nose-and-throat"]
+  },
+  "arthritis": {
+    "heading": "Explaining joint pain and stiffness",
+    "text": "Name the joints involved and describe which movements are difficult, such as gripping a cup or climbing stairs. Note how long morning stiffness lasts and bring any previous joint assessment.",
+    "related": ["rheumatoid-arthritis", "spine-conditions"]
+  },
+  "general-health": {
+    "heading": "Planning a general health consultation",
+    "text": "Choose the questions you most want answered. Bring your current medication list and relevant records, including dates of repeated illnesses, so you can discuss follow-up with your usual clinician.",
+    "related": ["colds", "digestive-conditions"]
+  }
+}
