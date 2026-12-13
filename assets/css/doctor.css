@@ -1,0 +1,158 @@
+.doctor-profile {
+  --doctor-ink: #103a3a;
+  --doctor-teal: #125953;
+  --doctor-paper: #fafffb;
+  --doctor-border: #cde4dc;
+  color: var(--doctor-ink);
+  background: var(--doctor-paper);
+  font: 400 1rem/1.53 "DM Sans", sans-serif;
+  scroll-margin-top: var(--tc-anchor-offset, 105px);
+}
+.doctor-profile *, .doctor-profile *::before, .doctor-profile *::after { box-sizing: border-box; }
+.doctor-profile:focus { outline: none; }
+.doctor-profile :focus-visible { outline: 3px solid #328575; outline-offset: 3px; }
+.doctor-profile__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  grid-template-areas: "intro portrait" "details portrait";
+  gap: clamp(16px, 1.8vw, 22px) clamp(28px, 4.5vw, 58px);
+  align-items: center;
+  width: var(--home-width);
+  margin-inline: auto;
+  padding-block: var(--home-section-padding);
+}
+.doctor-profile__intro {
+  grid-area: intro;
+  align-self: end;
+  min-width: 0;
+}
+.doctor-profile__role {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 6px 13px;
+  border: 1px solid #d6eae3;
+  border-radius: 99px;
+  color: var(--doctor-teal);
+  background: #e9f5ef;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.doctor-profile h2 {
+  margin: 0;
+  color: var(--doctor-ink);
+  font: 600 clamp(2.125rem, 3.75vw, 3.25rem)/1.07 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.doctor-profile__location {
+  margin: 9px 0 0;
+  color: var(--doctor-teal);
+  font-weight: 600;
+}
+.doctor-profile__location span { margin-inline: 2px; }
+.doctor-profile__bio {
+  max-width: 39rem;
+  margin: 13px 0 0;
+  color: #345150;
+  font-size: clamp(1rem, 1.45vw, 1.125rem);
+}
+.doctor-profile__portrait {
+  grid-area: portrait;
+  position: relative;
+  z-index: 0;
+  width: min(100%, 360px);
+  margin: 0;
+  border-radius: 25px;
+  background: #e4f2eb;
+}
+.doctor-profile__portrait::before {
+  position: absolute;
+  inset: 12px -12px -12px 12px;
+  z-index: -1;
+  border: 1px solid var(--doctor-border);
+  border-radius: inherit;
+  background: #e5f3ec;
+  content: "";
+}
+.doctor-profile__portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 376;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.doctor-profile__details { grid-area: details; align-self: start; min-width: 0; }
+.doctor-profile__credentials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 0;
+}
+.doctor-profile__credentials > div {
+  min-width: 0;
+  padding: 13px 15px;
+  border: 1px solid var(--doctor-border);
+  border-radius: 14px;
+  background: #f1f9f5;
+}
+.doctor-profile__credentials dt {
+  margin: 0 0 5px;
+  color: var(--doctor-teal);
+  font-weight: 700;
+}
+.doctor-profile__credentials dd {
+  margin: 0 0 3px;
+  overflow-wrap: anywhere;
+  color: #345150;
+  font-size: .9375rem;
+}
+.doctor-profile__credentials dd:last-child { margin-bottom: 0; }
+.doctor-profile__credentials strong { color: var(--doctor-ink); }
+.doctor-profile__credentials a {
+  color: var(--doctor-teal);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+.doctor-profile__clinic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-top: 15px;
+  padding: 8px 15px;
+  border: 1px solid var(--doctor-border);
+  border-radius: 99px;
+  color: var(--doctor-teal);
+  background: var(--doctor-paper);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.doctor-profile__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .doctor-profile__clinic-link:hover { border-color: #92b9aa; background: #e9f5ef; }
+}
+@media (max-width: 860px) {
+  .doctor-profile__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "portrait" "details";
+  }
+  .doctor-profile__portrait { margin-bottom: 8px; justify-self: center; width: min(calc(100% - 12px), 360px); }
+}
+@media (max-width: 500px) {
+  .doctor-profile__credentials { grid-template-columns: minmax(0, 1fr); }
+  .doctor-profile__portrait { width: min(calc(100% - 12px), 318px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .doctor-profile__clinic-link { transition: none; }
+}

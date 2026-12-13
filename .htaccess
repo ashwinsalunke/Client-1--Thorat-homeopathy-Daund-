@@ -1,0 +1,140 @@
+Options -Indexes
+DirectoryIndex index.html
+AddType image/avif .avif
+ErrorDocument 404 /404.html
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; media-src 'self' https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'"
+  <FilesMatch "\.(css|js|woff2|webp|avif|mp4|png|svg|jpg|json)$">
+    Header set Cache-Control "public, max-age=3600, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Limit the artifact to public paths. Keep certificate validation under .well-known.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [R=404,L]
+</IfModule>
+
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Host "^(?!thoratmodernhomeopathy\.com$)" clinic_preview
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, follow" env=clinic_preview
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^index\.php$ https://thoratmodernhomeopathy.com/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^about\-us\.php$ https://thoratmodernhomeopathy.com/#doctor [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^contact\-us\.php$ https://thoratmodernhomeopathy.com/#our-clinic [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^gallery\.php$ https://thoratmodernhomeopathy.com/#our-clinic [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^videos\.php$ https://thoratmodernhomeopathy.com/#youtube [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteRule ^treatments\.php$ https://thoratmodernhomeopathy.com/conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=1(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/acne/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=2(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/allergies/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=3(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/asthma/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=4(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/spine-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=5(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/digestive-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=6(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/anal-fissures/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=7(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/arthritis/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=8(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/ear-nose-and-throat/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=9(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/arthritis/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=10(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/piles/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=11(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/rheumatoid-arthritis/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=12(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/kidney-stones/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=13(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/spine-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=14(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/typhoid/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=16(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/warts/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=18(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/skin-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=19(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/bladder-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=20(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/gallbladder-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=21(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/high-blood-pressure/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=22(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/thyroid-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=23(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/digestive-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=24(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/skin-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=26(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/spine-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=27(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/psoriasis/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=28(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/sinusitis/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=29(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/bladder-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{QUERY_STRING} (^|&)treatmentid=30(&|$)
+  RewriteRule ^treatment\-view\.php$ https://thoratmodernhomeopathy.com/conditions/skin-conditions/ [R=301,L,NE,QSD]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{THE_REQUEST} \s/+[^?\s]*index\.html(?:[?\s])
+  RewriteRule ^(.*)index\.html$ https://thoratmodernhomeopathy.com/$1 [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://thoratmodernhomeopathy.com/$1/ [R=301,L]
+  RewriteCond %{HTTP_HOST} ^(?:www\.)?thoratmodernhomeopathy\.com$ [NC]
+  RewriteCond %{HTTP_HOST} !^thoratmodernhomeopathy\.com$ [OR]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://thoratmodernhomeopathy.com%{REQUEST_URI} [R=301,L,NE]
+</IfModule>
