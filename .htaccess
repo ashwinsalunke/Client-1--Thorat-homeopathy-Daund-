@@ -1,6 +1,7 @@
 Options -Indexes
 DirectoryIndex index.html
 AddType image/avif .avif
+AddType image/vnd.microsoft.icon .ico
 ErrorDocument 404 /404.html
 
 <IfModule mod_headers.c>
@@ -9,7 +10,7 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; media-src 'self' https:; font-src 'self'; connect-src 'self'; frame-src https://www.youtube-nocookie.com; frame-ancestors 'self'; base-uri 'none'; object-src 'none'; form-action 'self'"
-  <FilesMatch "\.(css|js|woff2|webp|avif|mp4|png|svg|jpg|json)$">
+  <FilesMatch "\.(css|js|woff2|webp|avif|mp4|png|ico|svg|jpg|json)$">
     Header set Cache-Control "public, max-age=3600, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">
